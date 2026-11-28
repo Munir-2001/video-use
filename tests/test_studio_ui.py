@@ -331,7 +331,7 @@ def test_start_idea_creates_reel_and_marks_started(tmp_path, monkeypatch):
     result = ui.start_idea("r07")
 
     plan = result["brief"]["plan"]
-    assert result["folder"].endswith("_dentist-front-desk-agent-built-live") and plan["series"] == "build_your_own"
+    assert result["folder"].endswith("_frontdesk") and plan["series"] == "build_your_own"  # slug = the keyword
     assert plan["cta_keyword"] == "FRONTDESK" and plan["person"] == "dentists" and "needs: a demo calendar" in plan["notes"]
     assert ui.index_status(tmp_path / result["folder"]) == "idea"
     items = {i["id"]: i for i in json.loads(q.read_text())["items"]}

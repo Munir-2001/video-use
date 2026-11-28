@@ -1,5 +1,5 @@
 {
-  "_note": "One source of truth for the New-reel funnel. The studio wizard shows `label` + `hint`; the writer applies `writer` for the chosen type and goal; the planner applies `planner`. Edit here, never in the UI or the agents. `series` mirrors the four series in the brand repo's brand/pillars.md (keys used by ideas/queue.json and the wizard).",
+  "_note": "One source of truth for the New-reel funnel. The studio wizard shows `label` + `hint`; the writer applies `writer` for the chosen type and goal; the planner applies `planner`. Edit here, never in the UI or the agents. `series` mirrors the four series in the brand repo's brand/pillars.md (keys used by ideas/queue.json and the wizard). `jobs` is the organising axis of the reel queue (what gets fixed); professions are examples, not the axis.",
   "types": {
     "explainer": {
       "label": "Explainer",
@@ -88,6 +88,44 @@
     "back_office": {
       "label": "The owner's back office",
       "hint": "The running system, what broke, what it costs vs an agency."
+    }
+  },
+  "jobs": {
+    "inbox": {
+      "label": "Inbox",
+      "hint": "Email triage, replies, chasing, the same question answered by hand."
+    },
+    "phone": {
+      "label": "Phone & bookings",
+      "hint": "Missed calls, reminders, waitlists, confirmations."
+    },
+    "meetings": {
+      "label": "Meetings",
+      "hint": "Research before, notes and follow-ups after."
+    },
+    "documents": {
+      "label": "Documents",
+      "hint": "Letters, contracts, forms, quotes: drafted from a template and their data."
+    },
+    "money": {
+      "label": "Money",
+      "hint": "Invoices, payments, expenses, what is owed: tracked and chased."
+    },
+    "numbers": {
+      "label": "Dashboards & reports",
+      "hint": "The weekly numbers in one place, written by a tool."
+    },
+    "web_ads": {
+      "label": "Website & ads",
+      "hint": "The site, the forms, the ad pipeline they own."
+    },
+    "memory": {
+      "label": "Memory",
+      "hint": "A tool that remembers (a folder, a sheet, a small database) instead of a chat that forgets."
+    },
+    "repetitive": {
+      "label": "Repetitive tasks",
+      "hint": "The weekly chore nobody wants: automated once."
     }
   }
 }

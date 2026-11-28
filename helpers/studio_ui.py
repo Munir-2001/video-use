@@ -39,7 +39,7 @@ REEL_KINDS_PATH = REPO / "brand" / "reel_kinds.json"
 ASSET_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp4", ".mov", ".webm", ".m4v"}
 ASSETS_HEADING = "## assets to capture"
 MANIFEST_NAME = "manifest.json"
-PLAN_TEXT_LIMITS = {"idea": 300, "audience": 300, "offer": 300, "cta_keyword": 40, "notes": 2000, "series": 40, "person": 60, "hook": 200}
+PLAN_TEXT_LIMITS = {"idea": 300, "audience": 300, "offer": 300, "cta_keyword": 40, "notes": 2000, "series": 40, "person": 60, "hook": 200, "hook_mode": 10, "for": 120, "job": 20}
 IDEAS_DIR = REPO / "ideas"
 QUEUE_NAME = "queue.json"
 IDEA_STATUSES = ("queued", "started", "dropped")
@@ -343,9 +343,12 @@ def start_idea(idea_id: str) -> dict:
         raise ValueError(f"no idea {idea_id!r} in ideas/{QUEUE_NAME}")
     if item.get("status", "queued") != "queued":
         raise ValueError(f"idea {idea_id} is already {item.get('status')}")
-    fields = {k: item.get(k, "") for k in ("idea", "type", "goal", "audience", "offer", "cta_keyword", "series", "person", "hook")}
-    notes = "\n".join(f"{k}: {item[k]}" for k in ("on_screen", "needs") if item.get(k))
-    result = create_reel({**fields, "notes": notes, "slug": item.get("slug", "")})
+    fields = {k: item.get(k, "") for k in ("idea", "type", "goal", "audience", "offer", "cta_keyword", "series", "person", "hook", "hook_mode", "for", "job")}
+    plain = item.get("plain") if isinstance(item.get("plain"), dict) else {}
+    notes = "\n".join([f"{k}: {item[k]}" for k in ("on_screen", "needs") if item.get(k)]
+                      + [f"plain {k}: {v}" for k, v in plain.items() if v])
+    slug = item.get("slug") or str(item.get("cta_keyword", "")).lower() or str(item.get("hook", ""))
+    result = create_reel({**fields, "notes": notes, "slug": slug})
     items = [{**i, "status": "started", "started_folder": result["folder"], "started": now_iso()} if i is item else i
              for i in queue["items"]]
     IDEAS_DIR.mkdir(exist_ok=True)

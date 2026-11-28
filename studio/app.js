@@ -271,9 +271,9 @@ function ideasPanel() {
   return `<details class="panel ideas" open><summary><b>Ideas queue</b> <span class="muted">— ${queued.length} queued · ${started} started · <b>Start</b> creates the reel with the plan filled in</span></summary>
     ${weeks.map((wk) => `<div class="week"><h4>Week ${esc(wk)}</h4><table class="queue">${queued.filter((i) => i.week === wk).map((i) => `<tr>
       <td class="mono muted">${esc(i.id)}</td>
-      <td><div class="hook">“${esc(i.hook)}”</div><div class="muted small">${esc(i.idea)}</div></td>
-      <td><span class="pill">${esc((kinds.series[i.series] || {}).label || i.series || "")}</span></td>
-      <td class="muted small">${esc(i.person)}</td>
+      <td><div class="hook">“${esc(i.hook)}”</div><div class="muted small">${esc(i.idea)}</div>${i.plain ? `<details class="plain"><summary>in plain words</summary><dl>${["today", "after", "build", "see"].filter((k) => i.plain[k]).map((k) => `<dt>${k}</dt><dd>${esc(i.plain[k])}</dd>`).join("")}</dl></details>` : ""}</td>
+      <td>${i.job ? `<span class="pill job">${esc(((kinds.jobs || {})[i.job] || {}).label || i.job)}</span><br>` : ""}<span class="pill">${esc((kinds.series[i.series] || {}).label || i.series || "")}</span>${i.hook_mode ? `<div class="muted small">${esc(i.hook_mode)}-led</div>` : ""}</td>
+      <td class="muted small">${esc(i.for || i.person || "")}</td>
       <td><span class="pill kind-type">${esc((kinds.types[i.type] || {}).label || i.type)}</span> <span class="pill kind-goal">${esc((kinds.goals[i.goal] || {}).label || i.goal)}</span>${i.cta_keyword ? ` <span class="pill">“${esc(i.cta_keyword)}”</span>` : ""}</td>
       <td class="muted small">${esc(i.needs || "")}</td>
       <td><button class="primary startidea" data-id="${esc(i.id)}">Start</button></td></tr>`).join("")}</table></div>`).join("")}

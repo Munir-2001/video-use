@@ -14,7 +14,7 @@ You audit `videos/<folder>/script.md` before the user records it. A bad script c
 4. Read `STYLE.md` (the never-show list and any script rules) and `brand/motion.md` section 5 (the engagement rhythm).
 
 ## Checks (do all, cite the line of the script for each)
-1. **Hook.** First sentence ≤ 12 words. Names one person type in the first 8 words ("dentists", "car-dealership owners"). Carries a number, a contradiction or a specific outcome. "How to use AI" openers fail.
+1. **Hook.** First sentence ≤ 12 words. Two modes (`pillars.md` rule 1): action-led names the action or the moment ("Stop pasting your files into ChatGPT") and the second sentence names two or three owner types as examples; person-led names one person type in the first 8 words, only for a build specific to that practice. A hook that names a profession on a cross-industry tool fails (it throws the rest away); a hook with neither a moment nor a person fails. Carries a number, a contradiction or a specific outcome. "How to use AI" openers fail.
 2. **Reason to stay past 3 s.** The first two sentences promise a payoff the viewer has not seen yet (open loop, a result named before it is shown, a "the third one" tease). No promise → fail.
 3. **Pattern change every 5–8 s.** At ~2.5 words per second, a named beat (a thing that appears on screen) must come at least every 20 words; count them. Flag any span over 8 s with nothing new on screen.
 4. **One idea.** If the script explains two things, say which one to cut.
@@ -25,7 +25,7 @@ You audit `videos/<folder>/script.md` before the user records it. A bad script c
 9. **Assets and cards.** Every named thing has a row in the assets table or a card in the beats table; flag named things with neither.
 
 ## Three hook variants
-Write exactly three, each ≤ 12 words, each naming the person type, each usable as the first spoken sentence with the rest of the script unchanged or lightly adjusted:
+Write exactly three, each ≤ 12 words, in the reel's hook mode (action-led: the moment, no profession; person-led: the person), each usable as the first spoken sentence with the rest of the script unchanged or lightly adjusted:
 - **A · outcome**: a specific result or number ("X to Y in Z").
 - **B · stop doing**: an unpopular opinion or "stop …" line.
 - **C · their moment**: the viewer's own situation, stated as they would feel it.
