@@ -44,11 +44,13 @@ Conversation-driven video editing, everything local and free. No paid APIs, ever
 | designer | opus | turns cards/_inbox drops into brand cards |
 | critic | opus | final QC, roasts, ranks fixes |
 | proofreader | haiku | proposes word-for-word transcript fixes the vocabulary missed |
+| script_critic | opus | pre-record audit of `script.md` against the brand rules and the hook research; writes `edit/script_review.md` + `.json` with three hooks the Plan tab shows for picking |
 Sub-agents never ask questions; they pick the obvious option and say so.
 **Claude edits; helpers only execute.** Every creative decision (cuts, layouts, beats, cue grouping, effects, music placement) is made by an agent and written to a JSON/MD the helper consumes (`edl.json`, `scenes.json`, `captions_plan.json`, `sound.json`, `brief.json`). A helper never chooses; if a helper has to guess, that is a bug: give the agent a knob instead.
 
 ## Standing commands
 - **"write a script for videos/<folder>"** (or "for <topic>") — writer agent reads `edit/brief.json` → `plan` (from the studio's New-reel wizard) or the topic from chat, writes `script.md` (hook, beats mapped to cards, assets to capture, CTA, recording notes) and sets the index line to `scripted`. I drop the screens on the Plan tab, record from it, upload the take, then "edit videos/<folder>".
+- **"review the script for videos/<folder>"** — script_critic agent audits `script.md` (hook names one person type, reason to stay past 3 s, a change every 5–8 s, type/goal contract, CTA = free-room keyword, proof boundary, banned phrases) and writes `edit/script_review.md` + `script_review.json` with three hook variants. I pick one on the Plan tab (→ `plan.hook_choice` in `brief.json`), then **"apply the review for videos/<folder>"** — the writer rewrites `script.md` with the chosen hook and the fixes. Review again until RECORD, then capture assets and record.
 - **"edit videos/<folder>"** — inventory → pre-scan → converse → strategy → WAIT for my yes → editor → planner → motion (parallel) + captions + sound → render → critic → fix loop (max 3) → preview.
 - **"apply my notes"** — read `edit/feedback.json` or my message; update EDL/scenes; re-render only changed scenes; critic again.
 - **"process the inbox"** — run the designer agent on `cards/_inbox/`.

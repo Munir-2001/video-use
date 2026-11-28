@@ -23,7 +23,7 @@ Verdict from the user: "not bad, significant room for improvement; the animation
 
 ## Next reel checklist (what changes next time)
 0. Studio → "＋ New reel": idea, type, goal, audience, offer → the plan lands in `edit/brief.json` (2026-11-20).
-1. "write a script for videos/<folder>" → natural spoken script shaped by the type and goal + assets list → user drops the screenshots/recordings on the Plan tab (`assets/manifest.json`) and records with the pauses.
+1. "write a script for videos/<folder>" → natural spoken script shaped by the type and goal + assets list → "review the script" (script_critic: verdict, fixes, three hooks on the Plan tab) → pick a hook → "apply the review" → user drops the screenshots/recordings on the Plan tab (`assets/manifest.json`) and records with the pauses.
 2. Planner plans real screens with camera moves and marks every named word; layouts rotate every 5–8 s; face for the personal lines, animation-only for the informational ones.
 3. Captions: ink on paper, soft white over the face.
 4. Windows drift, slide and show a cursor; every change lands on its word.

@@ -4,6 +4,8 @@ from __future__ import annotations
 
 import json
 import sys
+
+import pytest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent / "helpers"))
@@ -258,3 +260,42 @@ def test_effective_status_moves_planned_reels_forward_only():
     assert ui.effective_status("scripted", True, True, True) == "raw"
     assert ui.effective_status("idea", False, False, False) == "idea"
     assert ui.effective_status("preview", True, True, True) == "preview"
+
+
+def _review(folder, hooks=("A", "B", "C")):
+    (folder / "edit").mkdir(exist_ok=True)
+    (folder / "edit" / "script_review.json").write_text(json.dumps({
+        "verdict": "FIX FIRST", "fixes": ["shorter hook"],
+        "hooks": [{"id": h, "kind": "outcome", "text": f"hook {h} for dentists", "why": "w"} for h in hooks]}))
+
+
+def test_choose_hook_records_choice_or_keep_and_rejects_unknown(tmp_path, monkeypatch):
+    _funnel(tmp_path, monkeypatch)
+    folder = tmp_path / "2026-11-28_x"
+    folder.mkdir()
+    ui.write_plan(folder, {"idea": "one", "type": "explainer", "goal": "comments"})
+    with pytest.raises(ValueError):
+        ui.choose_hook(folder, "A")  # no review yet
+    _review(folder)
+
+    brief = ui.choose_hook(folder, "B")
+    assert brief["plan"]["hook_choice"] == "B" and brief["plan"]["hook_text"] == "hook B for dentists"
+    assert brief["plan"]["idea"] == "one"
+    brief = ui.choose_hook(folder, "keep")
+    assert brief["plan"]["hook_choice"] == "keep" and brief["plan"]["hook_text"] == ""
+    with pytest.raises(ValueError):
+        ui.choose_hook(folder, "Z")
+
+
+def test_video_detail_exposes_script_review(tmp_path, monkeypatch):
+    _funnel(tmp_path, monkeypatch)
+    folder = tmp_path / "2026-11-28_y"
+    folder.mkdir()
+    (folder / "script.md").write_text("# t\n\n## Say this (read to camera)\nDentists, hello.\n")
+    (tmp_path / "index.md").write_text("- 2026-11-28 · y · scripted\n")
+    assert ui.video_detail("2026-11-28_y")["script_review"] is None
+    _review(folder)
+
+    d = ui.video_detail("2026-11-28_y")
+    assert d["script_review"]["verdict"] == "FIX FIRST" and [h["id"] for h in d["script_review"]["hooks"]] == ["A", "B", "C"]
+    assert d["has"]["script_review.json"] is True

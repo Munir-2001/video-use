@@ -320,6 +320,31 @@ def write_plan(folder: Path, plan: dict) -> dict:
     return brief
 
 
+REVIEW_NAME = "script_review.json"
+HOOK_KEEP = "keep"
+
+
+def read_review(folder: Path) -> dict | None:
+    """The script critic's machine-readable review (edit/script_review.json), or None."""
+    data = read_json(folder / "edit" / REVIEW_NAME) if (folder / "edit" / REVIEW_NAME).exists() else None
+    return data if isinstance(data, dict) and "_error" not in data else None
+
+
+def choose_hook(folder: Path, choice: str) -> dict:
+    """Record which of the critic's hooks the user picked (`keep` = the current one) in
+    brief.json → plan.hook_choice / plan.hook_text. The writer applies it."""
+    choice = str(choice or "").strip()
+    review = read_review(folder)
+    if review is None:
+        raise ValueError("no script review yet: say 'review the script for videos/<folder>' first")
+    hooks = {str(h.get("id")): h for h in review.get("hooks", []) if isinstance(h, dict)}
+    if choice == HOOK_KEEP:
+        return write_plan(folder, {"hook_choice": HOOK_KEEP, "hook_text": ""})
+    if choice not in hooks:
+        raise ValueError(f"hook must be one of: {', '.join([*hooks, HOOK_KEEP])}")
+    return write_plan(folder, {"hook_choice": choice, "hook_text": str(hooks[choice].get("text", ""))[:300]})
+
+
 def index_line_pattern(folder: Path) -> re.Pattern:
     d, _, slug = folder.name.partition("_")
     return re.compile(rf"^- {re.escape(d)} · {re.escape(slug)} · ([^\s(]+)(?:\s*\((.*)\))?\s*$", re.M)
@@ -525,7 +550,7 @@ def scan_video(folder: Path, index: dict[str, dict]) -> dict:
         "duration": (edl or {}).get("total_duration_s") if isinstance(edl, dict) else None,
         "has": {n: (edit / n).exists() for n in ("edl.json", "scenes.json", "sound.json", "sound_report.json",
                                                     "master.ass", "critic.md", "project.md", "feedback.json",
-                                                    "takes_packed.md", "brief.json", "voice_master.mp4")},
+                                                    "takes_packed.md", "brief.json", "voice_master.mp4", REVIEW_NAME)},
     }
 
 
@@ -558,6 +583,7 @@ def video_detail(folder_name: str) -> dict | None:
     return {
         **base,
         "script_text": script,
+        "script_review": read_review(folder),
         "assets": assets_status(folder, parse_assets_table(script)),
         "edl": read_json(edit / "edl.json"),
         "scenes": read_json(edit / "scenes.json"),
@@ -662,6 +688,14 @@ class Handler(SimpleHTTPRequestHandler):
                 brief = write_plan(folder, clean_plan(body))
             except ValueError as exc:
                 return self.send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
+            return self.send_json({"ok": True, "brief": brief})
+        if path.startswith("/api/hook/"):
+            try:
+                folder = video_folder(path[len("/api/hook/"):])
+                brief = choose_hook(folder, body.get("hook"))
+            except ValueError as exc:
+                return self.send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
+            self.log_message("hook %s -> videos/%s", brief["plan"].get("hook_choice"), folder.name)
             return self.send_json({"ok": True, "brief": brief})
         if path.startswith("/api/brief/"):
             try:

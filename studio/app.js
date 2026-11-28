@@ -138,7 +138,13 @@ function newReel() {
 /* ---------- Plan tab (brief + script + assets checklist) ---------- */
 const NEXT_STEP = {
   idea: (f) => `Say in chat: <code>write a script for videos/${esc(f)}</code>. The writer reads this plan and writes the script plus the assets to capture.`,
-  scripted: () => `Capture every asset in the list below (drop each on its row), then record from “Say this”.`,
+  scripted: (f, d) => {
+    const r = d.script_review, choice = (d.plan || {}).hook_choice;
+    if (!r) return `Say in chat: <code>review the script for videos/${esc(f)}</code>. The script critic audits the hook, the beats and the CTA against the brand rules and writes three hooks to pick from.`;
+    if (r.verdict !== "RECORD" && !choice) return `Pick a hook below (or keep the current one), then say <code>apply the review for videos/${esc(f)}</code>.`;
+    if (r.verdict !== "RECORD") return `Say in chat: <code>apply the review for videos/${esc(f)}</code>. The writer puts hook ${esc(choice === "keep" ? "(current)" : choice)} in and applies the fixes, then clears this review; review again until RECORD.`;
+    return `Capture every asset in the list below (drop each on its row), then record from “Say this”.`;
+  },
   assets: (f) => `Record the take from the script, then upload it under <b>Add files</b> on the right. Then say <code>edit videos/${esc(f)}</code>.`,
   raw: (f) => `Say in chat: <code>edit videos/${esc(f)}</code>.`,
 };
@@ -152,6 +158,15 @@ function planTab(d, folder) {
   const notes = sec["recording notes"] || "";
   const next = NEXT_STEP[d.status];
   const a = d.assets || { rows: [], extra: [], complete: false };
+  const rv = d.script_review, choice = p ? p.hook_choice : "";
+  const review = rv ? `<div class="panel review">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">Script review <span class="pill verdict v-${esc((rv.verdict || "").toLowerCase().replace(/\s+/g, "-"))}">${esc(rv.verdict || "")}</span></h3>${rv.updated ? `<span class="muted">${esc(new Date(rv.updated).toLocaleString())}</span>` : ""}</div>
+      ${(rv.fixes || []).length ? `<ol class="fixes">${rv.fixes.map((x) => `<li>${esc(x)}</li>`).join("")}</ol>` : ""}
+      <div class="muted" style="margin:10px 0 6px">Pick the hook, then say <code>apply the review for videos/${esc(folder)}</code>.</div>
+      <div class="hooks">${(rv.hooks || []).map((h) => `<button class="hook ${choice === h.id ? "on" : ""}" data-hook="${esc(h.id)}"><b>${esc(h.id)} · ${esc(h.kind || "")}</b><span class="text">“${esc(h.text)}”</span><span>${esc(h.why || "")}</span></button>`).join("")}
+        <button class="hook keep ${choice === "keep" ? "on" : ""}" data-hook="keep"><b>keep</b><span class="text">the hook as written</span><span>${esc((say.split("\n").find(Boolean) || "").replace(/\[pause\]|\(|\)/g, ""))}</span></button></div>
+      ${rv.measured ? `<div class="row measured muted">${Object.entries(rv.measured).map(([k, v]) => `<span><b>${esc(v)}</b> ${esc(k.replace(/_/g, " "))}</span>`).join("")}</div>` : ""}
+    </div>` : "";
   const dropped = a.rows.filter((r) => r.dropped).length;
   return `
     ${p ? `<div class="panel plan">
@@ -171,7 +186,8 @@ function planTab(d, folder) {
         <div class="row"><button class="primary" type="submit">Save plan</button><button type="button" class="ghost" id="cancelplan">cancel</button></div>
       </form>
     </div>` : `<div class="empty">No plan for this reel. It was created before the funnel existed, or by dropping clips. <a href="#/new" style="color:var(--accent)">Start a new reel</a> to plan one.</div>`}
-    ${next ? `<div class="next"><b>Next step</b><p>${next(folder)}</p></div>` : ""}
+    ${next ? `<div class="next"><b>Next step</b><p>${next(folder, d)}</p></div>` : ""}
+    ${review}
     ${say ? `<div class="panel"><h3>Say this <span class="muted">(read to camera)</span></h3><div class="say">${say.split("\n").filter(Boolean).map((l) => `<p>${esc(l).replace(/\[pause\]/g, '<span class="pause">pause</span>').replace(/\(([^)]+)\)/g, '<b>$1</b>')}</p>`).join("")}</div></div>` : d.script ? "" : `<div class="muted" style="margin:0 0 14px">No script yet.</div>`}
     ${d.script ? `<div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Assets to capture <span class="muted">${dropped}/${a.rows.length} dropped${a.complete ? " · complete" : ""}</span></h3></div>
       ${a.rows.length ? `<table class="assets"><tr><th>#</th><th>file</th><th>what</th><th>highlight on</th><th>type</th><th>status</th></tr>${a.rows.map((r) => `<tr class="${r.dropped ? "ok" : ""}"><td class="mono">${esc(r.n)}</td><td class="mono">${esc(r.file)}</td><td>${esc(r.what)}</td><td>${esc(r.highlight)}</td><td class="muted">${esc(r.type)}</td>
@@ -194,6 +210,10 @@ function wirePlanTab(folder, reload) {
     const r = await (await fetch("/api/plan/" + encodeURIComponent(folder), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
     toast(r.error ? r.error : "plan saved"); if (!r.error) reload();
   });
+  document.querySelectorAll("button.hook").forEach((b) => b.addEventListener("click", async () => {
+    const r = await (await fetch("/api/hook/" + encodeURIComponent(folder), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hook: b.dataset.hook }) })).json();
+    toast(r.error ? r.error : `hook ${b.dataset.hook} chosen`); if (!r.error) reload();
+  }));
   document.querySelectorAll("form.drop").forEach((f) => f.addEventListener("submit", async (e) => {
     e.preventDefault();
     const fd = new FormData(f); fd.set("beat", f.dataset.beat);
