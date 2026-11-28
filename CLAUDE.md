@@ -16,6 +16,7 @@ Conversation-driven video editing, everything local and free. No paid APIs, ever
 - `studio/` — the local dashboard (HTML/JS/CSS) served by `helpers/studio_ui.py`. Read only when changing the UI.
 - `helpers/` — the scripts. Run with `.venv/bin/python helpers/<name>.py` after `source .envrc.studio` (libass ffmpeg on PATH, telemetry off).
 - `.agents/skills/hyperframes*` — read inside the motion agent only.
+- `/Users/munirabbasi/Desktop/munirabbasibrand/brand/` — positioning, pillars (series + reel rules + funnel), voice, proof. The writer reads it before every script; read it yourself before proposing reel ideas or CTAs. Edit it only when I change the positioning in chat.
 
 ## Never
 - Never scan `videos/` or open raw clips unprompted. Inventory only the folder named in the command.

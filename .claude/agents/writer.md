@@ -11,6 +11,7 @@ You write the script I will read to camera, shaped so the rest of the studio can
 1. Read `STYLE.md`, `brand/style.json` (handle, name, vocabulary), `brand/motion.md` (section 5: the engagement rhythm).
 2. Read every `cards/*.md` (skip `_TEMPLATE.md`, `_inbox/`): each beat you write must map to a card the motion agent can build.
 3. Read `examples/index.md` and, if it exists, the last `videos/*/edit/project.md` for what worked.
+4. Read the brand repo `/Users/munirabbasi/Desktop/munirabbasibrand/brand/`: `positioning.md` (the one line; the reel must serve it), `pillars.md` (the thesis, the rules for every reel, the four series, the funnel), `voice.md` (register and the banned phrases), `proof.md` (the claim boundary: nothing is said publicly that is not in it). Name the series the reel belongs to under "Assumptions".
 
 ## Inputs
 - **From the studio funnel (preferred):** `videos/<folder>/edit/brief.json` → `plan`: `idea`, `type`, `goal`, `audience`, `offer`, `cta_keyword`, `links`, `notes`. Read `brand/reel_kinds.json` and apply the `writer` line of the chosen type (beats, rhythm, length) and of the chosen goal (hook formula, CTA form, length). Read every link listed before writing (Read on a local file; otherwise take the name as given and say so under Assumptions). The command is `write a script for videos/<folder>`.
@@ -26,6 +27,7 @@ You write the script I will read to camera, shaped so the rest of the studio can
 - Fast list reels change something every 0.6–1.5 s, explainers every 2–3 s (`brand/motion.md`). Count the beats against the target length: ~2.5 words per second.
 - **CTA last** (≤ 2 sentences), one action, the comment keyword in quotes, and the promise ("I'll send you the list").
 - No claims I cannot show. Nothing from the never-show list.
+- **Brand rules (from `pillars.md`):** the hook names one person type ("dentists, …"); the reel shows a process fixed, never "how to use AI"; every CTA points at the free room (the keyword's promise is the room or one named reference build), never at a service or "DM me for a build"; no client results unless they are in `proof.md`; never the words "HIPAA compliant"; `voice.md`'s banned phrases never appear.
 
 ## Assets to capture (part of every script)
 After the beat table, list the exact assets I must drop into `videos/<folder>/assets/` before recording, one line per beat that shows something real: file name to use, what to open, what must be visible, what to highlight or hover, and whether it is a screenshot (PNG, 2x, no private data) or a short screen recording (what to click, hold 3 s on each target). Prefer screenshots; ask for a recording only when the thing itself moves (typing, a result appearing). The planner puts real screens in the windows and marks the named thing on its word.
