@@ -82,6 +82,7 @@ function wizardStep(step, w) {
       <h2>Who is it for, and what do they get?</h2>
       <label class="field"><span>Audience <em>who, and what they already know</em></span><input name="audience" value="${esc(w.audience)}" placeholder="e.g. founders who use Claude Code but have never scraped anything"></label>
       <label class="field"><span>The offer <em>what you promise at the end</em></span><input name="offer" value="${esc(w.offer)}" placeholder="e.g. the setup steps as a PDF"></label>
+      ${Object.keys(kinds.series || {}).length ? `<label class="field"><span>Series <em>which of the four this belongs to</em></span><select name="series" style="max-width:320px"><option value="">— none —</option>${Object.entries(kinds.series).map(([k, v]) => `<option value="${k}" ${k === w.series ? "selected" : ""}>${esc(v.label)}</option>`).join("")}</select></label>` : ""}
       ${w.goal === "comments" ? `<label class="field"><span>Comment keyword</span><input name="cta_keyword" value="${esc(w.cta_keyword)}" placeholder="e.g. Scrape" style="max-width:220px"></label>` : ""}
       <label class="field"><span>Anything else for the writer <em>tone, what to avoid, a line you want in</em></span><textarea name="notes" rows="3">${esc(w.notes)}</textarea></label>`;
     default: {
@@ -107,7 +108,7 @@ function wizardStep(step, w) {
 
 function newReel() {
   setNav("");
-  WIZ = WIZ || { step: 0, idea: "", slug: "", links: "", type: "", goal: "", audience: "", offer: "", cta_keyword: "", notes: "" };
+  WIZ = WIZ || { step: 0, idea: "", slug: "", links: "", type: "", goal: "", audience: "", offer: "", cta_keyword: "", notes: "", series: "" };
   const w = WIZ;
   app.innerHTML = `
     <div class="wizard">
@@ -233,6 +234,7 @@ function library() {
     <h1>Library</h1><div class="sub">${v.length} reel${v.length === 1 ? "" : "s"} · ${planned} in planning · ${done} done · ${STATE.cards.length}/12 cards · ${STATE.inbox.length} drop${STATE.inbox.length === 1 ? "" : "s"} in the inbox</div>
     <div class="start"><a class="cta" href="#/new"><b>＋ New reel</b><span>idea → type → goal → script → assets → record</span></a>
       <details class="panel" id="newvideo"><summary><b>Just upload clips</b> <span class="muted">— a take or phone clips without a plan, plus a separate voice file if you recorded one</span></summary>${uploadForm(null)}</details></div>
+    ${ideasPanel()}
     <div class="grid">${v.map((x, i) => `
       <a class="card" href="#/video/${encodeURIComponent(x.folder)}" style="animation-delay:${i * 40}ms">
         <div class="thumb ${x.clips[0] && x.clips[0].height > x.clips[0].width ? "vertical" : ""}" style="${x.thumb ? `background-image:url('${x.thumb}')` : ""}">
@@ -251,6 +253,31 @@ function library() {
     </div>`;
   wireUpload(document.querySelector("#newvideo form"));
   if (v.length === 0) document.getElementById("newvideo").open = true;
+  document.querySelectorAll("button.startidea").forEach((b) => b.addEventListener("click", async () => {
+    b.disabled = true;
+    const r = await (await fetch("/api/ideas/start", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ id: b.dataset.id }) })).json();
+    if (r.error) { b.disabled = false; return toast(r.error); }
+    toast(`created videos/${r.folder}`); await loadState(); location.hash = "#/video/" + encodeURIComponent(r.folder);
+  }));
+}
+
+/* ---------- Ideas queue (ideas/queue.json, written by the ideas agent) ---------- */
+function ideasPanel() {
+  const q = STATE.ideas || { items: [] }, kinds = STATE.kinds;
+  const queued = q.items.filter((i) => (i.status || "queued") === "queued");
+  const started = q.items.filter((i) => i.status === "started").length;
+  if (!q.items.length) return `<details class="panel ideas"><summary><b>Ideas queue</b> <span class="muted">— empty. Say <code>plan ideas</code> in chat; the ideas agent writes <code>ideas/queue.json</code>.</span></summary></details>`;
+  const weeks = [...new Set(queued.map((i) => i.week))].sort((a, b) => a - b);
+  return `<details class="panel ideas" open><summary><b>Ideas queue</b> <span class="muted">— ${queued.length} queued · ${started} started · <b>Start</b> creates the reel with the plan filled in</span></summary>
+    ${weeks.map((wk) => `<div class="week"><h4>Week ${esc(wk)}</h4><table class="queue">${queued.filter((i) => i.week === wk).map((i) => `<tr>
+      <td class="mono muted">${esc(i.id)}</td>
+      <td><div class="hook">“${esc(i.hook)}”</div><div class="muted small">${esc(i.idea)}</div></td>
+      <td><span class="pill">${esc((kinds.series[i.series] || {}).label || i.series || "")}</span></td>
+      <td class="muted small">${esc(i.person)}</td>
+      <td><span class="pill kind-type">${esc((kinds.types[i.type] || {}).label || i.type)}</span> <span class="pill kind-goal">${esc((kinds.goals[i.goal] || {}).label || i.goal)}</span>${i.cta_keyword ? ` <span class="pill">“${esc(i.cta_keyword)}”</span>` : ""}</td>
+      <td class="muted small">${esc(i.needs || "")}</td>
+      <td><button class="primary startidea" data-id="${esc(i.id)}">Start</button></td></tr>`).join("")}</table></div>`).join("")}
+  </details>`;
 }
 
 /* ---------- Video ---------- */

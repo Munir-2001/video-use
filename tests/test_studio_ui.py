@@ -299,3 +299,53 @@ def test_video_detail_exposes_script_review(tmp_path, monkeypatch):
     d = ui.video_detail("2026-11-28_y")
     assert d["script_review"]["verdict"] == "FIX FIRST" and [h["id"] for h in d["script_review"]["hooks"]] == ["A", "B", "C"]
     assert d["has"]["script_review.json"] is True
+
+
+def _queue(tmp_path, monkeypatch, items):
+    ideas = tmp_path / "ideas"
+    ideas.mkdir(exist_ok=True)
+    (ideas / "queue.json").write_text(json.dumps({"updated": "x", "items": items}))
+    monkeypatch.setattr(ui, "IDEAS_DIR", ideas)
+    return ideas / "queue.json"
+
+
+def test_read_queue_tolerates_missing_or_broken(tmp_path, monkeypatch):
+    monkeypatch.setattr(ui, "IDEAS_DIR", tmp_path / "nope")
+    assert ui.read_queue() == {"items": [], "updated": None}
+    q = _queue(tmp_path, monkeypatch, [{"id": "r01"}, {"no": "id"}, "junk"])
+    assert [i["id"] for i in ui.read_queue()["items"]] == ["r01"]
+    q.write_text("{not json")
+    assert ui.read_queue()["items"] == []
+
+
+def test_start_idea_creates_reel_and_marks_started(tmp_path, monkeypatch):
+    _funnel(tmp_path, monkeypatch)
+    (tmp_path / "reel_kinds.json").write_text(json.dumps({**KINDS, "goals": {"comments": {"label": "Comments"}},
+                                                          "series": {"build_your_own": {"label": "Build your own"}}}))
+    item = {"id": "r07", "week": 3, "series": "build_your_own", "person": "dentists",
+            "hook": "Dentists, your front desk misses half your calls.", "idea": "Dentist front desk agent built live",
+            "type": "explainer", "goal": "comments", "audience": "dentists who own the practice", "offer": "the build",
+            "cta_keyword": "FRONTDESK", "on_screen": "the agent answering", "needs": "a demo calendar", "status": "queued"}
+    q = _queue(tmp_path, monkeypatch, [item, {"id": "r08", "status": "started", "idea": "x"}])
+
+    result = ui.start_idea("r07")
+
+    plan = result["brief"]["plan"]
+    assert result["folder"].endswith("_dentist-front-desk-agent-built-live") and plan["series"] == "build_your_own"
+    assert plan["cta_keyword"] == "FRONTDESK" and plan["person"] == "dentists" and "needs: a demo calendar" in plan["notes"]
+    assert ui.index_status(tmp_path / result["folder"]) == "idea"
+    items = {i["id"]: i for i in json.loads(q.read_text())["items"]}
+    assert items["r07"]["status"] == "started" and items["r07"]["started_folder"] == result["folder"]
+    assert items["r08"]["status"] == "started"
+    with pytest.raises(ValueError):
+        ui.start_idea("r07")  # already started
+    with pytest.raises(ValueError):
+        ui.start_idea("r99")
+
+
+def test_clean_plan_validates_series_when_given():
+    kinds = {**KINDS, "series": {"build_your_own": {"label": "b"}}}
+    assert ui.clean_plan({"idea": "x", "type": "explainer", "goal": "views", "series": "build_your_own"}, kinds)["series"] == "build_your_own"
+    assert ui.clean_plan({"idea": "x", "type": "explainer", "goal": "views"}, kinds)["series"] == ""
+    with pytest.raises(ValueError):
+        ui.clean_plan({"idea": "x", "type": "explainer", "goal": "views", "series": "nope"}, kinds)

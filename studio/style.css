@@ -207,3 +207,9 @@ table.assets tr.ok td.mono{color:var(--ok)}
 .hook:hover{transform:translateY(-2px);border-color:var(--accent-2)}
 .hook.on{border-color:var(--accent);background:rgba(244,80,42,.08)} .hook.on b{color:var(--accent)}
 .review .measured{gap:16px;margin-top:12px;font-size:12.5px} .review .measured b{color:var(--text)}
+
+/* ideas queue */
+.panel.ideas{margin:0 0 18px} .panel.ideas summary{cursor:pointer} .panel.ideas summary code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
+.ideas .week h4{margin:14px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+table.queue td{vertical-align:top;padding:8px 8px} table.queue .hook{font-family:var(--serif);font-style:italic;font-size:17px;line-height:1.25}
+table.queue .small{font-size:12.5px;line-height:1.35} table.queue .startidea{padding:6px 12px;font-size:13px}

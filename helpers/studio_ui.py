@@ -39,7 +39,10 @@ REEL_KINDS_PATH = REPO / "brand" / "reel_kinds.json"
 ASSET_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp4", ".mov", ".webm", ".m4v"}
 ASSETS_HEADING = "## assets to capture"
 MANIFEST_NAME = "manifest.json"
-PLAN_TEXT_LIMITS = {"idea": 300, "audience": 300, "offer": 300, "cta_keyword": 40, "notes": 2000}
+PLAN_TEXT_LIMITS = {"idea": 300, "audience": 300, "offer": 300, "cta_keyword": 40, "notes": 2000, "series": 40, "person": 60, "hook": 200}
+IDEAS_DIR = REPO / "ideas"
+QUEUE_NAME = "queue.json"
+IDEA_STATUSES = ("queued", "started", "dropped")
 PLAN_MAX_LINKS = 20
 EARLY_STATUSES = ("idea", "scripted")  # the server may advance these; later statuses belong to the agents
 SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]+")
@@ -294,6 +297,9 @@ def clean_plan(fields: dict, kinds: dict | None = None) -> dict:
         raise ValueError(f"type must be one of: {', '.join(kinds['types'])}")
     if goal not in kinds["goals"]:
         raise ValueError(f"goal must be one of: {', '.join(kinds['goals'])}")
+    series = text.get("series", "")
+    if series and series not in (kinds.get("series") or {}):
+        raise ValueError(f"series must be one of: {', '.join(kinds.get('series') or {})}")
     links = fields.get("links", [])
     if isinstance(links, str):
         links = links.splitlines()
@@ -318,6 +324,33 @@ def write_plan(folder: Path, plan: dict) -> dict:
     brief.setdefault("created", stamp)
     path.write_text(json.dumps(brief, indent=2, ensure_ascii=False) + "\n")
     return brief
+
+
+def read_queue() -> dict:
+    """ideas/queue.json as {"items": [...], "updated": ...}; empty when missing or broken."""
+    path = IDEAS_DIR / QUEUE_NAME
+    data = read_json(path) if path.exists() else None
+    if not isinstance(data, dict) or not isinstance(data.get("items"), list):
+        return {"items": [], "updated": None}
+    return {"items": [i for i in data["items"] if isinstance(i, dict) and i.get("id")], "updated": data.get("updated")}
+
+
+def start_idea(idea_id: str) -> dict:
+    """Create the reel for a queued idea (same path as the wizard) and mark the item started."""
+    queue = read_queue()
+    item = next((i for i in queue["items"] if str(i.get("id")) == str(idea_id)), None)
+    if item is None:
+        raise ValueError(f"no idea {idea_id!r} in ideas/{QUEUE_NAME}")
+    if item.get("status", "queued") != "queued":
+        raise ValueError(f"idea {idea_id} is already {item.get('status')}")
+    fields = {k: item.get(k, "") for k in ("idea", "type", "goal", "audience", "offer", "cta_keyword", "series", "person", "hook")}
+    notes = "\n".join(f"{k}: {item[k]}" for k in ("on_screen", "needs") if item.get(k))
+    result = create_reel({**fields, "notes": notes, "slug": item.get("slug", "")})
+    items = [{**i, "status": "started", "started_folder": result["folder"], "started": now_iso()} if i is item else i
+             for i in queue["items"]]
+    IDEAS_DIR.mkdir(exist_ok=True)
+    (IDEAS_DIR / QUEUE_NAME).write_text(json.dumps({"updated": now_iso(), "items": items}, indent=2, ensure_ascii=False) + "\n")
+    return {**result, "idea": idea_id}
 
 
 REVIEW_NAME = "script_review.json"
@@ -610,7 +643,7 @@ def state() -> dict:
     how = (REPO / "HOW_IT_WORKS.md").read_text() if (REPO / "HOW_IT_WORKS.md").exists() else ""
     return {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "videos": scan_videos(), "cards": scan_cards(), "style": parse_style_rules(style),
-            "decisions": parse_decisions(decisions), "how": how, "kinds": reel_kinds(),
+            "decisions": parse_decisions(decisions), "how": how, "kinds": reel_kinds(), "ideas": read_queue(),
             "inbox": sorted(p.name for p in (CARDS_DIR / "_inbox").iterdir() if p.is_file() and p.name != "links.md")
             if (CARDS_DIR / "_inbox").is_dir() else []}
 
@@ -689,6 +722,13 @@ class Handler(SimpleHTTPRequestHandler):
             except ValueError as exc:
                 return self.send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
             return self.send_json({"ok": True, "brief": brief})
+        if path == "/api/ideas/start":
+            try:
+                result = start_idea(str(body.get("id", "")))
+            except ValueError as exc:
+                return self.send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
+            self.log_message("idea %s -> videos/%s", result["idea"], result["folder"])
+            return self.send_json({"ok": True, **result})
         if path.startswith("/api/hook/"):
             try:
                 folder = video_folder(path[len("/api/hook/"):])

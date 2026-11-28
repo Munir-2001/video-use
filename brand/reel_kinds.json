@@ -1,5 +1,5 @@
 {
-  "_note": "One source of truth for the New-reel funnel. The studio wizard shows `label` + `hint`; the writer applies `writer` for the chosen type and goal; the planner applies `planner`. Edit here, never in the UI or the agents.",
+  "_note": "One source of truth for the New-reel funnel. The studio wizard shows `label` + `hint`; the writer applies `writer` for the chosen type and goal; the planner applies `planner`. Edit here, never in the UI or the agents. `series` mirrors the four series in the brand repo's brand/pillars.md (keys used by ideas/queue.json and the wizard).",
   "types": {
     "explainer": {
       "label": "Explainer",
@@ -71,5 +71,23 @@
     "notes",
     "done",
     "archived"
-  ]
+  ],
+  "series": {
+    "build_your_own": {
+      "label": "Build your own",
+      "hint": "An owner's tool built live on screen, start to finish."
+    },
+    "what_not_to_automate": {
+      "label": "What not to automate",
+      "hint": "The data and decisions that never go into the model; which plan to buy."
+    },
+    "built_for": {
+      "label": "Built for a …",
+      "hint": "Your own setup now; client builds once proof.md has them."
+    },
+    "back_office": {
+      "label": "The owner's back office",
+      "hint": "The running system, what broke, what it costs vs an agency."
+    }
+  }
 }
