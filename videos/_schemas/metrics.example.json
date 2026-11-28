@@ -1,0 +1,16 @@
+{
+  "folder": "2026-11-28_frontdesk",
+  "cta_keyword": "FRONTDESK",
+  "posts": {
+    "tiktok":    {"id": "7xxxxxxxxxxxxxxxxxx", "url": "https://www.tiktok.com/@handle/video/7xxx", "posted": "2026-11-29T12:00:00+00:00"},
+    "instagram": {"id": "Cxxxxxxxxxx", "url": "https://www.instagram.com/reel/Cxxx/", "posted": "2026-11-29T12:00:00+00:00"}
+  },
+  "snapshots": [
+    {"at": "2026-11-30T12:00:00+00:00", "platform": "tiktok", "views": 1240, "reach": 1100, "likes": 61, "comments": 9,
+     "keyword_comments": 4, "saves": 18, "shares": 7, "profile_visits": 23, "follows": 5, "avg_watch_s": 14.2, "completion_rate": 0.31}
+  ],
+  "leads": [
+    {"at": "2026-11-30T13:05:00+00:00", "platform": "tiktok", "via": "comment", "joined_room": true, "note": "dentist, asked about the sheet"}
+  ],
+  "updated": "2026-11-30T12:00:00+00:00"
+}

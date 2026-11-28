@@ -1,0 +1,19 @@
+{
+  "folder": "2026-11-28_frontdesk",
+  "cta_keyword": "FRONTDESK",
+  "job": "phone",
+  "series": "build_your_own",
+  "hook_mode": "person",
+  "final": "edit/final.mp4",
+  "cover_text": "Your front desk misses calls",
+  "links": {"room": "https://example.com/room?src=frontdesk"},
+  "platforms": {
+    "tiktok":    {"caption": "...", "hashtags": ["claudecode", "smallbusiness", "dentist"], "first_comment": "Comment FRONTDESK and I'll send you the build, start to finish."},
+    "instagram": {"caption": "...", "hashtags": ["claudecode", "smallbusiness"], "first_comment": "Comment FRONTDESK and I'll DM you the build."},
+    "facebook":  {"caption": "... (longer, tells the story)", "first_comment": "Comment FRONTDESK for the build."},
+    "youtube":   {"title": "Your front desk misses calls. Watch AI answer one.", "description": "...", "pinned_comment": "The build is in the free room: https://example.com/room?src=frontdesk"},
+    "linkedin":  {"post": "... (a short post in its own right, no keyword gimmick)"},
+    "x":         {"post": "... (the build-log angle, the mess)"}
+  },
+  "updated": "2026-11-29T10:00:00+00:00"
+}

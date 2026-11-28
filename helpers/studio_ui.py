@@ -595,7 +595,7 @@ def scan_videos() -> list[dict]:
         return []
     index_text = (VIDEOS_DIR / "index.md").read_text() if (VIDEOS_DIR / "index.md").exists() else ""
     index = {e["slug"]: e for e in parse_index(index_text)}
-    folders = sorted((p for p in VIDEOS_DIR.iterdir() if p.is_dir()), reverse=True)
+    folders = sorted((p for p in VIDEOS_DIR.iterdir() if p.is_dir() and not p.name.startswith("_")), reverse=True)
     return [scan_video(f, index) for f in folders]
 
 
