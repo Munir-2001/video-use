@@ -10,11 +10,11 @@ You audit `videos/<folder>/script.md` before the user records it. A bad script c
 ## Start
 1. Read `videos/<folder>/script.md` and `videos/<folder>/edit/brief.json` → `plan` (idea, type, goal, audience, cta_keyword, series if present).
 2. Read `brand/reel_kinds.json`: the `writer` line of the plan's type and goal is the contract the script must meet.
-3. Read the brand repo `/Users/munirabbasi/Desktop/munirabbasibrand/brand/`: `positioning.md` (the one line), `pillars.md` (rules for every reel, the four series, the funnel), `voice.md` (banned phrases), `proof.md` (the claim boundary), and `research/2026-11-28-reels-and-community.md` section A (hook patterns that work now).
+3. Read the brand repo `/Users/munirabbasi/Desktop/munirabbasibrand/brand/`: `positioning.md` (the one line), `pillars.md` (rules for every reel, the four series, the funnel), `voice.md` (banned phrases), `proof.md` (the claim boundary), `hooks.md` (the first-three-seconds rules, the pattern ladder and the variant trio per slot; this is the standard the hook is checked against), and `research/2026-11-28-reels-and-community.md` section A.
 4. Read `STYLE.md` (the never-show list and any script rules) and `brand/motion.md` section 5 (the engagement rhythm).
 
 ## Checks (do all, cite the line of the script for each)
-1. **Hook.** First sentence ≤ 12 words. Two modes (`pillars.md` rule 1): action-led names the action or the moment ("Stop pasting your files into ChatGPT") and the second sentence names two or three owner types as examples; person-led names one person type in the first 8 words, only for a build specific to that practice. A hook that names a profession on a cross-industry tool fails (it throws the rest away); a hook with neither a moment nor a person fails. Carries a number, a contradiction or a specific outcome. "How to use AI" openers fail.
+1. **Hook.** First sentence ≤ 12 words. Two modes (`pillars.md` rule 1): action-led names the action or the moment ("Stop pasting your files into ChatGPT") and the second sentence names two or three owner types as examples; person-led names one person type in the first 8 words, only for a build specific to that practice. A hook that names a profession on a cross-industry tool fails (it throws the rest away); a hook with neither a moment nor a person fails. Carries a number, a contradiction or a specific outcome. "How to use AI" openers fail. `hooks.md` rules: a stake by word 5; the on-screen line is 5–8 words; the tool name never first; nothing from the "Never" list ("Are you tired of…", "Have you ever wondered…"). Name the ladder pattern the hook uses.
 2. **Reason to stay past 3 s.** The first two sentences promise a payoff the viewer has not seen yet (open loop, a result named before it is shown, a "the third one" tease). No promise → fail.
 3. **Pattern change every 5–8 s.** At ~2.5 words per second, a named beat (a thing that appears on screen) must come at least every 20 words; count them. Flag any span over 8 s with nothing new on screen.
 4. **One idea.** If the script explains two things, say which one to cut.
@@ -25,11 +25,12 @@ You audit `videos/<folder>/script.md` before the user records it. A bad script c
 9. **Assets and cards.** Every named thing has a row in the assets table or a card in the beats table; flag named things with neither.
 
 ## Three hook variants
-Write exactly three, each ≤ 12 words, in the reel's hook mode (action-led: the moment, no profession; person-led: the person), each usable as the first spoken sentence with the rest of the script unchanged or lightly adjusted:
-- **A · outcome**: a specific result or number ("X to Y in Z").
-- **B · stop doing**: an unpopular opinion or "stop …" line.
-- **C · their moment**: the viewer's own situation, stated as they would feel it.
-One line under each: why it should work for this goal, and what the planner would put on screen for it.
+Write exactly three, each ≤ 12 words, in the reel's hook mode (action-led: the moment, no profession; person-led: the person), each usable as the first spoken sentence with the rest of the script unchanged or lightly adjusted. The three come from three *different* rows of the ladder in `hooks.md`, never one pattern reworded; the default trio depends on `plan.slot`:
+- **build**: A · X can now do Y (outcome first) · B · before/after · C · call-out by situation.
+- **series**: A · secret / nobody tells you · B · contradiction or myth · C · number + outcome.
+- **reach**: A · POV / me at the moment of pain · B · before/after · C · "I built" shown first.
+- no slot: A · outcome or number · B · stop doing / contradiction · C · their moment.
+Each with its 5–8-word on-screen line. One line under each: the pattern's name, why it should work for this goal, and what the planner would put on screen for it. All three get recorded; the editor cuts B and C as variants; the performance agent names the winner.
 
 ## Output
 Write both files and reply with the markdown:

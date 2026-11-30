@@ -2,6 +2,12 @@
 
 Append-only, newest first. Format: `## date · title` then Why / Trade-off / Alternatives / Status.
 
+## 2026-11-30 · Hooks have a bank: `brand/hooks.md` in the brand repo; the critic's trio follows the slot
+**Why:** The hook is the whole game in the first 1.5 s (CreatorHouse: 58% vs 35% retention) and the queue's hooks were written from taste. A 58-hook study by pattern with medians now exists (`brand/hooks.md`: rules with data, the 12-pattern ladder, rewrites per job, a never list).
+**Change:** writer and script_critic read `hooks.md`; the critic's three variants come from three different ladder rows chosen by `plan.slot` (build: X-can-now-do-Y · before/after · call-out; series: secret · contradiction · number+outcome; reach: POV · before/after · I-built), each with its 5–8-word on-screen line, so the variants the editor cuts are real alternatives the performance agent can rank. The ideas agent already reads the research file the bank was built from.
+**Trade-off:** most counts are YouTube Shorts and Virlo, not TikTok/Instagram (login walls). The medians are direction, not law; the performance agent's variant comparison is what makes them ours.
+**Status:** done.
+
 ## 2026-11-30 · Instagram and Facebook numbers are pulled, not typed (`helpers/meta_stats.py`)
 **Why:** The user asked for the stats to be pulled. Meta's Graph API is free on one's own accounts and works with the app in development mode for its admin, so no review and no paid API. Typing numbers was the weakest link in the market loop.
 **Change:** `helpers/meta_stats.py`: `--check` validates the token (`debug_token`), exchanges a 1-hour token for a 60-day one when app id and secret are in `.env.meta`, discovers the Page and the linked Instagram business account and saves their ids; a run lists IG media and Page reels/videos since `--days`, matches each reel folder by the post URL/id in `metrics.json` or by the keyword in the caption, records the post if it was unrecorded, and appends one snapshot per platform, variant and day through `studio_ui.append_metrics` (same validation as the Numbers tab). IG metrics: views, reach, likes, comments, saved, shares, avg watch; profile_visits and follows when the API gives them. FB reels: plays, unique impressions, avg watch, likes, shares, comments. `.env.meta` is git-ignored; `.env.meta.example` documents the permissions.
