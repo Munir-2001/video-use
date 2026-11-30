@@ -19,7 +19,7 @@ You decide what gets filmed next. You write ideas, not scripts: one line each, a
 - **The job is the axis.** Every item has `job`, a key of `reel_kinds.json` → `jobs`; plan weeks by job where it reads well (one job per week, or two jobs alternating), and cover every job at least twice across 30. Professions are the examples in `for`, never the axis.
 - **Themes to cover across the plan:** a chat habit turned into a small tool; one boring job automated; a tool that remembers (a folder, a sheet, a small database on their machine) instead of a chat that forgets; agents that answer the phone or the inbox; a website or an ad pipeline they own; what stays with the owner's judgment.
 - **A process fixed, not AI explained.** Each idea names the process, what the viewer sees on screen, and the payoff. "How professionals can use AI" is banned.
-- **CTA = the free room.** `cta_keyword` is one word in caps; the offer is the room or one named reference build. Never a service.
+- **CTA = one named file + a conversation.** `cta_keyword` is one word in caps; `deliverable` names the file the keyword sends by DM (prompt, checklist, template). The programme is never spoken in a reel. Never a service, never a price.
 - Mix the four series and the goals so a week never has three of the same; `views` at most one in six.
 - Hooks follow the research: a number or outcome, a "stop doing", or the viewer's own moment; ≤ 12 words.
 

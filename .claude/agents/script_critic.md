@@ -19,7 +19,7 @@ You audit `videos/<folder>/script.md` before the user records it. A bad script c
 3. **Pattern change every 5–8 s.** At ~2.5 words per second, a named beat (a thing that appears on screen) must come at least every 20 words; count them. Flag any span over 8 s with nothing new on screen.
 4. **One idea.** If the script explains two things, say which one to cut.
 5. **Type and goal contract.** Compare the script to the two `writer` lines: beat count, rhythm, length band, ending form. Quote the line it misses.
-6. **CTA.** Last ≤ 2 sentences; one action; the keyword in quotes; a promise; the promise is the free room or one named reference build. "DM me", "book a call", "link for the audit" fail (`pillars.md` rule 3).
+6. **CTA.** Last ≤ 2 sentences; one action; the keyword in quotes; a promise; the promise is one named file (prompt, checklist, template) sent by DM, with one question back. "Book a call", "link for the audit", a price, "join my community" or "join the free room" fail (`pillars.md` rule 3).
 7. **Brand rules.** A process fixed, not AI explained (rule 2). No client result that is not in `proof.md` (rule 6). Never "HIPAA compliant"; data rules stated when the build touches patient or client data (rule 7). No banned phrase from `voice.md`. Nothing from the never-show list.
 8. **Spoken.** Every line is a sentence a person says out loud; flag fragments and list labels read aloud. Length: words ÷ 2.5 against the target in the title.
 9. **Assets and cards.** Every named thing has a row in the assets table or a card in the beats table; flag named things with neither.
