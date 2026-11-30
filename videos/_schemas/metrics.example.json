@@ -2,15 +2,17 @@
   "folder": "2026-11-28_frontdesk",
   "cta_keyword": "FRONTDESK",
   "posts": {
-    "tiktok":    {"id": "7xxxxxxxxxxxxxxxxxx", "url": "https://www.tiktok.com/@handle/video/7xxx", "posted": "2026-11-29T12:00:00+00:00"},
-    "instagram": {"id": "Cxxxxxxxxxx", "url": "https://www.instagram.com/reel/Cxxx/", "posted": "2026-11-29T12:00:00+00:00"}
+    "tiktok":      {"id": "7xxxxxxxxxxxxxxxxxx", "url": "https://www.tiktok.com/@handle/video/7xxx", "posted": "2026-11-29T12:00:00+00:00"},
+    "instagram:A": {"id": "Cxxxxxxxxxx", "url": "https://www.instagram.com/reel/Cxxx/", "posted": "2026-11-29T12:00:00+00:00", "variant": "A"},
+    "instagram:B": {"id": "Cyyyyyyyyyy", "url": "https://www.instagram.com/reel/Cyyy/", "posted": "2026-11-30T12:00:00+00:00", "variant": "B"}
   },
   "snapshots": [
     {"at": "2026-11-30T12:00:00+00:00", "platform": "tiktok", "views": 1240, "reach": 1100, "likes": 61, "comments": 9,
-     "keyword_comments": 4, "saves": 18, "shares": 7, "profile_visits": 23, "follows": 5, "avg_watch_s": 14.2, "completion_rate": 0.31}
+     "keyword_comments": 4, "saves": 18, "shares": 7, "profile_visits": 23, "follows": 5, "avg_watch_s": 14.2, "completion_rate": 0.31},
+    {"at": "2026-11-30T12:00:00+00:00", "platform": "instagram", "variant": "A", "views": 410, "likes": 20, "comments": 6, "keyword_comments": 3, "saves": 9, "shares": 2, "follows": 2}
   ],
   "leads": [
-    {"at": "2026-11-30T13:05:00+00:00", "platform": "tiktok", "via": "comment", "joined_room": true, "note": "dentist, asked about the sheet"}
+    {"at": "2026-11-30T13:05:00+00:00", "platform": "instagram", "via": "comment", "variant": "A", "file_sent": true, "call_booked": false, "joined": false, "note": "dentist, asked about the sheet"}
   ],
   "updated": "2026-11-30T12:00:00+00:00"
 }

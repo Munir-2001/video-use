@@ -349,3 +349,64 @@ def test_clean_plan_validates_series_when_given():
     assert ui.clean_plan({"idea": "x", "type": "explainer", "goal": "views"}, kinds)["series"] == ""
     with pytest.raises(ValueError):
         ui.clean_plan({"idea": "x", "type": "explainer", "goal": "views", "series": "nope"}, kinds)
+
+
+def test_start_idea_copies_deliverable_into_plan(tmp_path, monkeypatch):
+    _funnel(tmp_path, monkeypatch)
+    (tmp_path / "reel_kinds.json").write_text(json.dumps({**KINDS, "goals": {"comments": {"label": "Comments"}}}))
+    item = {"id": "r40", "idea": "Receipts folder fills the sheet", "type": "explainer", "goal": "comments",
+            "cta_keyword": "RECEIPTS", "deliverable": "the receipts-to-sheet prompt, one page", "status": "queued"}
+    _queue(tmp_path, monkeypatch, [item])
+
+    plan = ui.start_idea("r40")["brief"]["plan"]
+
+    assert plan["deliverable"] == "the receipts-to-sheet prompt, one page"
+
+
+def _reel(tmp_path, monkeypatch, keyword="RECEIPTS"):
+    monkeypatch.setattr(ui, "VIDEOS_DIR", tmp_path)
+    folder = tmp_path / "2026-12-01_receipts"
+    (folder / "edit").mkdir(parents=True)
+    (folder / "edit" / "brief.json").write_text(json.dumps({"plan": {"cta_keyword": keyword}}))
+    return folder
+
+
+def test_append_metrics_adds_post_snapshot_and_lead_and_keeps_history(tmp_path, monkeypatch):
+    folder = _reel(tmp_path, monkeypatch)
+
+    ui.append_metrics(folder, "post", {"platform": "instagram", "variant": "a", "url": "https://instagram.com/reel/x", "id": "x"})
+    ui.append_metrics(folder, "snapshot", {"platform": "instagram", "variant": "A", "at": "2026-12-02T12:00:00+00:00", "views": "1240", "saves": 18, "completion_rate": "0.31"})
+    ui.append_metrics(folder, "snapshot", {"platform": "tiktok", "views": 90})
+    data = ui.append_metrics(folder, "lead", {"platform": "instagram", "via": "comment", "file_sent": True, "call_booked": False, "note": "asked about the sheet"})
+
+    assert data["cta_keyword"] == "RECEIPTS"
+    assert data["posts"]["instagram:A"]["url"] == "https://instagram.com/reel/x" and data["posts"]["instagram:A"]["variant"] == "A"
+    assert [s["platform"] for s in data["snapshots"]] == ["instagram", "tiktok"]
+    assert data["snapshots"][0] == {"at": "2026-12-02T12:00:00+00:00", "platform": "instagram", "variant": "A", "views": 1240, "saves": 18, "completion_rate": 0.31}
+    assert "variant" not in data["snapshots"][1]
+    assert data["leads"][0]["file_sent"] is True and data["leads"][0]["joined"] is False and data["leads"][0]["note"] == "asked about the sheet"
+    assert json.loads((folder / "edit" / "metrics.json").read_text())["leads"] == data["leads"]
+    assert ui.read_metrics(folder)["snapshots"] == data["snapshots"]
+
+
+def test_append_metrics_rejects_bad_input(tmp_path, monkeypatch):
+    folder = _reel(tmp_path, monkeypatch)
+    for kind, row in [("views", {"platform": "tiktok"}), ("snapshot", {"platform": "myspace", "views": 1}),
+                      ("snapshot", {"platform": "tiktok"}), ("snapshot", {"platform": "tiktok", "views": "lots"}),
+                      ("snapshot", {"platform": "tiktok", "views": -1}), ("lead", {"platform": "tiktok", "via": "fax"}),
+                      ("post", {"platform": "tiktok", "variant": "not a label!"})]:
+        with pytest.raises(ValueError):
+            ui.append_metrics(folder, kind, row)
+    assert not (folder / "edit" / "metrics.json").exists()
+
+
+def test_video_detail_exposes_metrics_and_publish(tmp_path, monkeypatch):
+    folder = _reel(tmp_path, monkeypatch)
+    (tmp_path / "index.md").write_text("- 2026-12-01 · receipts · idea\n")
+    ui.append_metrics(folder, "snapshot", {"platform": "tiktok", "views": 5})
+    (folder / "edit" / "publish.json").write_text(json.dumps({"cta_keyword": "RECEIPTS", "variants": {"A": {}}}))
+
+    d = ui.video_detail(folder.name)
+
+    assert d["metrics"]["snapshots"][0]["views"] == 5 and d["publish"]["variants"] == {"A": {}}
+    assert d["has"]["metrics.json"] is True and d["has"]["publish.json"] is True

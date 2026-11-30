@@ -83,7 +83,8 @@ function wizardStep(step, w) {
       <label class="field"><span>Audience <em>who, and what they already know</em></span><input name="audience" value="${esc(w.audience)}" placeholder="e.g. founders who use Claude Code but have never scraped anything"></label>
       <label class="field"><span>The offer <em>what you promise at the end</em></span><input name="offer" value="${esc(w.offer)}" placeholder="e.g. the setup steps as a PDF"></label>
       ${Object.keys(kinds.series || {}).length ? `<label class="field"><span>Series <em>which of the four this belongs to</em></span><select name="series" style="max-width:320px"><option value="">— none —</option>${Object.entries(kinds.series).map(([k, v]) => `<option value="${k}" ${k === w.series ? "selected" : ""}>${esc(v.label)}</option>`).join("")}</select></label>` : ""}
-      ${w.goal === "comments" ? `<label class="field"><span>Comment keyword</span><input name="cta_keyword" value="${esc(w.cta_keyword)}" placeholder="e.g. Scrape" style="max-width:220px"></label>` : ""}
+      ${w.goal === "comments" ? `<label class="field"><span>Comment keyword</span><input name="cta_keyword" value="${esc(w.cta_keyword)}" placeholder="e.g. Scrape" style="max-width:220px"></label>
+      <label class="field"><span>The file the keyword sends <em>prompt, checklist or template, named</em></span><input name="deliverable" value="${esc(w.deliverable)}" placeholder="e.g. the one-page invoice-chaser prompt"></label>` : ""}
       <label class="field"><span>Anything else for the writer <em>tone, what to avoid, a line you want in</em></span><textarea name="notes" rows="3">${esc(w.notes)}</textarea></label>`;
     default: {
       const t = kinds.types[w.type] || {}, g = kinds.goals[w.goal] || {};
@@ -98,6 +99,7 @@ function wizardStep(step, w) {
           ${w.audience ? `<b>audience</b><span>${esc(w.audience)}</span>` : ""}
           ${w.offer ? `<b>offer</b><span>${esc(w.offer)}</span>` : ""}
           ${w.cta_keyword ? `<b>keyword</b><span>“${esc(w.cta_keyword)}”</span>` : ""}
+          ${w.deliverable ? `<b>sends</b><span>${esc(w.deliverable)}</span>` : ""}
           ${w.links.trim() ? `<b>links</b><span>${esc(w.links.trim().split("\n").length)} to read</span>` : ""}
         </div>
       </div>
@@ -108,7 +110,7 @@ function wizardStep(step, w) {
 
 function newReel() {
   setNav("");
-  WIZ = WIZ || { step: 0, idea: "", slug: "", links: "", type: "", goal: "", audience: "", offer: "", cta_keyword: "", notes: "", series: "" };
+  WIZ = WIZ || { step: 0, idea: "", slug: "", links: "", type: "", goal: "", audience: "", offer: "", cta_keyword: "", deliverable: "", notes: "", series: "" };
   const w = WIZ;
   app.innerHTML = `
     <div class="wizard">
@@ -320,7 +322,7 @@ async function video(folder) {
         </div>
         <div id="cue" class="muted" style="margin-top:8px;min-height:22px;font-size:18px;font-weight:700"></div>
 
-        <div class="tabs" id="tabs">${["Plan", "Cut", "Scenes", "Sound", "Captions", "Animations", "Critic", "Transcript", "Memory"].map((t) => `<button data-tab="${t}">${t}</button>`).join("")}</div>
+        <div class="tabs" id="tabs">${["Plan", "Cut", "Scenes", "Sound", "Captions", "Animations", "Critic", "Numbers", "Transcript", "Memory"].map((t) => `<button data-tab="${t}">${t}</button>`).join("")}</div>
         <div id="tabbody"></div>
       </div>
       <aside>
@@ -410,12 +412,58 @@ async function video(folder) {
     Captions: () => d.captions.length ? `<table><tr><th>start</th><th>end</th><th>cue (highlighted word in yellow)</th></tr>${d.captions.map((c) => `<tr><td class="mono">${fmt(c.start)}</td><td class="mono">${fmt(c.end)}</td><td>${c.text.split(" ").map((w, i) => (i === c.hl ? `<b style="color:var(--accent)">${esc(w)}</b>` : esc(w))).join(" ")}</td></tr>`).join("")}</table>` : `<div class="empty">No master.ass yet.</div>`,
     Animations: () => d.animations.length ? d.animations.map((a) => `<div class="anim">${a.landing ? `<img src="${a.landing}" alt="landing frame">` : `<div></div>`}<div><b>${esc(a.slot)}</b>${a.render ? ` · <a href="${a.render}" target="_blank" style="color:var(--accent-2)">open render</a>` : ""}<details><summary>reasoning</summary><pre>${esc(a.reasoning)}</pre></details></div></div>`).join("") : `<div class="empty">No animation slots yet.</div>`,
     Critic: () => d.critic ? `<pre>${esc(d.critic)}</pre>` : `<div class="empty">No critic report yet.</div>`,
+    Numbers: () => numbersTab(d),
     Transcript: () => d.takes_packed ? `<pre>${esc(d.takes_packed)}</pre>` : `<div class="empty">Not transcribed yet.</div>`,
     Memory: () => d.project ? `<pre>${esc(d.project)}</pre>` : `<div class="empty">No project.md yet (written at the end of the first session).</div>`,
   };
-  const show = (name) => { body.innerHTML = tabs[name](); document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === name)); if (name === "Plan") wirePlanTab(folder, () => video(folder)); };
+  const show = (name) => { body.innerHTML = tabs[name](); document.querySelectorAll("#tabs button").forEach((b) => b.classList.toggle("active", b.dataset.tab === name)); if (name === "Plan") wirePlanTab(folder, () => video(folder)); if (name === "Numbers") wireNumbersTab(folder, () => video(folder).then(() => show("Numbers"))); };
   document.querySelectorAll("#tabs button").forEach((b) => b.addEventListener("click", () => show(b.dataset.tab)));
   show(edl ? "Cut" : "Plan");
+}
+
+/* ---------- Numbers tab (edit/metrics.json, the Postiz contract, typed by hand until an importer exists) ---------- */
+const PLATFORMS = ["tiktok", "instagram", "youtube", "facebook", "linkedin", "x"];
+const SNAP_FIELDS = [["views", "views"], ["reach", "reach"], ["likes", "likes"], ["comments", "comments"], ["keyword_comments", "keyword comments"], ["saves", "saves"], ["shares", "shares"], ["profile_visits", "profile visits"], ["follows", "follows"], ["avg_watch_s", "avg watch s"], ["completion_rate", "completion 0–1"]];
+const latestSnapshots = (m) => { const seen = {}; [...(m.snapshots || [])].sort((a, b) => String(a.at).localeCompare(String(b.at))).forEach((s) => { seen[s.platform + (s.variant ? ":" + s.variant : "")] = s; }); return Object.entries(seen); };
+function numbersTab(d) {
+  const m = d.metrics || { posts: {}, snapshots: [], leads: [] };
+  const latest = latestSnapshots(m);
+  const leads = m.leads || [];
+  const count = (k) => leads.filter((l) => l[k]).length;
+  const variants = d.publish && d.publish.variants ? Object.keys(d.publish.variants) : [];
+  const vsel = `<select name="variant"><option value="">—</option>${["A", "B", "C", ...variants].filter((v, i, a) => a.indexOf(v) === i).map((v) => `<option value="${v}">${v}</option>`).join("")}</select>`;
+  const psel = `<select name="platform">${PLATFORMS.map((p) => `<option value="${p}">${p}</option>`).join("")}</select>`;
+  return `
+    <div class="row" style="margin-bottom:12px">
+      <span class="stat"><b>${esc(m.cta_keyword || "—")}</b><span>keyword</span></span>
+      <span class="stat"><b>${Object.keys(m.posts || {}).length}</b><span>posted</span></span>
+      <span class="stat"><b>${leads.length}</b><span>leads</span></span>
+      <span class="stat"><b>${count("file_sent")}</b><span>files sent</span></span>
+      <span class="stat"><b>${count("call_booked")}</b><span>calls</span></span>
+      <span class="stat"><b>${count("joined")}</b><span>joined</span></span>
+    </div>
+    ${latest.length ? `<table><tr><th>platform</th><th>views</th><th>hold</th><th>saves+shares</th><th>comments (kw)</th><th>follows</th><th>as of</th></tr>${latest.map(([k, s]) => `<tr><td class="mono">${esc(k)}</td><td class="mono">${s.views ?? "—"}</td><td class="mono">${s.completion_rate != null ? Math.round(s.completion_rate * 100) + "%" : s.avg_watch_s != null ? s.avg_watch_s + " s" : "—"}</td><td class="mono">${(s.saves || 0) + (s.shares || 0)}</td><td class="mono">${s.comments ?? "—"} (${s.keyword_comments ?? 0})</td><td class="mono">${s.follows ?? "—"}</td><td class="mono muted">${esc(String(s.at).slice(0, 16))}</td></tr>`).join("")}</table>` : `<div class="empty">No snapshots yet. ${d.publish ? "Type the first numbers below after posting." : "Say <code>publish videos/…</code> first: the publisher writes <code>edit/publish.json</code>, then you post from Postiz and type the numbers here."}</div>`}
+    <div class="numbers">
+      <form class="upload numform" data-kind="post"><b>Posted</b> ${psel} variant ${vsel} <input name="url" placeholder="post URL" style="min-width:260px"> <input name="id" placeholder="post id" style="width:140px"> <button type="submit">add post</button></form>
+      <form class="upload numform" data-kind="snapshot"><b>Snapshot</b> ${psel} variant ${vsel} <input name="at" type="date" value="${new Date().toISOString().slice(0, 10)}">
+        ${SNAP_FIELDS.map(([k, l]) => `<label>${l} <input name="${k}" type="number" step="any" min="0" style="width:84px"></label>`).join(" ")} <button type="submit">add snapshot</button></form>
+      <form class="upload numform" data-kind="lead"><b>Lead</b> ${psel} variant ${vsel} via <select name="via"><option>comment</option><option>dm</option><option>link</option><option>call</option></select>
+        <label><input type="checkbox" name="file_sent" checked> file sent</label> <label><input type="checkbox" name="call_booked"> call booked</label> <label><input type="checkbox" name="joined"> joined</label>
+        <input name="note" placeholder="note, no names" style="min-width:220px"> <button type="submit">add lead</button></form>
+    </div>
+    ${leads.length ? `<details style="margin-top:10px"><summary>${leads.length} lead${leads.length === 1 ? "" : "s"}</summary><table><tr><th>at</th><th>platform</th><th>via</th><th>file</th><th>call</th><th>joined</th><th>note</th></tr>${leads.map((l) => `<tr><td class="mono muted">${esc(String(l.at).slice(0, 16))}</td><td>${esc(l.platform)}${l.variant ? " " + esc(l.variant) : ""}</td><td>${esc(l.via)}</td><td>${l.file_sent ? "✓" : "—"}</td><td>${l.call_booked ? "✓" : "—"}</td><td>${l.joined ? "✓" : "—"}</td><td>${esc(l.note || "")}</td></tr>`).join("")}</table></details>` : ""}
+    <p class="muted" style="font-size:12px;margin-top:10px">Appends to <code>edit/metrics.json</code>. One snapshot per platform per day is enough; the performance agent reads the latest. No names or handles in notes.</p>`;
+}
+function wireNumbersTab(folder, reload) {
+  document.querySelectorAll(".numform").forEach((form) => form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const row = {}; new FormData(form).forEach((v, k) => { row[k] = String(v).trim(); });
+    form.querySelectorAll("input[type=checkbox]").forEach((c) => { row[c.name] = c.checked; });
+    if (row.at && row.at.length === 10) row.at = row.at + "T12:00:00+00:00";
+    const r = await (await fetch("/api/metrics/" + encodeURIComponent(folder), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ kind: form.dataset.kind, row }) })).json();
+    if (r.error) return toast(r.error);
+    toast(`${form.dataset.kind} saved to edit/metrics.json`); reload();
+  }));
 }
 
 /* ---------- Cards ---------- */

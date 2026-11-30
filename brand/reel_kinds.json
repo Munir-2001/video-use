@@ -36,7 +36,7 @@
     "views": {
       "label": "Views / reach",
       "hint": "Broad topic, hardest hook, no ask at the end.",
-      "writer": "Hook in the first 8 words with a number or a contradiction; broad audience wording; 20-30 s; the CTA is at most 'follow for more', or nothing."
+      "writer": "Hook in the first 8 words with the owner's moment, a number or a contradiction, never the tool name; broad audience wording; 20-30 s; the CTA is at most 'follow for more', or nothing."
     },
     "follows": {
       "label": "Follows",
@@ -45,8 +45,8 @@
     },
     "comments": {
       "label": "Comments / leads",
-      "hint": "Comment keyword + a promise, DM funnel.",
-      "writer": "End with one comment keyword in quotes and the promise of what they get; mention the offer once in the middle; 30-40 s."
+      "hint": "Comment keyword + a named file, DM funnel.",
+      "writer": "End with one comment keyword in quotes and the named file it sends (the plan's deliverable); never a price, a service or the programme; 30-45 s."
     },
     "clicks": {
       "label": "Link clicks",

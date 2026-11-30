@@ -39,10 +39,19 @@ REEL_KINDS_PATH = REPO / "brand" / "reel_kinds.json"
 ASSET_EXTS = {".png", ".jpg", ".jpeg", ".gif", ".webp", ".mp4", ".mov", ".webm", ".m4v"}
 ASSETS_HEADING = "## assets to capture"
 MANIFEST_NAME = "manifest.json"
-PLAN_TEXT_LIMITS = {"idea": 300, "audience": 300, "offer": 300, "cta_keyword": 40, "notes": 2000, "series": 40, "person": 60, "hook": 200, "hook_mode": 10, "for": 120, "job": 20}
+PLAN_TEXT_LIMITS = {"idea": 300, "audience": 300, "offer": 300, "cta_keyword": 40, "deliverable": 200, "slot": 20, "notes": 2000, "series": 40, "person": 60, "hook": 200, "hook_mode": 10, "for": 120, "job": 20}
 IDEAS_DIR = REPO / "ideas"
 QUEUE_NAME = "queue.json"
 IDEA_STATUSES = ("queued", "started", "dropped")
+METRICS_NAME = "metrics.json"
+PUBLISH_NAME = "publish.json"
+METRIC_PLATFORMS = ("tiktok", "instagram", "youtube", "facebook", "linkedin", "x")
+METRIC_KINDS = ("post", "snapshot", "lead")
+SNAPSHOT_NUMBERS = ("views", "reach", "likes", "comments", "keyword_comments", "saves", "shares", "profile_visits", "follows",
+                    "avg_watch_s", "completion_rate")
+LEAD_VIAS = ("comment", "dm", "link", "call")
+LEAD_FLAGS = ("file_sent", "call_booked", "joined")
+VARIANT_RE = re.compile(r"^[A-Za-z0-9_-]{0,12}$")
 PLAN_MAX_LINKS = 20
 EARLY_STATUSES = ("idea", "scripted")  # the server may advance these; later statuses belong to the agents
 SAFE_NAME = re.compile(r"[^A-Za-z0-9._-]+")
@@ -343,7 +352,7 @@ def start_idea(idea_id: str) -> dict:
         raise ValueError(f"no idea {idea_id!r} in ideas/{QUEUE_NAME}")
     if item.get("status", "queued") != "queued":
         raise ValueError(f"idea {idea_id} is already {item.get('status')}")
-    fields = {k: item.get(k, "") for k in ("idea", "type", "goal", "audience", "offer", "cta_keyword", "series", "person", "hook", "hook_mode", "for", "job")}
+    fields = {k: item.get(k, "") for k in ("idea", "type", "goal", "audience", "offer", "cta_keyword", "deliverable", "slot", "series", "person", "hook", "hook_mode", "for", "job")}
     plain = item.get("plain") if isinstance(item.get("plain"), dict) else {}
     notes = "\n".join([f"{k}: {item[k]}" for k in ("on_screen", "needs") if item.get(k)]
                       + [f"plain {k}: {v}" for k, v in plain.items() if v])
@@ -354,6 +363,67 @@ def start_idea(idea_id: str) -> dict:
     IDEAS_DIR.mkdir(exist_ok=True)
     (IDEAS_DIR / QUEUE_NAME).write_text(json.dumps({"updated": now_iso(), "items": items}, indent=2, ensure_ascii=False) + "\n")
     return {**result, "idea": idea_id}
+
+
+def _number(value, key: str) -> float | int:
+    try:
+        n = float(value)
+    except (TypeError, ValueError):
+        raise ValueError(f"{key} must be a number") from None
+    if n < 0:
+        raise ValueError(f"{key} must be zero or more")
+    return n if key in ("avg_watch_s", "completion_rate") else int(n)
+
+
+def read_metrics(folder: Path) -> dict:
+    """edit/metrics.json in the contract shape; empty shape when missing."""
+    path = folder / "edit" / METRICS_NAME
+    data = read_json(path) if path.exists() else None
+    if not isinstance(data, dict) or "_error" in data:
+        data = {}
+    plan = ((read_json(folder / "edit" / "brief.json") or {}) if (folder / "edit" / "brief.json").exists() else {}).get("plan") or {}
+    return {"folder": folder.name, "cta_keyword": str(data.get("cta_keyword") or plan.get("cta_keyword") or "").upper(),
+            "posts": data.get("posts") if isinstance(data.get("posts"), dict) else {},
+            "snapshots": [s for s in data.get("snapshots", []) if isinstance(s, dict)],
+            "leads": [l for l in data.get("leads", []) if isinstance(l, dict)], "updated": data.get("updated")}
+
+
+def append_metrics(folder: Path, kind: str, row: dict) -> dict:
+    """Studio Numbers tab: add one post, snapshot or lead to edit/metrics.json. Validates, never overwrites history."""
+    if kind not in METRIC_KINDS:
+        raise ValueError(f"kind must be one of: {', '.join(METRIC_KINDS)}")
+    platform = str(row.get("platform", "")).strip().lower()
+    if platform not in METRIC_PLATFORMS:
+        raise ValueError(f"platform must be one of: {', '.join(METRIC_PLATFORMS)}")
+    variant = str(row.get("variant", "") or "").strip().upper()
+    if not VARIANT_RE.match(variant):
+        raise ValueError("variant is a short label like A, B or C")
+    at = str(row.get("at") or now_iso())[:40]
+    data = read_metrics(folder)
+    if kind == "post":
+        post = {"id": str(row.get("id", ""))[:80], "url": str(row.get("url", ""))[:500], "posted": at}
+        if variant:
+            post["variant"] = variant
+        posts = {**data["posts"], (f"{platform}:{variant}" if variant else platform): post}
+        data = {**data, "posts": posts}
+    elif kind == "snapshot":
+        numbers = {k: _number(row[k], k) for k in SNAPSHOT_NUMBERS if row.get(k) not in (None, "")}
+        if not numbers:
+            raise ValueError("a snapshot needs at least one number")
+        snap = {"at": at, "platform": platform, **({"variant": variant} if variant else {}), **numbers}
+        data = {**data, "snapshots": [*data["snapshots"], snap]}
+    else:
+        via = str(row.get("via", "comment")).strip().lower()
+        if via not in LEAD_VIAS:
+            raise ValueError(f"via must be one of: {', '.join(LEAD_VIAS)}")
+        lead = {"at": at, "platform": platform, "via": via, **({"variant": variant} if variant else {}),
+                **{k: bool(row.get(k)) for k in LEAD_FLAGS}, "note": str(row.get("note", ""))[:300]}
+        data = {**data, "leads": [*data["leads"], lead]}
+    data = {**data, "updated": now_iso()}
+    edit = folder / "edit"
+    edit.mkdir(exist_ok=True)
+    (edit / METRICS_NAME).write_text(json.dumps(data, indent=2, ensure_ascii=False) + "\n")
+    return data
 
 
 REVIEW_NAME = "script_review.json"
@@ -586,7 +656,7 @@ def scan_video(folder: Path, index: dict[str, dict]) -> dict:
         "duration": (edl or {}).get("total_duration_s") if isinstance(edl, dict) else None,
         "has": {n: (edit / n).exists() for n in ("edl.json", "scenes.json", "sound.json", "sound_report.json",
                                                     "master.ass", "critic.md", "project.md", "feedback.json",
-                                                    "takes_packed.md", "brief.json", "voice_master.mp4", REVIEW_NAME)},
+                                                    "takes_packed.md", "brief.json", "voice_master.mp4", REVIEW_NAME, PUBLISH_NAME, METRICS_NAME)},
     }
 
 
@@ -631,6 +701,8 @@ def video_detail(folder_name: str) -> dict | None:
         "takes_packed": (edit / "takes_packed.md").read_text() if (edit / "takes_packed.md").exists() else "",
         "feedback": read_json(edit / "feedback.json") or {"notes": []},
         "animations": animations,
+        "metrics": read_metrics(folder),
+        "publish": read_json(edit / PUBLISH_NAME) if (edit / PUBLISH_NAME).exists() else None,
     }
 
 
@@ -747,6 +819,14 @@ class Handler(SimpleHTTPRequestHandler):
             except ValueError as exc:
                 return self.send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
             return self.send_json({"ok": True, "brief": brief})
+        if path.startswith("/api/metrics/"):
+            try:
+                folder = video_folder(path[len("/api/metrics/"):])
+                data = append_metrics(folder, str(body.get("kind", "")), body.get("row") or {})
+            except ValueError as exc:
+                return self.send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
+            self.log_message("metrics %s -> videos/%s", body.get("kind"), folder.name)
+            return self.send_json({"ok": True, "metrics": data})
         if path.startswith("/api/feedback/"):
             try:
                 out = write_feedback(path[len("/api/feedback/"):], body.get("notes", []))

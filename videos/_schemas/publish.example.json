@@ -1,17 +1,23 @@
 {
   "folder": "2026-11-28_frontdesk",
   "cta_keyword": "FRONTDESK",
+  "deliverable": "the missed-call text-back build notes, one page, with the sheet template",
   "job": "phone",
   "series": "build_your_own",
   "hook_mode": "person",
   "final": "edit/final.mp4",
+  "variants": {
+    "A": {"final": "edit/final.mp4", "hook": "Dentists, your front desk misses calls. Watch one get answered."},
+    "B": {"final": "edit/final_B.mp4", "hook": "Stop losing the 4 pm caller. A text answers in 30 seconds."},
+    "C": {"final": "edit/final_C.mp4", "hook": "Your phone rang out during a filling. Here is what answered it."}
+  },
   "cover_text": "Your front desk misses calls",
-  "links": {"room": "https://example.com/room?src=frontdesk"},
+  "links": {"bio": "https://example.com/?src=frontdesk"},
   "platforms": {
-    "tiktok":    {"caption": "...", "hashtags": ["claudecode", "smallbusiness", "dentist"], "first_comment": "Comment FRONTDESK and I'll send you the build, start to finish."},
-    "instagram": {"caption": "...", "hashtags": ["claudecode", "smallbusiness"], "first_comment": "Comment FRONTDESK and I'll DM you the build."},
-    "facebook":  {"caption": "... (longer, tells the story)", "first_comment": "Comment FRONTDESK for the build."},
-    "youtube":   {"title": "Your front desk misses calls. Watch AI answer one.", "description": "...", "pinned_comment": "The build is in the free room: https://example.com/room?src=frontdesk"},
+    "tiktok":    {"caption": "...", "hashtags": ["claudecode", "smallbusiness", "aiforbusiness"], "first_comment": "DM me FRONTDESK and I'll send the build notes, start to finish."},
+    "instagram": {"caption": "...", "hashtags": ["claudecode", "smallbusiness"], "first_comment": "Comment FRONTDESK and I'll DM you the build notes."},
+    "facebook":  {"caption": "... (longer, tells the story)", "first_comment": "Comment FRONTDESK for the build notes."},
+    "youtube":   {"title": "Your front desk misses calls. Watch AI answer one.", "description": "...", "pinned_comment": "Build notes: DM me FRONTDESK on Instagram, or the link in the channel header (?src=frontdesk)."},
     "linkedin":  {"post": "... (a short post in its own right, no keyword gimmick)"},
     "x":         {"post": "... (the build-log angle, the mess)"}
   },
