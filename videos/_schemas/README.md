@@ -21,8 +21,9 @@ editor writes `edit/variants/<X>/edl.json` for each extra opener and each render
 the keyword and the deliverable, so the registry stays one keyword per folder.
 
 ## edit/metrics.json (written by the Postiz side, appended over time)
-See `metrics.example.json`. Typed in the studio's **Numbers** tab (`POST /api/metrics/<folder>`,
-kinds `post`, `snapshot`, `lead`) until an importer exists. `posts` holds the id and URL
+See `metrics.example.json`. Instagram and Facebook rows are pulled by `helpers/meta_stats.py`
+(Meta Graph API, own accounts, token in `.env.meta`); TikTok rows, posts and leads are typed in the
+studio's **Numbers** tab (`POST /api/metrics/<folder>`, kinds `post`, `snapshot`, `lead`). `posts` holds the id and URL
 per platform once posted, keyed `platform` or `platform:VARIANT`. `snapshots` is
 append-only: one row per platform (and variant) per pull, daily is enough, with the
 numbers the platform shows. `leads` counts people who said the keyword, with no names or

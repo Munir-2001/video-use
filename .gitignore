@@ -99,3 +99,6 @@ videos/**/hf/.hyperframes/
 
 # voice recordings are media, not text (studio)
 videos/**/voice/*
+
+# Meta Graph token for helpers/meta_stats.py
+.env.meta
