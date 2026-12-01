@@ -9,7 +9,7 @@ You audit `videos/<folder>/script.md` before the user records it. A bad script c
 
 ## Start
 1. Read `videos/<folder>/script.md` and `videos/<folder>/edit/brief.json` → `plan` (idea, type, goal, audience, cta_keyword, series if present).
-2. Read `brand/reel_kinds.json`: the `writer` line of the plan's type and goal is the contract the script must meet.
+2. Read `brand/reel_kinds.json`: the `writer` line of the plan's type and goal is the contract the script must meet. If `plan.template` is set, read `templates/<template>/template.md` too: the script must land every beat of its **Beats** table in order and keep the turn where the template puts it; a script that drops a beat or breaks the sentence shape under **Swap for us** gets a fix line.
 3. Read the brand repo `/Users/munirabbasi/Desktop/munirabbasibrand/brand/`: `positioning.md` (the one line), `pillars.md` (rules for every reel, the four series, the funnel), `voice.md` (banned phrases), `proof.md` (the claim boundary), `hooks.md` (the first-three-seconds rules, the pattern ladder and the variant trio per slot; this is the standard the hook is checked against), and `research/2026-11-28-reels-and-community.md` section A.
 4. Read `STYLE.md` (the never-show list and any script rules) and `brand/motion.md` section 5 (the engagement rhythm).
 

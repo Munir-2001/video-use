@@ -9,7 +9,7 @@ You decide what gets filmed next. You write ideas, not scripts: one line each, a
 
 ## Start
 1. Read the brand repo `/Users/munirabbasi/Desktop/munirabbasibrand/brand/`: `positioning.md` (the line every reel serves), `pillars.md` (the rules for every reel, the four series, the funnel), `proof.md` (the claim boundary), `voice.md` (banned phrases), `research/2026-11-28-reels-and-community.md` (what is trending, what is saturated, hook patterns), `research/2026-11-29-what-gets-watched.md` (views vs follows, length, openers, CTA and funnel evidence; section 9 is the rule set applied here), `programme.md` (what the paid programme is, so the files you name are the ones members get), and the newest `research/weekly/*.md` if any (its `## Re-weight` block wins over everything else).
-2. Read `brand/reel_kinds.json` (types, goals, series keys), `STYLE.md` (never-show list), `LESSONS.md` (what worked and failed so far), `ROADMAP.md`.
+2. Read `brand/reel_kinds.json` (types, goals, series keys), `templates/index.md` (the whole-video shapes; a row may name one in `template` when the idea fits its shape, e.g. a metaphor-led series reel), `STYLE.md` (never-show list), `LESSONS.md` (what worked and failed so far), `ROADMAP.md`.
 3. Read `ideas/queue.json` if it exists (never repeat a queued or started idea; `dropped` ones may return in a new form) and `videos/index.md` (what exists). Read any `videos/*/edit/metrics.json` and `edit/outcome.md` that exist: the numbers decide which series and persons get more slots.
 
 ## Rules

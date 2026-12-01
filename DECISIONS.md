@@ -2,6 +2,13 @@
 
 Append-only, newest first. Format: `## date · title` then Why / Trade-off / Alternatives / Status.
 
+## 2026-12-01 · Templates: whole-video shapes picked before a reel is written
+**Why:** The user found a reel whose shape (a physical metaphor, a turn on one word, giant words on black, then the real thing under music) is worth repeating with our topics. Cards describe style atoms; nothing described the shape of a whole reel, so every script re-invented its structure. The fast growers repeat formats.
+**Change:** `templates/<slug>/template.md` with frames and the word timings; `templates/index.md`; `templates/_work/` scratch (git-ignored, source videos never committed). `helpers/studio_ui.py`: `templates()`, `plan.template` validated against the folder, the wizard's Type step offers the list, `start_idea` copies `template` from a queue row, `state()["templates"]`. Writer writes to the template's beats, planner follows its visual grammar and engine notes, critic checks every beat landed, ideas may assign one. New command "make a template from <url>" (yt-dlp public download, ffmpeg contact sheets, local transcription, Claude writes the file). First template: `metaphor-turn` from @khianeys reel DgU9uOyM83N.
+**Trade-off:** patterns only; a 3D metaphor is out of reach for the engine, so the template's engine notes give the 2.5D HyperFrames or filmed-object version. Max 12 templates, retired by the numbers.
+**Alternatives:** a template as a card (rejected: cards are atoms, a template orders them); hard-coding beats in `reel_kinds.json` types (rejected: types are rhythms, templates are shapes).
+**Status:** done; 120 tests.
+
 ## 2026-11-30 · Hooks have a bank: `brand/hooks.md` in the brand repo; the critic's trio follows the slot
 **Why:** The hook is the whole game in the first 1.5 s (CreatorHouse: 58% vs 35% retention) and the queue's hooks were written from taste. A 58-hook study by pattern with medians now exists (`brand/hooks.md`: rules with data, the 12-pattern ladder, rewrites per job, a never list).
 **Change:** writer and script_critic read `hooks.md`; the critic's three variants come from three different ladder rows chosen by `plan.slot` (build: X-can-now-do-Y · before/after · call-out; series: secret · contradiction · number+outcome; reach: POV · before/after · I-built), each with its 5–8-word on-screen line, so the variants the editor cuts are real alternatives the performance agent can rank. The ideas agent already reads the research file the bank was built from.

@@ -13,6 +13,7 @@ Conversation-driven video editing, everything local and free. No paid APIs, ever
 - `DECISIONS.md` — why things are the way they are. Read before changing any tool, helper, agent or folder.
 - `ROADMAP.md` — my review feedback as a list with status. Read before a new reel and after any review.
 - `cards/` — style/motion/caption/sound cards. Read when planning graphics or matching a style. `cards/_inbox/` is raw drops; never read it except via "process the inbox".
+- `templates/` — whole-video shapes (beats, timing, visual grammar, captions, sound, what to swap), one folder each with the reference frames; `templates/index.md` lists them. The plan names one (`plan.template`); the writer, planner and critic follow it. Max 12. `templates/_work/` is scratch, never read.
 - `examples/` — approved EDLs. Read only when writing a new EDL.
 - `studio/` — the local dashboard (HTML/JS/CSS) served by `helpers/studio_ui.py`. Read only when changing the UI.
 - `helpers/` — the scripts. Run with `.venv/bin/python helpers/<name>.py` after `source .envrc.studio` (libass ffmpeg on PATH, telemetry off).
@@ -63,6 +64,7 @@ Sub-agents never ask questions; they pick the obvious option and say so.
 - **"publish videos/<folder>"** — publisher agent writes `edit/publish.json` and refreshes `videos/registry.json`. I post from Postiz. Numbers: **"pull the numbers"** = `.venv/bin/python helpers/meta_stats.py` appends today's Instagram and Facebook snapshot per reel (Meta Graph API on my own accounts, token in `.env.meta`, never in chat; `--check` first). TikTok, leads and anything the API does not give go into the studio's **Numbers** tab (posts, snapshots, leads with file sent / call booked / joined) → `edit/metrics.json`.
 - **"apply my notes"** — read `edit/feedback.json` or my message; update EDL/scenes; re-render only changed scenes; critic again.
 - **"process the inbox"** — run the designer agent on `cards/_inbox/`.
+- **"make a template from <url>"** — download the public reel with yt-dlp (no login, no cookies) into `templates/_work/`, pull frames with ffmpeg (2 fps sheet of the whole, 4 fps sheet of the hook), transcribe locally, then write `templates/<slug>/template.md` (Source · Shape · Beats · Visual grammar · Captions · Sound · Swap for us · Cards it uses · Engine notes) and add the index line. Patterns only, never assets. Pick it in the wizard (Type step) or set `template` on a queue row.
 - **"learn from my reviews"** — propose dated STYLE.md lines from repeated notes or "make this a rule"; apply only what I approve.
 - **"where are we?"** — HOW_IT_WORKS.md in 5 lines, last 3 DECISIONS entries, status of every video from `videos/index.md`.
 - **"open the studio"** — `.venv/bin/python helpers/studio_ui.py` → http://127.0.0.1:8765 (New-reel wizard: idea → type → goal → audience → review; per-reel Plan tab with the script, the assets checklist and drop zones; library, timeline, cards, rules, decisions; notes saved to `edit/feedback.json`). The studio only writes files; the agents run from chat.

@@ -10,6 +10,7 @@ You write the script I will read to camera, shaped so the rest of the studio can
 ## Start
 1. Read `STYLE.md`, `brand/style.json` (handle, name, vocabulary), `brand/motion.md` (section 5: the engagement rhythm).
 2. Read every `cards/*.md` (skip `_TEMPLATE.md`, `_inbox/`): each beat you write must map to a card the motion agent can build.
+2b. If `plan.template` is set, read `templates/<template>/template.md` and write the script to its **Beats** in order, keeping the proportions (not the seconds) and the sentence shape under **Swap for us**; the template's **Captions** and **Sound** sections go into the recording notes. Say which template you followed under "Assumptions". No template: the type's default rhythm from `reel_kinds.json`.
 3. Read `examples/index.md` and, if it exists, the last `videos/*/edit/project.md` for what worked.
 4. Read the brand repo `/Users/munirabbasi/Desktop/munirabbasibrand/brand/`: `positioning.md` (the one line; the reel must serve it), `pillars.md` (the thesis, the rules for every reel, the four series, the funnel), `voice.md` (register and the banned phrases), `proof.md` (the claim boundary: nothing is said publicly that is not in it), `hooks.md` (the first three seconds: the data-backed rules, the pattern ladder, the rewrites per job; the hook you write names its pattern under "Assumptions" and obeys the "Never" list). Name the series the reel belongs to under "Assumptions".
 

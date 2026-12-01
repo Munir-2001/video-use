@@ -410,3 +410,22 @@ def test_video_detail_exposes_metrics_and_publish(tmp_path, monkeypatch):
 
     assert d["metrics"]["snapshots"][0]["views"] == 5 and d["publish"]["variants"] == {"A": {}}
     assert d["has"]["metrics.json"] is True and d["has"]["publish.json"] is True
+
+
+def test_templates_lists_folders_with_template_md_and_clean_plan_validates(tmp_path, monkeypatch):
+    _funnel(tmp_path, monkeypatch)
+    tdir = tmp_path / "templates"
+    (tdir / "metaphor-turn").mkdir(parents=True)
+    (tdir / "metaphor-turn" / "template.md").write_text("# metaphor-turn\n\n## Source\n")
+    (tdir / "_work").mkdir()
+    (tdir / "no-md").mkdir()
+    monkeypatch.setattr(ui, "TEMPLATES_DIR", tdir)
+
+    assert ui.templates() == [{"slug": "metaphor-turn", "title": "metaphor-turn"}]
+    plan = ui.clean_plan({"idea": "x", "type": "explainer", "goal": "views", "template": "metaphor-turn"}, KINDS)
+    assert plan["template"] == "metaphor-turn"
+    assert ui.clean_plan({"idea": "x", "type": "explainer", "goal": "views"}, KINDS)["template"] == ""
+    with pytest.raises(ValueError):
+        ui.clean_plan({"idea": "x", "type": "explainer", "goal": "views", "template": "nope"}, KINDS)
+    monkeypatch.setattr(ui, "TEMPLATES_DIR", tmp_path / "missing")
+    assert ui.templates() == []

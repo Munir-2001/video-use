@@ -73,7 +73,8 @@ function wizardStep(step, w) {
     case 1: return `
       <h2>What kind of reel?</h2>
       <p class="lead">The type sets the rhythm: how often the screen changes and what the planner puts in the windows.</p>
-      ${kindCards("types", w.type, "type")}`;
+      ${kindCards("types", w.type, "type")}
+      ${(STATE.templates || []).length ? `<label class="field" style="margin-top:14px"><span>Template <em>the whole-video shape the writer follows; none = the type's default</em></span><select name="template" style="max-width:360px"><option value="">— none —</option>${STATE.templates.map((t) => `<option value="${esc(t.slug)}" ${t.slug === w.template ? "selected" : ""}>${esc(t.slug)}</option>`).join("")}</select></label>` : ""}`;
     case 2: return `
       <h2>What should it do?</h2>
       <p class="lead">The goal sets the hook, the length and the ending. One goal per reel.</p>
@@ -100,6 +101,7 @@ function wizardStep(step, w) {
           ${w.offer ? `<b>offer</b><span>${esc(w.offer)}</span>` : ""}
           ${w.cta_keyword ? `<b>keyword</b><span>“${esc(w.cta_keyword)}”</span>` : ""}
           ${w.deliverable ? `<b>sends</b><span>${esc(w.deliverable)}</span>` : ""}
+          ${w.template ? `<b>template</b><span>${esc(w.template)}</span>` : ""}
           ${w.links.trim() ? `<b>links</b><span>${esc(w.links.trim().split("\n").length)} to read</span>` : ""}
         </div>
       </div>
@@ -110,7 +112,7 @@ function wizardStep(step, w) {
 
 function newReel() {
   setNav("");
-  WIZ = WIZ || { step: 0, idea: "", slug: "", links: "", type: "", goal: "", audience: "", offer: "", cta_keyword: "", deliverable: "", notes: "", series: "" };
+  WIZ = WIZ || { step: 0, idea: "", slug: "", links: "", type: "", goal: "", audience: "", offer: "", cta_keyword: "", deliverable: "", template: "", notes: "", series: "" };
   const w = WIZ;
   app.innerHTML = `
     <div class="wizard">

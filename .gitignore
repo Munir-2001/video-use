@@ -102,3 +102,8 @@ videos/**/voice/*
 
 # Meta Graph token for helpers/meta_stats.py
 .env.meta
+
+# Template references: keep the frames and transcript, never the source video
+templates/_work/
+templates/**/*.mp4
+templates/**/*.info.json
