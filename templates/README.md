@@ -17,6 +17,14 @@ cookies), frames are pulled with ffmpeg (a 2 fps sheet of the whole and a 4 fps 
 the hook), the speech is transcribed locally, and Claude writes `templates/<slug>/template.md`
 from the frames and the words. Max 12 templates; retire the ones the numbers never pick.
 
+## Links and source files
+- `links.md`: every link the user sends, dated, with its status. Added before anything else.
+- The source video lives at `templates/<slug>/source.mp4` after the download, git-ignored.
+  It is a study copy: the motion agent may look at it to match timing, the critic may
+  compare against it. It is never cut into a reel and never shared. Our version is built
+  from our own assets following the template.
+- `_inbox/`: manual drops for reels that cannot be downloaded publicly.
+
 ## Files
 - `index.md` one line per template: slug · shape in ten words · best for which slot · source.
 - `<slug>/template.md` the shape (sections: Source · Shape · Beats · Visual grammar ·

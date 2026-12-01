@@ -107,3 +107,5 @@ videos/**/voice/*
 templates/_work/
 templates/**/*.mp4
 templates/**/*.info.json
+templates/_inbox/*
+!templates/_inbox/README.md
