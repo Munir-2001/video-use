@@ -27,6 +27,7 @@ Conversation-driven video editing, everything local and free. No paid APIs, ever
 
 ## Layout
 - `videos/YYYY-MM-DD_slug/` raw clips at top level, `edit/` inside (upstream layout). `videos/index.md` one line per video.
+- `videos/<folder>/deliverable/` the file(s) the keyword sends by DM (prompt, sheet, checklist), built and tested before the reel is recorded; `videos/<folder>/demo/` the made-up data the build runs on (never real client data; `_run*` scratch is ignored).
 - `videos/<folder>/assets/` screenshots/recordings the script asked for (real screens in the windows, camera moves on the named thing); `assets/manifest.json` maps script beat → file (written by the studio's Plan tab).
 - `videos/<folder>/edit/brief.json` → `plan` block from the studio's New-reel funnel (idea, type, goal, audience, offer, cta_keyword, links, notes). `brand/reel_kinds.json` defines the types and goals and what the writer and planner do with each; edit it there, never in the UI or an agent file.
 - `videos/_schemas/` the contract with the Postiz side (`publish.json` written here after the final render; `metrics.json` written back by Postiz, snapshots + leads, no names). `videos/registry.json` keyword → reel, built by `helpers/registry.py` (a keyword is unique per reel; duplicates fail `--check`). Folders under `videos/` starting with `_` are not reels.

@@ -1,5 +1,5 @@
 {
-  "updated": "2026-11-30T09:00:00+00:00",
+  "updated": "2026-12-11T21:52:41+00:00",
   "items": [
     {
       "id": "r01",
@@ -55,7 +55,9 @@
       "deliverable": "the two-minute install sheet (Mac and Windows, one page) with the first-job prompt for renaming and sorting files",
       "on_screen": "Timer, install line, messy folder, one English sentence, files renaming and sorting, timer stop; a line that the invoices are invented.",
       "needs": "Install timed on a clean Mac user account (and noted for Windows); which Claude plan it needs, checked and dated; 40 made-up invoice PDFs; if it takes longer than two minutes the hook says the real time.",
-      "status": "queued"
+      "status": "started",
+      "started_folder": "2026-12-11_terminal",
+      "started": "2026-12-11T21:52:41+00:00"
     },
     {
       "id": "r03",
@@ -82,7 +84,9 @@
       "deliverable": "",
       "on_screen": "Night kitchen table, counter card, hard cut to the folder sorting itself.",
       "needs": "r02's renaming job working; a night setup at the kitchen table; 40 made-up invoices; the counter card.",
-      "status": "queued"
+      "status": "started",
+      "started_folder": "2026-12-11_invoices-skit",
+      "started": "2026-12-11T21:52:41+00:00"
     },
     {
       "id": "r04",

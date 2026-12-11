@@ -2,6 +2,12 @@
 
 Append-only, newest first. Format: `## date · title` then Why / Trade-off / Alternatives / Status.
 
+## 2026-12-11 · `deliverable/` and `demo/` per reel: the file is built and tested before recording
+**Why:** The user looked at the first scripts and asked what solution he actually had to send. Nothing existed: the queue promised a file per keyword and the writer scripted around a build that had not been built. A reel that promises a file that does not exist is the one thing the proof boundary forbids.
+**Change:** `videos/<folder>/deliverable/` holds the file(s) the keyword sends (named `<KEYWORD>_<what>.md`); `videos/<folder>/demo/` holds the made-up data the build runs on (`_run*` scratch ignored). For r02 TERMINAL: the install sheet, the first-job prompt, 40 made-up invoice PDFs with an answer key; the prompt was run headless with Claude Code on a copy: 40 of 40 read, renamed and filed correctly, 126 s including permission prompts. The writer's time and count placeholders are filled from the on-camera run. HOW_IT_WORKS 0b2a.
+**Trade-off:** one more step before recording; it is the step that makes the CTA honest. r01's deliverable (text-back prompt + sheet template) still needs a test SMS number before it is real; r01 records after r02 and r03.
+**Status:** done for r02; r01 pending the SMS number.
+
 ## 2026-12-01 · Templates: whole-video shapes picked before a reel is written
 **Why:** The user found a reel whose shape (a physical metaphor, a turn on one word, giant words on black, then the real thing under music) is worth repeating with our topics. Cards describe style atoms; nothing described the shape of a whole reel, so every script re-invented its structure. The fast growers repeat formats.
 **Change:** `templates/<slug>/template.md` with frames and the word timings; `templates/index.md`; `templates/_work/` scratch (git-ignored, source videos never committed). `helpers/studio_ui.py`: `templates()`, `plan.template` validated against the folder, the wizard's Type step offers the list, `start_idea` copies `template` from a queue row, `state()["templates"]`. Writer writes to the template's beats, planner follows its visual grammar and engine notes, critic checks every beat landed, ideas may assign one. New command "make a template from <url>" (yt-dlp public download, ffmpeg contact sheets, local transcription, Claude writes the file). First template: `metaphor-turn` from @khianeys reel DgU9uOyM83N.
