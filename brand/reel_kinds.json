@@ -73,21 +73,17 @@
     "archived"
   ],
   "series": {
-    "build_your_own": {
-      "label": "Build your own",
-      "hint": "An owner's tool built live on screen, start to finish."
+    "building": {
+      "label": "What I'm building",
+      "hint": "Rose, Ledger, the studio, Postiz, the sites: what changed, what broke, what it costs. Real screens, safe mode on."
     },
-    "what_not_to_automate": {
-      "label": "What not to automate",
-      "hint": "The data and decisions that never go into the model; which plan to buy."
+    "open_source": {
+      "label": "New and open source",
+      "hint": "A tool or release worth knowing, running on my machine in 60 s, who should care."
     },
-    "built_for": {
-      "label": "Built for a …",
-      "hint": "Your own setup now; client builds once proof.md has them."
-    },
-    "back_office": {
-      "label": "The owner's back office",
-      "hint": "The running system, what broke, what it costs vs an agency."
+    "teach": {
+      "label": "How to build it",
+      "hint": "One thing built on camera with Claude Code, start to finish; the file at the end."
     }
   },
   "jobs": {

@@ -2,6 +2,13 @@
 
 Append-only, newest first. Format: `## date · title` then Why / Trade-off / Alternatives / Status.
 
+## 2026-12-12 · The axis is the project; three series; the invented reels are gone
+**Why:** The user rejected the queue: "poorly researched, the viewer has nothing to gain". Root cause: the brand repo had no inventory of what he built (INTAKE blank, proof.md empty), so the ideas agent invented dentists and made-up builds. He shared eight project paths; `brand/projects.md` now holds them with state and show / never-show per project.
+**Change:** `reel_kinds.json` series → `building` (what I'm building), `open_source` (new and open source), `teach` (how to build it), one per weekly slot; judgment runs through every reel instead of being a series. Queue rows gain `project`; `start_idea` copies it; the ideas agent reads `projects.md` and never invents a business, a client or a build; writer and critic check the project and its never-show column. r01 frontdesk, r02 terminal and r03 invoices-skit folders and index lines removed; the TERMINAL install sheet moved to the brand repo's `brand/files/start-here/`. The job list stays as a tag. Brand repo: pillars rewritten (commit 0c8ee7e there).
+**Trade-off:** Rose needs a scrub of three committed files with real numbers before its repo is shown; the supplier agent appears only in synthetic mode without the client name; Ledger only in safe mode.
+**Alternatives:** keep the job axis and map projects onto it (rejected: the viewer follows a person building real things, not a syllabus).
+**Status:** done; 120 tests. Queue re-planned by the ideas agent in the same commit.
+
 ## 2026-12-11 · `deliverable/` and `demo/` per reel: the file is built and tested before recording
 **Why:** The user looked at the first scripts and asked what solution he actually had to send. Nothing existed: the queue promised a file per keyword and the writer scripted around a build that had not been built. A reel that promises a file that does not exist is the one thing the proof boundary forbids.
 **Change:** `videos/<folder>/deliverable/` holds the file(s) the keyword sends (named `<KEYWORD>_<what>.md`); `videos/<folder>/demo/` holds the made-up data the build runs on (`_run*` scratch ignored). For r02 TERMINAL: the install sheet, the first-job prompt, 40 made-up invoice PDFs with an answer key; the prompt was run headless with Claude Code on a copy: 40 of 40 read, renamed and filed correctly, 126 s including permission prompts. The writer's time and count placeholders are filled from the on-camera run. HOW_IT_WORKS 0b2a.
