@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "ECC, the open-source rules-and-agents pack he runs under Claude Code: what it is, his rules folder on screen in 60 s, who should care (anyone retyping 'always do X' into a chat). Judgment kept: the pack is a starting point; the rules your business runs on are still yours to write. A real release that week replaces this row.",
+    "audience": "Owners who use a chat AI weekly and are tired of repeating themselves.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "reach",
+    "project": "tools",
+    "template": "",
+    "notes": "on_screen: His ~/.claude/rules/ecc folder, one rule file, a Claude Code session obeying it.\nneeds: Check the ECC README for the current one-line description and licence; no private paths or env files in the frame.\nplain today: Every new chat starts with the owner pasting the same paragraph: our tone, our prices, never promise a date.\nplain after: The rules sit in a folder the AI reads every time; the owner writes them once and edits them like a document.\nplain build: A free pack of ready-made rule files and helper roles that Claude Code loads before it does anything.\nplain see: A chat forgetting a rule, the rules folder, one rule file opened, Claude Code following it unprompted.",
+    "series": "open_source",
+    "person": "",
+    "hook": "Your AI forgets your rules every chat. Someone open-sourced the fix.",
+    "hook_mode": "action",
+    "for": "coaches, accountants, shop owners",
+    "job": "repetitive",
+    "type": "explainer",
+    "goal": "views",
+    "links": [],
+    "updated": "2026-12-14T01:49:57+00:00"
+  },
+  "updated": "2026-12-14T01:49:57+00:00",
+  "created": "2026-12-14T01:49:57+00:00"
+}

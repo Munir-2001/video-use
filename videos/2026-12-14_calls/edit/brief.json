@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Tour of Rose on sample data: a campaign's overview, the funnel, one call opened with transcript and recording, the live monitor; the split 'our software decides who and when, the voice service talks, the phone line is rented'; what one call costs. Judgment kept: the owner chooses who is on the list and reads the interested pile himself; 'stop calling' beats the model.",
+    "audience": "Owners who chase enquiries or past customers by phone and have heard of AI receptionists but never seen one run a campaign.",
+    "offer": "The four-pile call-outcome sheet by DM.",
+    "cta_keyword": "CALLS",
+    "deliverable": "The four-pile call-outcome sheet: interested, callback, voicemail, opted out, with the one rule Rose applies to each (from src/lib/classify.ts), one page.",
+    "slot": "series",
+    "project": "rose",
+    "template": "",
+    "notes": "on_screen: Rose overview, funnel, call detail with transcript + recording, live monitor; sample data only.\nneeds: Scrub and rotate the three files with real phone numbers (scripts/configure-mia-inbound.mjs, src/app/api/test-call/route.ts, src/lib/agent/elevenlabs-inventory.ts); sample data loaded; no docs/ lead lists, no .env.local, no client workspace names; cost per call minute verified from his own bills.\nplain today: An owner spends Tuesday afternoon ringing 30 past enquiries, gets 20 voicemails, and writes outcomes on a notepad.\nplain after: The calls happen without them; next morning they open one screen, every call is already sorted, and they ring back only the people who said yes.\nplain build: A dashboard you upload a list to; an AI voice calls each number, and every call is sorted into interested, call back later, voicemail or 'don't call me again'.\nplain see: The overview with the four piles, the funnel, one call opened with its transcript and recording playing, the live call monitor, the 'opted out' pile.",
+    "series": "building",
+    "person": "",
+    "hook": "An agent makes the calls. I only read the 'interested' pile.",
+    "hook_mode": "action",
+    "for": "accountants, car dealerships, clinics",
+    "job": "phone",
+    "type": "screen_demo",
+    "goal": "follows",
+    "links": [],
+    "updated": "2026-12-14T01:49:57+00:00"
+  },
+  "updated": "2026-12-14T01:49:57+00:00",
+  "created": "2026-12-14T01:49:57+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Built on camera with Claude Code: a call sorter that reads a transcript and returns one of six outcomes, with a keyword rule for 'remove me / stop calling' that runs before the model and always wins, and a rule that a recorded greeting is never a callback. Judgment kept: the opt-out list is the owner's rule, not the model's guess.",
+    "audience": "Owners who call customers back by hand; know ChatGPT, have never built anything.",
+    "offer": "The call-sorter prompt with the opt-out word list.",
+    "cta_keyword": "OPTOUT",
+    "deliverable": "The call-sorter prompt with the opt-out keyword list and the voicemail rule, one page, written from Rose's classify.ts.",
+    "slot": "build",
+    "project": "rose",
+    "template": "",
+    "notes": "on_screen: Terminal with Claude Code, three transcript files, the sorter output per file.\nneeds: Three made-up transcripts (an opt-out, a voicemail greeting saying 'I'll call you back', a real interested one); the prompt tested on them; the reel says AI-voice calls need the person's prior consent in many countries.\nplain today: After a day of calls the owner re-listens to notes to decide who wanted a callback, and someone who said 'don't ring me' gets rung again next month.\nplain after: Each call's transcript goes into a small sorter; anyone who asked to be removed lands on the do-not-call list automatically, every time.\nplain build: Claude Code writes a small checker: first a fixed word list ('stop calling', 'remove me'), then the AI sorts what is left into outcomes.\nplain see: Three made-up transcripts, the prompt to Claude Code, the sorter running, 'opted out' winning on the first, 'voicemail' (not callback) on the second, 'interested' on the third.",
+    "series": "teach",
+    "person": "",
+    "hook": "If someone says 'stop calling', no AI should argue. Build the rule.",
+    "hook_mode": "action",
+    "for": "accountants, car dealerships, trades",
+    "job": "phone",
+    "type": "screen_demo",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-14T01:49:57+00:00"
+  },
+  "updated": "2026-12-14T01:49:57+00:00",
+  "created": "2026-12-14T01:49:57+00:00"
+}
