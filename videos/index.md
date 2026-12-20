@@ -19,7 +19,7 @@ One line per video: `- YYYY-MM-DD · slug · status` (status: idea | scripted | 
 - 2026-12-20 · supplier-propose · scripted (Every night it traces what slips)
 - 2026-12-20 · ai-memory-file · scripted (One file per client)
 - 2026-12-20 · never-automate · archived (parked: Rose scrub pending (needs one Rose sample-data screen))
-- 2026-12-20 · morning-report · scripted (Blank everywhere but my timezone)
+- 2026-12-20 · morning-report · scripted (Blank in almost every timezone)
 - 2026-12-20 · lawyers-clause · archived (parked: CHECKER agent file not written or tested yet)
 - 2026-12-20 · propose-not-send · scripted (Read everything, never press send)
 - 2026-12-20 · form-partial-save · archived (parked: Portfolio form screens and fake submissions not ready; not in the 2026-12-20 re-plan)

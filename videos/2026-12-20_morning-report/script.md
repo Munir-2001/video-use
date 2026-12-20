@@ -1,11 +1,11 @@
-# Blank everywhere but my timezone  ·  target 44 s · vertical · 2026-12-20
+# Blank in almost every timezone  ·  target 44 s · vertical · 2026-12-20
 
 ## Say this (read to camera)
-My net-worth chart was blank for anyone outside my (timezone). [pause]
+My net-worth chart was blank in almost every (timezone), mine included. [pause]
 Shop owners, consultants, ops leads: the fix is the part worth (copying). [pause]
 Ledger, the money app I'm building, saves one point a day for this (chart). [pause]
 But the job only saved a point when it was (eleven at night) where you were. [pause]
-That matched one timezone, (mine), so everywhere else the chart stayed (empty). [pause]
+That matched one timezone, (Pakistan's), so everywhere else, Italy included, the chart stayed (empty). [pause]
 In September I changed it: the first run each day writes the point, and nothing ever (rewrites) it. [pause]
 Here it is on made-up data: old points stay (put) when rates move, because yesterday's number is a (record). [pause]
 Next, I'm setting up OpenReply, an open-source tool, so a comment on my Instagram gets a (DM). [pause]
@@ -19,14 +19,14 @@ Times assume ~2.85 words per second; the planner re-times from the transcript. *
 | # | words I say | what appears | card | layout | caption preset |
 |---|---|---|---|---|---|
 | 1a | "My **net-worth chart**" (0–1.5) | Frame 1 already moving: in the paper panel a drawn chart window slides up: "Your net worth", "Last 6 months", dashed gridlines, an empty plot; a drawn cursor sweeps across it and finds nothing | window-mockup-slide-up (drawn) | split_top | panel |
-| 1b | "was **blank** for anyone outside my **timezone**." (1.5–3.9) | On "blank" a flame pill "0 points" pops in the empty plot; the title at the panel top lands word by word, "Blank everywhere *else*.", "else" in flame on "timezone" | kinetic-title-accent-word + window-mockup-slide-up | split_top | panel (captions skip the title's words) |
+| 1b | "was **blank** in almost every **timezone**, mine included." (1.5–3.9) | On "blank" a flame pill "0 points" pops in the empty plot; the title at the panel top lands word by word, "Blank everywhere *else*.", "else" in flame on "timezone" | kinetic-title-accent-word + window-mockup-slide-up | split_top | panel (captions skip the title's words) |
 | 2a | "**Shop owners**, **consultants**, **ops leads**:" (3.9–5.9) | Hard cut to face_full. A chip row enters beside my face as one element; each chip fills flame on its word | window-mockup-slide-up (chips) | face_full | big |
 | 2b | "the fix is the part worth **copying**." (5.9–7.8) | Chips fade; the title above my head lands "Copy the *fix*.", "fix" in flame, on "copying" | kinetic-title-accent-word | face_full | big (captions skip "the fix" while the title is up) |
 | 3a | "**Ledger**, the money app I'm building," (7.8–10.0) | Hard cut to graphic_full. The window slides up with `03_networth.png`; push-in on "Your net worth" and the hero figure on "Ledger", flame outline; an ink chip "demo data" pops on the window's top-right (the reel's one demo-data label) | window-mockup-slide-up (screenshot) | graphic_full | paper_full |
 | 3b | "saves one **point a day** for this **chart**." (10.0–12.4) | Pan 250 ms down to the "Last 6 months" chart; a cobalt dot pulses on the line's last point on "point a day"; ring around the whole chart on "chart" | window-mockup-slide-up (screenshot) | graphic_full | paper_full |
 | 4a | "But the **job** only saved a point" (12.4–14.6) | Hard cut to split_top. Window with `04_comment.png` (the cron file's header comment) slides up; push-in on "(Previously the daily snapshot only fired" on "job" | window-mockup-slide-up (screenshot, document style) | split_top | panel |
 | 4b | "when it was **eleven at night** where you were." (14.6–18.0) | Flame band draws on "when the user's local clock read 23:00 at run time" on "eleven at night"; a mono chip "the job ran once a day" pops beside the window | window-mockup-slide-up (screenshot) | split_top | panel |
-| 5a | "That matched one timezone, **mine**," (18.0–20.1) | Hard cut to graphic_full. A rail with five dashed slots, header "the job runs once: 18:00 UTC", each slot labelled with an offset and its local time: "UTC+0 · 18:00", "UTC+1 · 19:00", "UTC+4 · 22:00", "UTC+5 · 23:00", "UTC+8 · 02:00"; on "mine" only the UTC+5 slot fills with a tiny chart and a check (one soft tick) | milestone-rail (timeline variant) | graphic_full | paper_full |
+| 5a | "That matched one timezone, **Pakistan's**, so everywhere else, Italy included," (18.0–20.1) | Hard cut to graphic_full. A rail with five dashed slots, header "the job runs once: 18:00 UTC", each slot labelled with an offset and its local time: "UTC+0 · 18:00", "UTC+1 · 19:00", "UTC+4 · 22:00", "UTC+5 · 23:00", "UTC+8 · 02:00"; on "Pakistan's" only the UTC+5 slot fills; on "Italy" the UTC+1 · 19:00 slot gets a flame cross with a tiny chart and a check (one soft tick) | milestone-rail (timeline variant) | graphic_full | paper_full |
 | 5b | "so everywhere else the chart stayed **empty**." (20.1–22.2) | The other four slots stay dashed and each shows a flat empty plot; on "empty" a flame counter "0 points" lands under them | milestone-rail + two-panel-compare-counter (counter only) | graphic_full | paper_full |
 | 6a | "In **September** I changed it:" (22.2–24.0) | Hard cut to split_top. Window with `04_comment.png` again, scrolled to the top of the comment; a mono chip "fixed · 6 Sep 2026" pops above the window on "September" | window-mockup-slide-up (screenshot) | split_top | panel |
 | 6b | "the **first run** each day writes the point," (24.0–26.3) | Push-in on "the first run of a given local day wins", flame outline | window-mockup-slide-up (screenshot) | split_top | panel |
@@ -54,7 +54,7 @@ Beats 1, 2, 5, 7c, 8 and 9 are drawn (the empty chart, chips, the timezone rail,
 
 ## Recording notes
 - framing: beats 1, 4 and 6 are split_top, so keep my face in the lower half, eyes at ~0.62 of the frame height, head top below 0.50. Beats 2, 7c, 8 and 9 are face_full with a title or bubbles above and beside me: leave headroom and room on both sides. Beat 9 is a tighter hard-cut reframe of the same take. Portrait, plain background, one framing for the session.
-- pace: story pace, ~2.85 words per second, half a second after each line. Say the hook a little rueful, it was my bug. Slow down on "eleven at night" and put a small beat before "mine". Hit "blank", "copying", "eleven at night", "mine", "empty", "rewrites" and "record" hardest; say line 7's second half straight into the lens.
+- pace: story pace, ~2.85 words per second, half a second after each line. Say the hook a little rueful, it was my bug. Slow down on "eleven at night" and put a small beat before "Pakistan's". Hit "blank", "copying", "eleven at night", "Pakistan's", "empty", "rewrites" and "record" hardest; say line 7's second half straight into the lens.
 - pointing: glance up at the panel on "My net-worth chart" and on "But the job only saved a point"; eyes on the lens from "because yesterday's number" to the end.
 - captions: `panel` in split_top, `paper_full` in graphic_full, `big` on face_full; captions skip a title's words while the title is up. No template, so no template caption rules.
 - sound: one whoosh per push-in (max 4 per window), one soft tick on the UTC+5 check, one on the "0 points" counter, one on the immutable line, one pop per bubble, one pop on the follow pill; about 8 effects in 44 s. Music −12 dB under speech if `brand/music` has a track. No template, so no template sound rules.
@@ -78,3 +78,5 @@ Beats 1, 2, 5, 7c, 8 and 9 are drawn (the empty chart, chips, the timezone rail,
 - Ending per STYLE "## Endings": one teaser line, OpenReply, "setting up", never "built", "open-source" spoken, "self-hosted" on the tagline; then the follow CTA (the plan's "follow for the next thing that broke", in the present tense). No OpenReply screen (not set up), only generic bubbles; "chart" is a neutral example word, not a keyword. AI-coach line from `positioning.md` is the CTA tagline, on screen only, to hold 44 s.
 - Never-list respected: no receipt scanner, no Wrapped, no safe mode, no Export, no ⌘K, no Budgets tiles, no pricing or paywall, no real numbers, no user counts (the script never says how many people saw the blank chart). No price, no programme, no "join", no "book a call", no "HIPAA compliant", no client results, none of `voice.md`'s banned phrases.
 - Feedback: `feedback/scripts.jsonl` is empty and `feedback/digest.md` lists no rejected patterns, so no rejected pattern applied.
+
+- Checked 2026-12-20 with the user: he lives in Trento, Italy (UTC+1; the 18:00 UTC job ran at 19:00 there), so the old rule never fired for him either. Only UTC+5 matched 23:00. Hook and line 5 changed from "my timezone / mine" to "almost every timezone, mine included" and "Pakistan's ... Italy included". Fix commit 35d7291 confirmed 2026-09-06.
