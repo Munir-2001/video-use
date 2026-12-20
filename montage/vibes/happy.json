@@ -1,0 +1,25 @@
+{
+  "slug": "happy",
+  "label": "Happy",
+  "feel": "warm, bright, people laughing",
+  "learned_from": [],
+  "length_s": {"min": 12, "ideal": 16, "max": 20},
+  "frame": {"treatment": "cover", "bg": "#FFFFFF", "window_fraction": null},
+  "rhythm": {"snap": "beat", "shot_s": {"min": 0.4, "typ": [0.5, 0.9], "max": 2.0}, "holds_per_15s": [1, 2], "hold_s": [1.4, 2.0]},
+  "hook": {"max_s": 1.0, "rule": "a face laughing or looking at camera first"},
+  "grade": {"filter": "eq=contrast=1.05:brightness=0.03:saturation=1.15,colorbalance=rm=0.05:gm=0.01:bm=-0.04,curves=master='0/0.03 0.5/0.55 1/1'"},
+  "photo_motion": {"allowed": ["punch_in", "ken_burns"], "scale": [1.0, 1.1], "never_static_over_s": 0.6},
+  "punctuation": {
+    "flash":      {"per_15s": [1, 2], "frames": 2, "color": "#FFFFFF", "on": ["drop"]},
+    "bw":         {"per_15s": [0, 0]},
+    "cutout":     {"per_15s": [0, 0]},
+    "stutter":    {"per_15s": [0, 1], "repeats": [2, 2], "frames": 2},
+    "whip":       {"per_15s": [1, 1], "frames": 4},
+    "glitch":     {"per_15s": [0, 0]},
+    "light_leak": {"per_15s": [0, 0]}
+  },
+  "text": {"mode": "none"},
+  "transitions": ["hard_cut", "whip"],
+  "never": ["crossfade", "black and white", "an empty place with no people for more than one shot in a row"],
+  "notes": "not from a sample yet; faces first, groups, food, sun. Replace with a measured version when a sample is learned"
+}

@@ -1,0 +1,26 @@
+{
+  "slug": "low-key",
+  "label": "Low-key",
+  "feel": "quiet luxury, moody, unbothered",
+  "learned_from": [{"file": "snapgram.io_1wg93u3wzydi.mp4", "date": "2026-12-20",
+    "measured": {"duration_s": 14.8, "source_aspect": "9:16", "shots": 15, "median_shot_s": 0.75, "shot_s_p10_p90": [0.5, 1.3], "longest_hold_s": 3.4, "flash_frames": 1, "bw_shots": 1, "cutout_shots": 1, "text": "1-2 lyric words, small white sans, centre"}}],
+  "length_s": {"min": 12, "ideal": 15, "max": 18},
+  "frame": {"treatment": "cover", "bg": "#000000", "window_fraction": null},
+  "rhythm": {"snap": "beat", "shot_s": {"min": 0.4, "typ": [0.6, 1.0], "max": 3.4}, "holds_per_15s": [1, 2], "hold_s": [2.0, 3.4]},
+  "hook": {"max_s": 1.0, "rule": "the money shot first (a close-up of a thing, or my face), something moving inside the first second"},
+  "grade": {"filter": "eq=contrast=1.18:brightness=-0.04:saturation=0.55,curves=master='0/0 0.2/0.13 0.8/0.84 1/1',colorbalance=bs=0.04:bh=-0.03,vignette=PI/5"},
+  "photo_motion": {"allowed": ["punch_in", "ken_burns"], "scale": [1.0, 1.08], "never_static_over_s": 0.6},
+  "punctuation": {
+    "flash":      {"per_15s": [1, 2], "frames": 2, "color": "#FFFFFF", "on": ["drop", "section_start"]},
+    "bw":         {"per_15s": [1, 2], "contrast": 1.3},
+    "cutout":     {"per_15s": [0, 1], "frames": 6, "fill": "#FFFFFF", "bg": "#000000"},
+    "stutter":    {"per_15s": [0, 0]},
+    "whip":       {"per_15s": [0, 0]},
+    "glitch":     {"per_15s": [0, 0]},
+    "light_leak": {"per_15s": [0, 0]}
+  },
+  "text": {"mode": "lyric_words", "words_per_cue": [1, 2], "size_px": 54, "weight": "regular", "color": "#FFFFFF", "accent": null, "y_fraction": 0.5, "case": "lower"},
+  "transitions": ["hard_cut"],
+  "never": ["crossfade", "scale on a face above 1.08", "two photos in a row longer than 1 s each"],
+  "notes": "walking, car, mirror, watch, desk, window: everyday things shot like a trailer; dark, crushed blacks, colour almost gone"
+}

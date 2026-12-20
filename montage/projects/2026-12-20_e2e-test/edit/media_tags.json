@@ -1,0 +1,18 @@
+{"items": {
+  "media/p01_watch.jpg": {"tags": ["shapes", "dark", "close-up"], "people": "none", "hero": true, "note": "darkest, most contrast: the hook"},
+  "media/p02_car.jpg": {"tags": ["shapes", "sunset", "wide"], "people": "none", "hero": false, "note": "landscape, crops to the circles at x 0.4"},
+  "media/p03_desk.jpg": {"tags": ["shapes", "grey", "flat"], "people": "none", "hero": false, "note": ""},
+  "media/p04_window.jpg": {"tags": ["shapes", "night", "blue"], "people": "none", "hero": false, "note": "already 9:16"},
+  "media/p05_mirror.jpg": {"tags": ["shapes", "warm", "soft"], "people": "none", "hero": false, "note": "good for black and white"},
+  "media/p06_street.jpg": {"tags": ["shapes", "gold", "wide"], "people": "none", "hero": false, "note": "landscape"},
+  "media/p07_coffee.jpg": {"tags": ["shapes", "brown", "warm"], "people": "none", "hero": false, "note": ""},
+  "media/p08_keys.png": {"tags": ["shapes", "grey", "close-up"], "people": "none", "hero": false, "note": "almost no colour already"},
+  "media/p09_small.jpg": {"tags": ["shapes", "green", "small"], "people": "none", "hero": false, "note": "800x600: window only, a cover crop would upscale 3x"},
+  "media/p12_exif.jpg": {"tags": ["shapes", "teal"], "people": "none", "hero": false, "note": "EXIF-rotated, shows upright"},
+  "media/c01_walk.mp4": {"tags": ["test pattern", "moving", "vertical"], "people": "none", "best": {"in_s": 0.2, "why": "the sweep starts"}},
+  "media/c02_city.mp4": {"tags": ["fractal", "zoom", "horizontal"], "people": "none", "best": {"in_s": 2.5, "why": "zoom is biggest"}},
+  "media/c04_me.mp4": {"tags": ["person", "walking", "indoor", "dark"], "people": "me", "best": {"in_s": 2.6, "why": "centre of frame, good silhouette"}}},
+ "drop": [
+  {"file": "media/p10_watch_again.jpg", "why": "near-duplicate of p01_watch (dup_of), softer"},
+  {"file": "media/p11_blurry.jpg", "why": "blurry (sharpness 1.2)"},
+  {"file": "media/c03_drive.mov", "why": "same test pattern as c01_walk (dup_of)"}]}

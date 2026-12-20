@@ -109,3 +109,16 @@ templates/**/*.mp4
 templates/**/*.info.json
 templates/_inbox/*
 !templates/_inbox/README.md
+
+# Montage lane (montage/): keep text and JSON, never the media
+!montage/projects/*/edit/
+montage/samples/*
+!montage/samples/links.md
+!montage/samples/*.measure.json
+montage/projects/*/media/
+montage/projects/*/music/
+montage/projects/**/*.mp4
+montage/projects/**/*.mov
+montage/projects/**/*.jpg
+montage/projects/**/*.png
+montage/projects/**/_work/

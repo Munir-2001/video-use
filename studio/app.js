@@ -371,7 +371,7 @@ async function video(folder) {
   const sfx = d.sound && d.sound.effects ? d.sound.effects : [];
 
   app.innerHTML = `
-    <a class="muted" href="#/">← Library</a>
+    <a class="muted" href="#/reels">← Reels</a>
     <div class="row" style="margin:8px 0 4px"><h1 style="margin:0">${esc(d.slug)}</h1><span class="pill status-${esc(d.status)}">${esc(d.status)}</span>${verdict ? `<span class="verdict ${vcls}">critic: ${verdict}</span>` : ""}</div>
     <div class="sub">${esc(d.date)} · ${d.clips.length} source clip${d.clips.length === 1 ? "" : "s"}${d.preview_name ? ` · showing <code>${esc(d.preview_name)}</code>` : ""}${d.note ? ` · ${esc(d.note)}` : ""}</div>
     <div class="video-layout">
@@ -569,17 +569,48 @@ function how() {
     <p class="muted" style="margin-top:16px">${md(tail)}</p>`;
 }
 
+/* ---------- Home: the two lanes + recent items of both ---------- */
+const RECENT_N = 8;
+function home() {
+  setNav("home");
+  const reels = STATE.videos.map((x) => ({ lane: "reel", href: "#/video/" + encodeURIComponent(x.folder), title: x.plan ? x.plan.idea : x.slug, date: x.date, status: x.status, thumb: x.thumb }));
+  const mons = (STATE.montage || []).map((p) => ({ lane: "montage", href: "#/montage/" + encodeURIComponent(p.folder), title: p.name, date: p.date, status: p.status, thumb: p.thumb, extra: [p.intention, p.vibe].filter(Boolean).join(" · ") }));
+  const recent = [...reels, ...mons].sort((a, b) => String(b.date).localeCompare(String(a.date))).slice(0, RECENT_N);
+  const inPlanning = STATE.videos.filter((x) => ["idea", "scripted", "assets"].includes(x.status)).length;
+  app.innerHTML = `
+    <h1>Studio</h1><div class="sub">Two lanes. Everything is a file in this repo; the agents run from chat.</div>
+    <div class="lanes">
+      <div class="lane talking">
+        <a class="lanehead" href="#/reels"><span class="lanepill reel">talking reel</span><b>Talking reel</b><span>idea → script → assets → record → edit. Captions, graphics, sound.</span></a>
+        <div class="row lanefoot"><span class="muted">${STATE.videos.length} reels · ${inPlanning} in planning</span><a class="lanebtn" href="#/new">＋ New reel</a><a class="lanebtn ghost" href="#/reels">Open library →</a></div>
+      </div>
+      <div class="lane montage">
+        <a class="lanehead" href="#/montage"><span class="lanepill montage">montage</span><b>Montage</b><span>my photos and clips, fast cuts on the beat, in a vibe. Silent: the sound goes on in Instagram.</span></a>
+        <div class="row lanefoot"><span class="muted">${(STATE.montage || []).length} project${(STATE.montage || []).length === 1 ? "" : "s"}</span><a class="lanebtn" href="#/montage/new">＋ New montage</a><a class="lanebtn ghost" href="#/montage">All montages →</a></div>
+      </div>
+    </div>
+    <h2>Recent</h2>
+    ${recent.length ? `<div class="recent">${recent.map((r, i) => `
+      <a class="card rcard" href="${r.href}" style="animation-delay:${i * 30}ms">
+        <div class="rthumb" style="${r.thumb ? `background-image:url('${esc(r.thumb)}')` : ""}"></div>
+        <div class="body"><div class="row"><span class="lanepill ${r.lane}">${r.lane === "reel" ? "talking reel" : "montage"}</span><span class="pill status-${esc(r.status)}">${esc(r.status)}</span><span class="muted mono" style="font-size:11px">${esc(r.date)}</span></div>
+          <div class="rtitle">${esc(r.title)}</div>${r.extra ? `<div class="muted small">${esc(r.extra)}</div>` : ""}</div>
+      </a>`).join("")}</div>` : `<div class="empty">Nothing yet. Start a talking reel or a montage above.</div>`}`;
+}
+
 /* ---------- router ---------- */
 async function route() {
   if (!STATE) await loadState();
   const h = location.hash || "#/";
   if (h.startsWith("#/video/")) return video(decodeURIComponent(h.slice(8)));
+  if (h === "#/montage" || h.startsWith("#/montage/")) return montageRoute(h);
+  if (h === "#/reels") return library();
   if (h === "#/new") return newReel();
   if (h === "#/cards") return cards();
   if (h === "#/rules") return rules();
   if (h === "#/decisions") return decisions();
   if (h === "#/how") return how();
-  return library();
+  return home();
 }
 window.addEventListener("hashchange", route);
 document.getElementById("refresh").addEventListener("click", async () => { await loadState(); route(); toast("rescanned"); });

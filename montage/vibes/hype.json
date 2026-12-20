@@ -1,0 +1,26 @@
+{
+  "slug": "hype",
+  "label": "Hype",
+  "feel": "motivational, a statement in giant words",
+  "learned_from": [{"file": "snapgram.io_l354q7870d9d.mp4", "date": "2026-12-20",
+    "measured": {"duration_s": 14.0, "source_aspect": "16:9", "shots": 36, "median_shot_s": 0.4, "text_cards": 10, "flash_frames": 2, "light_leaks": 1, "glitches": 1, "bw_shots": 1, "text": "small white words build on black; the key word in giant heavy red caps; red caps also over footage"}}],
+  "length_s": {"min": 10, "ideal": 14, "max": 18},
+  "frame": {"treatment": "cover", "bg": "#000000", "window_fraction": null},
+  "rhythm": {"snap": "beat", "shot_s": {"min": 0.25, "typ": [0.35, 0.6], "max": 2.0}, "holds_per_15s": [1, 2], "hold_s": [1.4, 2.0], "alternate": "clip, text_card, clip, text_card while the line builds"},
+  "hook": {"max_s": 1.0, "rule": "one cinematic shot of me, then the first big word"},
+  "grade": {"filter": "eq=contrast=1.15:saturation=0.9,colorbalance=rh=0.05:bh=-0.03,curves=master='0/0 0.2/0.15 0.8/0.85 1/1'"},
+  "photo_motion": {"allowed": ["punch_in"], "scale": [1.0, 1.1], "never_static_over_s": 0.5},
+  "punctuation": {
+    "flash":      {"per_15s": [1, 2], "frames": 2, "color": "#FFFFFF", "on": ["drop"]},
+    "bw":         {"per_15s": [1, 1], "contrast": 1.3},
+    "cutout":     {"per_15s": [0, 0]},
+    "stutter":    {"per_15s": [0, 0]},
+    "whip":       {"per_15s": [0, 0]},
+    "glitch":     {"per_15s": [1, 1], "frames": 4},
+    "light_leak": {"per_15s": [1, 2], "frames": 6}
+  },
+  "text": {"mode": "kinetic_cards", "small": {"size_px": 46, "color": "#FFFFFF", "case": "lower"}, "big": {"size_px": 150, "color": "#D7263D", "case": "upper", "weight": "black"}, "y_fraction": 0.5},
+  "transitions": ["hard_cut"],
+  "never": ["crossfade", "more than one big word on screen at once", "a text card longer than 0.8 s unless it is the last word"],
+  "notes": "the line is the user's own statement, written in the brief; the footage is proof between the words"
+}

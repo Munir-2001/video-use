@@ -3,3 +3,4 @@
 # Kept out of pyproject.toml so upstream files stay unchanged.
 parakeet-mlx>=0.3
 pytest
+mediapipe>=1.5  # montage/: selfie segmentation for cutout shots (model cached in ~/.cache/montage/)

@@ -1,0 +1,383 @@
+{
+  "version": 1,
+  "vibe": "low-key",
+  "intention": "personal",
+  "width": 1080,
+  "height": 1920,
+  "fps": 30,
+  "total_duration_s": 15.0,
+  "music": {
+    "grid": "edit/beat_grid.json",
+    "in_s": 0.0,
+    "mux": false
+  },
+  "grade": "vibe",
+  "shots": [
+    {
+      "id": "s01",
+      "start": 0.0,
+      "end": 0.625,
+      "kind": "photo",
+      "src": "media/p01_watch.jpg",
+      "frame": {
+        "fit": "cover",
+        "x": 0.45,
+        "y": 0.6
+      },
+      "motion": {
+        "type": "punch_in",
+        "from": 1.0,
+        "to": 1.07
+      },
+      "fx": [],
+      "why": "hook: the hero (darkest, most contrast), already pushing in"
+    },
+    {
+      "id": "s02",
+      "start": 0.625,
+      "end": 1.25,
+      "kind": "clip",
+      "src": "media/c01_walk.mp4",
+      "in_s": 0.2,
+      "frame": {
+        "fit": "cover",
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fx": [],
+      "why": "motion on beat 2: the sweep starts"
+    },
+    {
+      "id": "s03",
+      "start": 1.25,
+      "end": 1.875,
+      "kind": "photo",
+      "src": "media/p03_desk.jpg",
+      "frame": {
+        "fit": "cover",
+        "x": 0.5,
+        "y": 0.5
+      },
+      "motion": {
+        "type": "ken_burns",
+        "from": 1.02,
+        "to": 1.08,
+        "dx": 0.12,
+        "dy": 0.0
+      },
+      "fx": [],
+      "why": "drift keeps the still alive"
+    },
+    {
+      "id": "s04",
+      "start": 1.875,
+      "end": 2.5,
+      "kind": "clip",
+      "src": "media/c02_city.mp4",
+      "in_s": 0.5,
+      "frame": {
+        "fit": "window",
+        "window_fraction": 0.62
+      },
+      "fx": [
+        {
+          "type": "stutter",
+          "repeats": 3,
+          "frames": 2
+        }
+      ],
+      "why": "horizontal source: window on black (cover would upscale 2.7x)"
+    },
+    {
+      "id": "s05",
+      "start": 2.5,
+      "end": 3.125,
+      "kind": "photo",
+      "src": "media/p05_mirror.jpg",
+      "frame": {
+        "fit": "cover",
+        "x": 0.5,
+        "y": 0.5
+      },
+      "motion": {
+        "type": "punch_in",
+        "from": 1.0,
+        "to": 1.06
+      },
+      "fx": [
+        {
+          "type": "bw",
+          "contrast": 1.3
+        }
+      ],
+      "why": "the B&W beat on the downbeat"
+    },
+    {
+      "id": "s06",
+      "start": 3.125,
+      "end": 3.75,
+      "kind": "photo",
+      "src": "media/p12_exif.jpg",
+      "frame": {
+        "fit": "cover",
+        "x": 0.5,
+        "y": 0.5
+      },
+      "motion": {
+        "type": "punch_in",
+        "from": 1.0,
+        "to": 1.05
+      },
+      "fx": [],
+      "why": "EXIF-rotated photo shows upright"
+    },
+    {
+      "id": "s07",
+      "start": 3.75,
+      "end": 6.25,
+      "kind": "clip",
+      "src": "media/c04_me.mp4",
+      "in_s": 0.0,
+      "frame": {
+        "fit": "cover",
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fx": [],
+      "why": "hold 1: me walking, 4 beats"
+    },
+    {
+      "id": "s08",
+      "start": 6.25,
+      "end": 6.875,
+      "kind": "cutout",
+      "src": "media/c04_me.mp4",
+      "in_s": 2.6,
+      "fx": [],
+      "why": "silhouette on the flash"
+    },
+    {
+      "id": "s09",
+      "start": 6.875,
+      "end": 7.5,
+      "kind": "photo",
+      "src": "media/p02_car.jpg",
+      "frame": {
+        "fit": "cover",
+        "x": 0.4,
+        "y": 0.5
+      },
+      "motion": {
+        "type": "punch_in",
+        "from": 1.0,
+        "to": 1.06
+      },
+      "fx": [],
+      "why": "wide landscape, cropped on the circles"
+    },
+    {
+      "id": "t01",
+      "start": 7.5,
+      "end": 8.125,
+      "kind": "text_card",
+      "text": {
+        "small": [
+          "but I'll"
+        ],
+        "big": "never"
+      },
+      "why": "the lyric's turn as a card"
+    },
+    {
+      "id": "s11",
+      "start": 8.125,
+      "end": 8.75,
+      "kind": "photo",
+      "src": "media/p07_coffee.jpg",
+      "frame": {
+        "fit": "cover",
+        "x": 0.5,
+        "y": 0.5
+      },
+      "motion": {
+        "type": "punch_in",
+        "from": 1.0,
+        "to": 1.06
+      },
+      "fx": [
+        {
+          "type": "glitch",
+          "frames": 4
+        }
+      ],
+      "why": "back to things"
+    },
+    {
+      "id": "s12",
+      "start": 8.75,
+      "end": 9.375,
+      "kind": "photo",
+      "src": "media/p09_small.jpg",
+      "frame": {
+        "fit": "window",
+        "window_fraction": 0.62
+      },
+      "motion": {
+        "type": "punch_in",
+        "from": 1.0,
+        "to": 1.05
+      },
+      "fx": [],
+      "why": "small photo: window only"
+    },
+    {
+      "id": "s13",
+      "start": 9.375,
+      "end": 10.0,
+      "kind": "photo",
+      "src": "media/p04_window.jpg",
+      "frame": {
+        "fit": "cover",
+        "x": 0.5,
+        "y": 0.5
+      },
+      "motion": {
+        "type": "ken_burns",
+        "from": 1.02,
+        "to": 1.08,
+        "dx": 0.0,
+        "dy": 0.1
+      },
+      "fx": [
+        {
+          "type": "light_leak",
+          "frames": 8
+        }
+      ],
+      "why": "vertical drift down the window"
+    },
+    {
+      "id": "s14",
+      "start": 10.0,
+      "end": 12.5,
+      "kind": "clip",
+      "src": "media/c01_walk.mp4",
+      "in_s": 1.5,
+      "frame": {
+        "fit": "cover",
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fx": [],
+      "why": "hold 2 on the downbeat"
+    },
+    {
+      "id": "s15",
+      "start": 12.5,
+      "end": 13.125,
+      "kind": "photo",
+      "src": "media/p08_keys.png",
+      "frame": {
+        "fit": "cover",
+        "x": 0.5,
+        "y": 0.5
+      },
+      "motion": {
+        "type": "punch_in",
+        "from": 1.0,
+        "to": 1.06
+      },
+      "fx": [],
+      "why": "flash into the last section"
+    },
+    {
+      "id": "s16",
+      "start": 13.125,
+      "end": 13.75,
+      "kind": "photo",
+      "src": "media/p06_street.jpg",
+      "frame": {
+        "fit": "cover",
+        "x": 0.5,
+        "y": 0.5
+      },
+      "motion": {
+        "type": "punch_in",
+        "from": 1.0,
+        "to": 1.06
+      },
+      "fx": [],
+      "why": "gold street"
+    },
+    {
+      "id": "s17",
+      "start": 13.75,
+      "end": 14.375,
+      "kind": "clip",
+      "src": "media/c02_city.mp4",
+      "in_s": 2.5,
+      "frame": {
+        "fit": "window",
+        "window_fraction": 0.62
+      },
+      "fx": [],
+      "why": "zoom at its biggest, in a window"
+    },
+    {
+      "id": "s18",
+      "start": 14.375,
+      "end": 15.0,
+      "kind": "clip",
+      "src": "media/c04_me.mp4",
+      "in_s": 3.2,
+      "frame": {
+        "fit": "cover",
+        "x": 0.5,
+        "y": 0.5
+      },
+      "fx": [],
+      "why": "end on me"
+    }
+  ],
+  "cut_fx": [
+    {
+      "t": 1.875,
+      "type": "whip",
+      "frames": 4
+    },
+    {
+      "t": 6.25,
+      "type": "flash",
+      "frames": 2
+    },
+    {
+      "t": 12.5,
+      "type": "flash",
+      "frames": 2
+    }
+  ],
+  "words": [
+    {
+      "start": 0.625,
+      "end": 1.25,
+      "text": "some"
+    },
+    {
+      "start": 1.25,
+      "end": 2.5,
+      "text": "bands",
+      "accent": true
+    },
+    {
+      "start": 10.0,
+      "end": 10.625,
+      "text": "fall"
+    },
+    {
+      "start": 10.625,
+      "end": 12.5,
+      "text": "in love"
+    }
+  ],
+  "free": []
+}

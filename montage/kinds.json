@@ -1,0 +1,13 @@
+{
+  "intentions": {
+    "personal":  {"label": "Just a personal reel", "hint": "a day, a look, no ask", "defaults": {"vibe": "low-key", "length_s": 15, "text": "lyric_words"}},
+    "travel":    {"label": "Travel", "hint": "a city or a trip, pure music", "defaults": {"vibe": "travel", "length_s": 18, "text": "none"}},
+    "flex":      {"label": "Flex", "hint": "the good stuff, saturated", "defaults": {"vibe": "flexy", "length_s": 15, "text": "lyric_words"}},
+    "event":     {"label": "Event", "hint": "people first, bright", "defaults": {"vibe": "happy", "length_s": 18, "text": "none"}},
+    "marketing": {"label": "Marketing", "hint": "a hook line in big words, then the goods", "defaults": {"vibe": "hype", "length_s": 14, "text": "kinetic_cards"}}
+  },
+  "text_modes": ["none", "lyric_words", "kinetic_cards"],
+  "statuses": ["media", "indexed", "cut", "preview", "notes", "done"],
+  "length_s": {"min": 6, "max": 60},
+  "vibe_cap": 8
+}

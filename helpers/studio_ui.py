@@ -27,6 +27,8 @@ from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
+import studio_montage as montage  # the Montage lane (montage/ only)
+
 REPO = Path(__file__).resolve().parent.parent
 STUDIO_DIR = REPO / "studio"
 VIDEOS_DIR = REPO / "videos"
@@ -817,6 +819,7 @@ def state() -> dict:
     return {"generated": datetime.now(timezone.utc).isoformat(timespec="seconds"),
             "videos": scan_videos(), "cards": scan_cards(), "style": parse_style_rules(style),
             "decisions": parse_decisions(decisions), "how": how, "kinds": reel_kinds(), "ideas": read_queue(), "templates": templates(),
+            "montage": montage.list_projects(ensure_thumb),
             "inbox": sorted(p.name for p in (CARDS_DIR / "_inbox").iterdir() if p.is_file() and p.name != "links.md")
             if (CARDS_DIR / "_inbox").is_dir() else []}
 
@@ -869,6 +872,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.send_json(d if d else {"error": "not found"}, HTTPStatus.OK if d else HTTPStatus.NOT_FOUND)
         if path.startswith("/media/"):
             return self.serve_media(path[len("/media/"):])
+        if path == "/api/montage" or path.startswith(("/api/montage/", "/montage-media/", "/montage-vibe/")):
+            return self.montage_get(path)
         if path == "/":
             self.path = "/index.html"
         return super().do_GET()
@@ -882,6 +887,8 @@ class Handler(SimpleHTTPRequestHandler):
             return self.handle_upload(path[len("/api/upload/"):] or None, length)
         if path.startswith("/api/assets/"):
             return self.handle_assets(path[len("/api/assets/"):], length)
+        if path.startswith("/api/montage/"):
+            return self.montage_post(path[len("/api/montage/"):], length)
         body = json.loads(self.rfile.read(length) or b"{}")
         if path == "/api/reel/new":
             try:
@@ -977,10 +984,51 @@ class Handler(SimpleHTTPRequestHandler):
         self.log_message("assets -> videos/%s/assets: %s", result["folder"], result["saved"])
         return self.send_json({"ok": True, **result})
 
+    def montage_get(self, path: str):
+        try:
+            if path == "/api/montage":
+                return self.send_json({"kinds": montage.montage_kinds(), "vibes": montage.vibes(),
+                                       "projects": montage.list_projects(ensure_thumb)})
+            if path.startswith("/api/montage/"):
+                return self.send_json(montage.project_detail(path[len("/api/montage/"):]))
+            if path.startswith("/montage-vibe/"):
+                return self.send_file(montage.vibe_preview_path(path[len("/montage-vibe/"):]))
+            folder, _, relpath = path[len("/montage-media/"):].partition("/")
+            return self.send_file(montage.media_path(folder, relpath))
+        except ValueError as exc:
+            return self.send_json({"error": str(exc)}, HTTPStatus.NOT_FOUND)
+
+    def montage_post(self, sub: str, length: int):
+        try:
+            if sub.startswith("media/"):
+                parts = self.read_multipart(length)
+                if parts is None:
+                    return None
+                result = montage.save_media(parts, sub[len("media/"):])
+                self.log_message("montage media -> %s: %s", result["folder"], [s["file"] for s in result["saved"]])
+                return self.send_json({"ok": True, **result})
+            body = json.loads(self.rfile.read(length) or b"{}")
+            if sub == "new":
+                result = montage.create_project(body)
+                self.log_message("new montage -> montage/projects/%s", result["folder"])
+                return self.send_json({"ok": True, **result})
+            if sub.startswith("brief/"):
+                return self.send_json({"ok": True, "brief": montage.update_brief(sub[len("brief/"):], body)})
+            if sub.startswith("feedback/"):
+                out = montage.write_montage_feedback(sub[len("feedback/"):], body.get("notes", []))
+                return self.send_json({"ok": True, "file": str(out.relative_to(montage.MONTAGE_DIR.parent))})
+        except (ValueError, json.JSONDecodeError) as exc:
+            return self.send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
+        return self.send_json({"error": "unknown endpoint"}, HTTPStatus.NOT_FOUND)
+
     def serve_media(self, relpath: str):
         target = (REPO / relpath).resolve()
         if not str(target).startswith(str(REPO)) or relpath.split("/")[0] not in MEDIA_ROOTS or not target.is_file():
             return self.send_json({"error": "forbidden"}, HTTPStatus.FORBIDDEN)
+        return self.send_file(target)
+
+    def send_file(self, target: Path):
+        """Stream a file with HTTP Range support (video seeking)."""
         size = target.stat().st_size
         ctype = self.guess_type(str(target))
         if target.suffix.lower() == ".mov":

@@ -1,0 +1,26 @@
+{
+  "slug": "travel",
+  "label": "Travel mode",
+  "feel": "a city at night, too much to see, fast",
+  "learned_from": [{"file": "snapgram.io_y8jnp3cvcddb.mp4", "date": "2026-12-20",
+    "measured": {"duration_s": 18.1, "source_aspect": "16:9 frame with 9:16 windows", "shots": 39, "median_shot_s": 0.37, "shot_s_p10_p90": [0.13, 1.13], "stutter_bursts": 6, "bw_shots": 3, "text": "none"}}],
+  "length_s": {"min": 14, "ideal": 18, "max": 22},
+  "frame": {"treatment": "cover", "bg": "#000000", "window_fraction": 0.62, "window_when": "a horizontal source, or every 4th-6th shot for rhythm"},
+  "rhythm": {"snap": "half_beat", "shot_s": {"min": 0.13, "typ": [0.25, 0.45], "max": 1.2}, "holds_per_15s": [1, 2], "hold_s": [0.9, 1.2]},
+  "hook": {"max_s": 0.8, "rule": "the skyline or the most famous place first, then straight into people"},
+  "grade": {"filter": "eq=contrast=1.12:saturation=1.1:brightness=-0.02,colorbalance=bs=0.06:bm=0.03:rh=0.04,curves=master='0/0 0.18/0.12 0.85/0.9 1/1'"},
+  "photo_motion": {"allowed": ["punch_in"], "scale": [1.0, 1.06], "never_static_over_s": 0.4},
+  "punctuation": {
+    "flash":      {"per_15s": [0, 1], "frames": 1, "color": "#FFFFFF", "on": ["drop"]},
+    "bw":         {"per_15s": [2, 3], "contrast": 1.3},
+    "cutout":     {"per_15s": [0, 0]},
+    "stutter":    {"per_15s": [3, 6], "repeats": [2, 3], "frames": 2},
+    "whip":       {"per_15s": [0, 1], "frames": 3},
+    "glitch":     {"per_15s": [0, 0]},
+    "light_leak": {"per_15s": [0, 0]}
+  },
+  "text": {"mode": "none"},
+  "transitions": ["hard_cut"],
+  "never": ["crossfade", "text over the shots", "any shot over 1.2 s"],
+  "notes": "neon, food, streets, nightlife, the skyline twice (open and near the end); vertical phone clips sit in windows on black"
+}

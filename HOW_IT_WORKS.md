@@ -33,3 +33,15 @@
 | 13 | Persist: session appended to `edit/project.md`, approved EDL copied to `examples/`, `videos/index.md` status → `done`, commit. | `edit/project.md`, `examples/<slug>.edl.json` |
 
 Side loops: **"process the inbox"** turns `cards/_inbox/` drops into `cards/*.md`. **"learn from my reviews"** reads the notes and `feedback/scripts.jsonl`, writes the repeated rejection reasons to `feedback/digest.md` and proposes STYLE.md lines from them. **"where are we?"** = this table in 5 lines + last 3 decisions + `videos/index.md`.
+
+## The Montage lane (`montage/`, separate from everything above)
+
+| # | I say / it does | File produced |
+|---|---|---|
+| M0 | **Studio → Home → Montage → ＋ New montage**: intention (personal / travel / flex / event / marketing) → name → vibe → beat grid (a reference track for timing, never in the video, or a BPM) → words + length + notes. Then I drop photos and clips on the project page. | `montage/projects/<date>_<slug>/brief.json`, `media/`, `music/` |
+| M1 | **"make a montage for montage/projects/<folder>"** — `tools/probe.py` measures every photo and clip and makes contact sheets; **montage_curator** tags them from the sheets (hero shots, best moment, what to drop); `tools/beat_grid.py` builds the grid. | `edit/media_index.json`, `edit/sheets/`, `edit/media_tags.json`, `edit/beat_grid.json` |
+| M2 | **montage_editor** writes the shot list on the beat grid in the vibe (hook, shot lengths, photo motion, flash / B&W / cutout / stutter / whip inside the vibe's budgets, the words I gave); `tools/render.py --check` until clean. | `edit/montage.json` |
+| M3 | `tools/render.py --preview` renders it silent; **montage_critic** checks seams, hook, budgets and `montage/STYLE.md`; fix loop max 3. I watch it on the project page with the beat timeline, pin notes or swap shots → "apply my notes". | `edit/preview.mp4`, `edit/critic.md`, `edit/feedback.json` |
+| M4 | **"final"** → `edit/final.mp4` (silent); I add the sound in Instagram, lined up on its first beat. | `edit/final.mp4` |
+| M5 | **"learn a vibe from <file or url>"** — `tools/measure.py` measures a sample reel's cuts, colour, flashes, B&W and stutters; **montage_vibe** writes or merges `vibes/<slug>.json`. Patterns only. | `montage/samples/<stem>.measure.json`, `montage/vibes/<slug>.json` |
+
