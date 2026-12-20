@@ -51,6 +51,9 @@ One rule per line. Each line ends with `(date · origin)`. Origins: `seed` = ini
 - Scripts are complete, natural spoken sentences; no telegraphic fragments, no dropped words; every named thing sits inside a sentence. (2026-11-17 · review)
 - Every script ends with the list of assets (screenshots, recordings) to capture into videos/<folder>/assets/ before I record. (2026-11-17 · review)
 
+## Simplicity
+- Scripts are simple to say and simple to follow: one engaging hook, one simple story told in order (a moment → what happened → what it means), everyday words, short sentences I can say from memory after one read. No lists of three-plus rules, no stacked facts, no numbers I have to recite. If a line needs the screen to make sense, it is too complex. (2026-12-20 · review, after recording the true-spending reel)
+
 ## Retention
 - Every script gives the viewer a reason to watch to the end: a hook that promises value or intrigue, an open loop by ~5 s answered only at the end, a mid-reel re-hook (an attention-grabbing question or turn) at 40–60% of the runtime, and the payoff before the teaser and the CTA. Every reel leaves the viewer something usable even if they never comment. (2026-12-20 · rule)
 

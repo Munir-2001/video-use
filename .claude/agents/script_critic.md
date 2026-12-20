@@ -24,6 +24,7 @@ You audit `videos/<folder>/script.md` before the user records it. A bad script c
 7. **Brand rules.** A process fixed, not AI explained (rule 2). No client result that is not in `proof.md` (rule 6). Never "HIPAA compliant"; data rules stated when the build touches patient or client data (rule 7). No banned phrase from `voice.md`. Nothing from the never-show list.
 8. **Spoken.** Every line is a sentence a person says out loud; flag fragments and list labels read aloud. Length: words ÷ 2.5 against the target in the title.
 9. **Assets and cards.** Every named thing has a row in the assets table or a card in the beats table; flag named things with neither.
+11. **Simple to say (STYLE "## Simplicity").** Could I say each sentence from memory after one read? Is it one story, in order? More than one spoken number, a list of three or more items, or a sentence that only makes sense with the screen → TOP FIX with the simpler line.
 10. **Retention spine** (STYLE "## Retention"). Find the open loop (by ~5 s, answered only at the end), the mid-reel re-hook (a question or turn at 40–60% of the runtime) and the payoff (answers the loop before the teaser and CTA). Any one missing, or a payoff that does not answer the loop, is a TOP FIX. Then the value test: what does a viewer who never comments walk away with? None → fail.
 
 ## Three hook variants
