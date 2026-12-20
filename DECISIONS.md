@@ -2,6 +2,13 @@
 
 Append-only, newest first. Format: `## date · title` then Why / Trade-off / Alternatives / Status.
 
+## 2026-12-20 · base_frame.py: the camera footage is reframed and moves per stretch
+**Why:** render.py cuts the EDL ranges and lays overlays + captions on top; nothing reframed or moved my footage per stretch. split_top showed whatever sat in the bottom half of the phone frame (on the Ledger take my face sits mid-frame, so the panel cut it), and the face-motion rule (push-in, pull-out on the turn word) had no executor.
+**Change:** `helpers/base_frame.py <edit_dir>` builds the cut with render.py's own functions (imported; render.py untouched), then one ffmpeg pass splits it on exact frame numbers per scenes.json stretch: `split_top` crops a 9:8 window (full width) centred on the face into the bottom half over the panel colour; `face_full`/`face_corner` stay full frame; `graphic_full`/`screen` pass through. `face_motion` is executed with `perspective` (eval per frame, sub-pixel, scaled about the face): push-in linear across the stretch, pull-out jumps to `from` and eases out cubic to `to` over `ms`, then the push-in restarts to the stretch's end. Writes `edit/base_framed.mp4` (audio stream copied, same frame count, checked) and `edit/edl_framed.json` (one source, one range, same overlays/subtitles; grade `none` because it is already in the base, original kept as `grade_in_base`). The planner writes the face centre (`face: {cx, cy}` scenes-level, per-stretch override) after looking at a frame; no detection, no motion unless asked, 0.5/0.5 with a warning when missing.
+**Trade-off:** One more encode generation (cut → framed CRF 16 → render.py re-extract → composite). zoompan was rejected: it rounds the crop to whole pixels and jitters on a slow 1.00→1.08 push; `perspective` interpolates (its `in` counter is 1-based, measured). 37 s reel at 60 fps frames in ~50 s including the cut.
+**Alternatives:** editing render.py (forbidden upstream file); face detection in the helper (a helper never chooses); per-stretch files + concat demuxer (re-seek drift risk).
+**Status:** done; 27 tests. First run: 2026-12-20_ledger-true-spending.
+
 ## 2026-12-20 · Eyes on the lens: the take where I face the camera wins
 **Why:** The user records reading the script from a laptop under the phone; "it's ideal to use the video where I'm facing the camera".
 **Change:** STYLE rule. Editor: between attempts of the same line, checks a mid-attempt frame (timeline_view.py) and picks the one with eyes on the camera, else the last complete attempt; lists look-down stretches as `look_down`. Planner: never shows my face over a `look_down` stretch (screen or graphic instead).

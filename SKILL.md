@@ -364,7 +364,8 @@ Render with `--no-loudnorm`, then the **sound** agent writes `edit/sound.json` a
  5. editor         → edit/edl.json
  6. planner        → edit/scenes.json (layouts, slots, payoff words)
  7. in parallel    motion ×N (one Agent call per slot) + captions + (sound design only: sound.json draft)
- 8. render         render.py <edl> -o edit/preview.mp4 --preview --no-loudnorm   (overlays from scenes → EDL "overlays", subtitles master.ass)
+ 8. frame          base_frame.py <edit> --preview   (cut → per-stretch reframe + face_motion from scenes.json → edit/base_framed.mp4 + edit/edl_framed.json)
+    render         render.py <edit>/edl_framed.json -o edit/preview.mp4 --preview --no-loudnorm   (overlays from scenes → EDL "overlays", subtitles master.ass; add them to edl.json, then re-run `base_frame.py <edit> --base <edit>/base_cut.mp4` so edl_framed copies them; seconds, the cut is reused)
                    sound_mix.py --mux edit/preview_mixed.mp4   (sound agent runs it)
  9. critic         → edit/critic.md, verdict
 10. fix loop       apply the critic's top fixes through the owning agent; re-render only what changed; critic again; max 3 passes
