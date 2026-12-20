@@ -2,6 +2,13 @@
 
 Append-only, newest first. Format: `## date · title` then Why / Trade-off / Alternatives / Status.
 
+## 2026-12-20 · Studio writes only from the studio page (Host + Origin check)
+**Why:** Review of the verdict feature: any web page open in the browser could POST to 127.0.0.1:8765 (a "simple" text/plain request, or DNS rebinding) and write a rejection reason that the writer, ideas and script_critic agents then read. A path from the web into the agents' inputs.
+**Change:** `do_POST` refuses (403) unless `Host` is `127.0.0.1:<port>` or `localhost:<port>` and `Origin`, when sent, is the same. `is_local_request()` in `helpers/studio_ui.py`; covers every write endpoint, uploads included.
+**Trade-off:** Opening the studio under another hostname (a LAN IP, a tunnel) can no longer write; the studio is local-only by design.
+**Alternatives:** a CSRF token per page load (more moving parts for a one-user tool); JSON-only Content-Type (does not cover multipart uploads or rebinding).
+**Status:** done; 144 tests.
+
 ## 2026-12-20 · Script verdicts: Approve / Reject on the Plan tab, kept in `feedback/` for the agents
 **Why:** The user asked that every script can be approved or rejected in the studio, a rejection carrying its reason, and that the feedback lives somewhere the agents read. Until now a "no" lived only in chat and was gone by the next session; the writer kept repeating patterns he had already turned down.
 **Change:** Plan tab → "Script verdict" card under "Say this": Approve, or Reject with a required reason (max 1000 characters). `POST /api/verdict/<folder>` `{verdict, reason}` writes `videos/<folder>/edit/script_verdict.json` (`verdict`, `reason`, `script_sha` = sha256 of `script.md`, `at`, `title`) and appends one line to the new top-level `feedback/scripts.jsonl` (folder, queue id, pillar/project/series/type/goal/hook from the plan, the verdict). `/api/video/<folder>` returns `script_verdict` with `stale` (the script's hash moved since); `/api/state` gives each reel `verdict: {verdict, stale}` for a library badge. `feedback/README.md` says who writes and reads each file; `feedback/digest.md` is the roll-up "learn from my reviews" now writes. Writer, ideas and script_critic read the digest and the last 30 log lines at Start; new command "rewrite the rejected scripts" (writer: every rejected, not-stale reel, reason applied, changes listed under Assumptions).

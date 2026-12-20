@@ -571,3 +571,16 @@ def test_verdict_endpoint_approves_rejects_and_validates(server, tmp_path):
         status, out = _post(port, f"/api/verdict/{bad}", {"verdict": "approved"})
         assert status == 400 and out["error"]
     assert len(_log_lines(tmp_path)) == 2
+
+
+@pytest.mark.parametrize("host,origin,ok", [
+    ("127.0.0.1:8765", None, True),
+    ("localhost:8765", "http://localhost:8765", True),
+    ("127.0.0.1:8765", "http://127.0.0.1:8765", True),
+    ("127.0.0.1:8765", "https://evil.example", False),
+    ("evil.example:8765", None, False),
+    ("127.0.0.1:9999", None, False),
+    (None, None, False),
+])
+def test_is_local_request_blocks_other_sites_and_rebinding(host, origin, ok):
+    assert ui.is_local_request(host, origin, 8765) is ok

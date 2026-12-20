@@ -225,6 +225,18 @@ def parse_multipart(body: bytes, boundary: str) -> list[dict]:
     return parts
 
 
+LOCAL_HOSTS = ("127.0.0.1", "localhost")
+
+
+def is_local_request(host: str | None, origin: str | None, port: int) -> bool:
+    """A write must come from the studio page itself: Host is this server (blocks DNS rebinding)
+    and Origin, when the browser sends one, is too (blocks other sites posting into the agents' inputs)."""
+    allowed = {f"{h}:{port}" for h in LOCAL_HOSTS}
+    if host not in allowed:
+        return False
+    return origin is None or origin in {f"http://{a}" for a in allowed}
+
+
 def video_folder(folder_name: str) -> Path:
     if not folder_name or "/" in folder_name or ".." in folder_name:
         raise ValueError("bad folder name")
@@ -862,6 +874,8 @@ class Handler(SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
+        if not is_local_request(self.headers.get("Host"), self.headers.get("Origin"), self.server.server_address[1]):
+            return self.send_json({"error": "writes are accepted only from the studio page"}, HTTPStatus.FORBIDDEN)
         path = unquote(urlparse(self.path).path)
         length = int(self.headers.get("Content-Length") or 0)
         if path == "/api/upload" or path.startswith("/api/upload/"):
