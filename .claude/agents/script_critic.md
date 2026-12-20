@@ -24,6 +24,7 @@ You audit `videos/<folder>/script.md` before the user records it. A bad script c
 7. **Brand rules.** A process fixed, not AI explained (rule 2). No client result that is not in `proof.md` (rule 6). Never "HIPAA compliant"; data rules stated when the build touches patient or client data (rule 7). No banned phrase from `voice.md`. Nothing from the never-show list.
 8. **Spoken.** Every line is a sentence a person says out loud; flag fragments and list labels read aloud. Length: words ÷ 2.5 against the target in the title.
 9. **Assets and cards.** Every named thing has a row in the assets table or a card in the beats table; flag named things with neither.
+10. **Retention spine** (STYLE "## Retention"). Find the open loop (by ~5 s, answered only at the end), the mid-reel re-hook (a question or turn at 40–60% of the runtime) and the payoff (answers the loop before the teaser and CTA). Any one missing, or a payoff that does not answer the loop, is a TOP FIX. Then the value test: what does a viewer who never comments walk away with? None → fail.
 
 ## Three hook variants
 Write exactly three, each ≤ 12 words, in the reel's hook mode (action-led: the moment, no profession; person-led: the person), each usable as the first spoken sentence with the rest of the script unchanged or lightly adjusted. The three come from three *different* rows of the ladder in `hooks.md`, never one pattern reworded; the default trio depends on `plan.slot`:

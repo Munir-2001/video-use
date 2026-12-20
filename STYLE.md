@@ -49,5 +49,8 @@ One rule per line. Each line ends with `(date · origin)`. Origins: `seed` = ini
 - Scripts are complete, natural spoken sentences; no telegraphic fragments, no dropped words; every named thing sits inside a sentence. (2026-11-17 · review)
 - Every script ends with the list of assets (screenshots, recordings) to capture into videos/<folder>/assets/ before I record. (2026-11-17 · review)
 
+## Retention
+- Every script gives the viewer a reason to watch to the end: a hook that promises value or intrigue, an open loop by ~5 s answered only at the end, a mid-reel re-hook (an attention-grabbing question or turn) at 40–60% of the runtime, and the payoff before the teaser and the CTA. Every reel leaves the viewer something usable even if they never comment. (2026-12-20 · rule)
+
 ## Endings
 - Every reel ends with one spoken line teasing the next system I'm working on, then the CTA. This week: the "comment a word, get a DM" system on my own Instagram (OpenReply, open source, self-hosted, free). I didn't write OpenReply, so say "setting up", never "I built". (2026-12-20 · rule)

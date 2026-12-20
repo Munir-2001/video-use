@@ -2,6 +2,13 @@
 
 Append-only, newest first. Format: `## date · title` then Why / Trade-off / Alternatives / Status.
 
+## 2026-12-20 · Retention spine in every script: open loop, mid-reel re-hook, payoff
+**Why:** The user: every reel must hook the viewer with intrigue or value and keep them to the end, with an attention-grabbing question mid-reel answered at the end. The scripts had strong first lines but nothing holding the middle, where viewers drop.
+**Change:** STYLE.md "## Retention" (rule). Writer: a retention spine per script (hook = value/intrigue; open loop by ~5 s; re-hook at 40–60%; payoff before the teaser and CTA; value test), marked OPEN LOOP / RE-HOOK / PAYOFF in the beats table with a standout card each. Script critic: check 10, a missing piece or a payoff that does not answer the loop is a TOP FIX.
+**Trade-off:** The spine costs words in 35–45 s reels; ideas get cut, not the spine.
+**Alternatives:** leave it to the critic only (rejected: the writer should build it in, not have it bolted on).
+**Status:** done; the 21 scripts of 2026-12-20 retrofitted the same day.
+
 ## 2026-12-20 · Studio writes only from the studio page (Host + Origin check)
 **Why:** Review of the verdict feature: any web page open in the browser could POST to 127.0.0.1:8765 (a "simple" text/plain request, or DNS rebinding) and write a rejection reason that the writer, ideas and script_critic agents then read. A path from the web into the agents' inputs.
 **Change:** `do_POST` refuses (403) unless `Host` is `127.0.0.1:<port>` or `localhost:<port>` and `Origin`, when sent, is the same. `is_local_request()` in `helpers/studio_ui.py`; covers every write endpoint, uploads included.
