@@ -7,7 +7,9 @@ Reads <edit>/sound.json (written by the sound agent):
      "effects": [{"effect": "pop", "file": "brand/sfx/pop.wav", "contact_s": 5.1,
                   "event": "90% lands", "gain_db": -6}],
      "voice": {"file": "../voice/take1.mp3", "offset_s": 0.0, "gain_db": 0},   # commentary mode only
-     "speech": {"highpass_hz": 70, "gain_db": 20, "compress": true},          # optional: condition a quiet mic first
+     "speech": {"highpass_hz": 70, "gain_db": 20, "compress": true,           # optional: condition a quiet mic first
+                "gain_windows": [{"start": 33.9, "end": 37.4, "gain_db": 4}]},  # optional: lift a quiet stretch
+     "end_s": 37.36,                                                        # optional: cut the mix here, 30 ms fade-out
      "sections": [{"name": "hook", "start": 0.0, "end": 4.2}]}
 
 Steps: extract the speech track from the video; measure each effect's attack
@@ -36,6 +38,7 @@ REPO = Path(__file__).resolve().parent.parent
 TARGET_I, TARGET_TP, TARGET_LRA = -14.0, -1.5, 11.0  # TP has 0.5 dB headroom: the AAC mux overshoots the wav by ~0.1 dB
 DUCK = "threshold=0.03:ratio=8:attack=25:release=350:makeup=1"
 SAMPLE_RATE = 48000
+END_FADE_S = 0.03  # fade-out after the end_s trim
 
 
 def run(cmd: list[str]) -> subprocess.CompletedProcess:
@@ -137,6 +140,8 @@ def speech_filter(speech: dict) -> str:
         parts.append("acompressor=threshold=-24dB:ratio=3:attack=10:release=150:makeup=1")
     if speech.get("gain_db"):
         parts.append(f"volume={float(speech['gain_db'])}dB")
+    for w in speech.get("gain_windows", []):  # [{"start": 33.92, "end": 37.36, "gain_db": 4}] clip gain before loudnorm
+        parts.append(f"volume={float(w['gain_db'])}dB:enable='between(t,{float(w['start'])},{float(w['end'])})'")
     if speech.get("limit", True):
         parts.append("alimiter=limit=0.891:attack=5:release=50")  # -1 dBTP ceiling
     return ",".join(parts) or "anull"
@@ -189,6 +194,16 @@ def build_filter(speech_dur: float, music: dict | None, effects: list[dict],
     return inputs, ";".join(parts)
 
 
+def final_chain(m: dict, trim_end: float | None = None) -> str:
+    """Second loudnorm pass from the first pass's measurement. loudnorm pads the tail,
+    so with `trim_end` (sound.json `end_s`) the output is cut back to it with a 30 ms fade-out."""
+    ln = (f"loudnorm=I={TARGET_I}:TP={TARGET_TP}:LRA={TARGET_LRA}:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
+          f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+    if trim_end:
+        ln += f",atrim=end={trim_end:.3f},afade=t=out:st={max(0.0, trim_end - END_FADE_S):.3f}:d={END_FADE_S}"
+    return ln
+
+
 # -------- main -------------------------------------------------------------
 
 
@@ -211,6 +226,9 @@ def main() -> None:
     out_wav = resolve(spec.get("output", "mix.wav"), edit_dir)
 
     dur = float(run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(video)]).stdout.strip())
+    end_s = spec.get("end_s")  # trim the mix to the cut (sound.json `end_s`), 30 ms fade-out
+    if end_s:
+        dur = min(dur, float(end_s))
 
     music = None
     if spec.get("music") and spec["music"].get("file"):
@@ -235,6 +253,7 @@ def main() -> None:
     with tempfile.TemporaryDirectory() as tmp:
         speech = Path(tmp) / "speech.wav"
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(video), "-vn", "-ac", "2", "-ar", str(SAMPLE_RATE),
+             *(["-t", f"{dur:.3f}"] if end_s else []),
              *(["-af", speech_filter(spec["speech"])] if spec.get("speech") else []), "-c:a", "pcm_s16le", str(speech)])
         inputs, graph = build_filter(dur, music, effects, voice)
         premix = Path(tmp) / "premix.wav"
@@ -244,8 +263,7 @@ def main() -> None:
         m = loudnorm_measure(premix)
         if m is None:
             sys.exit("loudnorm measurement failed")
-        ln = (f"loudnorm=I={TARGET_I}:TP={TARGET_TP}:LRA={TARGET_LRA}:measured_I={m['input_i']}:measured_TP={m['input_tp']}"
-              f":measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true")
+        ln = final_chain(m, dur if end_s else None)
         run(["ffmpeg", "-y", "-loglevel", "error", "-i", str(premix), "-af", ln, "-ar", str(SAMPLE_RATE), "-c:a", "pcm_s24le", str(out_wav)])
 
         report = {
