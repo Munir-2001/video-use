@@ -1,0 +1,15 @@
+{"verdict": "FIX FIRST", "updated": "2026-12-20T12:30:00+00:00",
+ "fixes": [
+  "Cut line 5 ('It starts with what you tracked...', 14 words) with beats 4a/4b and 02_tracked.png, and drop 'still' from line 8: 104 words is about 42 s at 2.5 w/s vs the 36 s target and the views 20-30 s band; after the cuts it is about 89 words, about 36 s.",
+  "Replace 'Because the biggest single moment was one sofa, and the app just says, no judgment.' with 'That whole thirty-seven percent was one sofa, and the app just says: no judgment.' The hook's payoff must be spoken, not only shown on the chip.",
+  "Replace 'It names the habit; changing it is your call.' with 'It shows the habit and the moment side by side; what you change is your call.' The old line repeats the label the hook just debunked.",
+  "Keep one idea (a one-off can pass for a habit): the tracked slide goes (fix 1); 'kept 21%' stays only as the short lift before the judgment line.",
+  "Replace line 3 with 'Shop owners, freelancers and coaches all know that balance: lower than expected, and no idea why.' (the old line has no verb after 'that' and reads as a label).",
+  "Move the 'demo data' chip from beat 3a (7.6 s) to the beat 2 'December' card header (4.1 s), so the sofa is not read as Munir's own spending."
+ ],
+ "hooks": [
+  {"id": "A", "kind": "POV / moment of pain", "text": "Me at month end, wondering where twelve hundred euros went.", "on_screen": "Month end: where did €1,249 go?", "why": "Reach slot: the owner's moment and a number by word 5; 'It was one sofa.' pays it off 3 s later."},
+  {"id": "B", "kind": "before/after", "text": "Before: a low balance you can't explain. After: one sofa, named.", "on_screen": "Low balance → one sofa, named.", "why": "Highest-median ladder row; the old scene and the new one in 11 words, no tool name."},
+  {"id": "C", "kind": "I built shown first", "text": "I built an app that tells you where your month went.", "on_screen": "Where your month went, in slides.", "why": "Demo-first: the Wrapped intro slide plays in frame 1, so the payoff is visible before a word is said."}
+ ],
+ "measured": {"words": 104, "seconds": 41.6, "target_s": 36, "beats": 16, "longest_gap_s": 7.2, "cta_words": 3}}
