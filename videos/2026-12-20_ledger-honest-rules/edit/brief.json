@@ -7,9 +7,9 @@
   "plan": {
     "idea": "List of the judgment calls in Ledger's code: 1 money is stored in whole cents, never decimals; 2 the AI proposes, a person confirms, a double tap saves once; 3 the AI picks one of your categories or Uncategorized; 4 a day's net worth is written once, never rewritten; 5 a blank box can't wipe what's saved (from a real bug that emptied saved account numbers); 6 transfers, lending and buying gold aren't spending; 7 invoice totals are recomputed on the server; 8 every entry balances, debits equal cr",
     "audience": "People who handle other people's money and distrust software that 'just works'.",
-    "offer": "Ledger's money rules by DM.",
-    "cta_keyword": "HONEST",
-    "deliverable": "'Money, kept honest': Ledger's eight money rules, each with one line of why and the bug or risk it prevents, one page, written from the Spending-Tracker code (currency.ts, the proposal/Confirm path, t",
+    "offer": "A spot on the Ledger waitlist, by DM. Ledger is not for sale yet; the waitlist tests interest.",
+    "cta_keyword": "LEDGER",
+    "deliverable": "Waitlist: the DM confirms their spot and asks one question back (what would you track first?). No file, no price.",
     "slot": "build",
     "project": "ledger",
     "template": "",
@@ -23,10 +23,11 @@
     "type": "list",
     "goal": "comments",
     "links": [],
-    "updated": "2026-12-20T11:59:57+00:00",
+    "updated": "2026-12-20T13:02:54+00:00",
     "id": "r61",
-    "pillar": "authority"
+    "pillar": "authority",
+    "cta_kind": "waitlist"
   },
-  "updated": "2026-12-20T11:59:57+00:00",
+  "updated": "2026-12-20T13:02:54+00:00",
   "created": "2026-12-20T11:59:57+00:00"
 }

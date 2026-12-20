@@ -7,9 +7,9 @@
   "plan": {
     "idea": "Ledger on demo data: he says '4200 at the grocery store, 1200 vegetables, 2000 meat'; speech becomes text, the model splits it into an itemised review card, he edits one line and approves. Then the assistant side sheet ('Nothing is saved until you tap Confirm') turns a request into a proposal card; every write the AI attempts becomes a proposal; a double tap on Confirm still saves one line because Confirm carries an idempotency key. Judgment kept: the AI proposes every line, he confirms every line.",
     "audience": "Owners who track money in a spreadsheet or not at all and are nervous about AI touching it.",
-    "offer": "",
-    "cta_keyword": "",
-    "deliverable": "",
+    "offer": "A spot on the Ledger waitlist, by DM. Ledger is not for sale yet; the waitlist tests interest.",
+    "cta_keyword": "LEDGER",
+    "deliverable": "Waitlist: the DM confirms their spot and asks one question back (what would you track first?). No file, no price.",
     "slot": "series",
     "project": "ledger",
     "template": "",
@@ -21,14 +21,15 @@
     "for": "bookkeepers, shop owners, consultants",
     "job": "money",
     "type": "screen_demo",
-    "goal": "follows",
+    "goal": "comments",
     "links": [],
-    "updated": "2026-12-20T11:59:57+00:00",
+    "updated": "2026-12-20T13:02:54+00:00",
     "id": "r52",
     "pillar": "authority",
     "hook_choice": "",
-    "hook_text": ""
+    "hook_text": "",
+    "cta_kind": "waitlist"
   },
-  "updated": "2026-12-20T11:59:57+00:00",
+  "updated": "2026-12-20T13:02:54+00:00",
   "created": "2026-12-20T00:41:37+00:00"
 }

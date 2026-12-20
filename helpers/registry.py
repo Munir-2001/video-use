@@ -35,7 +35,10 @@ def reel_folders(videos_dir: Path) -> list[Path]:
 
 
 def build_registry(videos_dir: Path) -> dict:
-    """{"keywords": {KEYWORD: {folder, job, series, hook_mode, posts}}, "duplicates": [...], "updated"}."""
+    """{"keywords": {KEYWORD: {folder, job, series, hook_mode, posts}}, "duplicates": [...], "updated"}.
+
+    A keyword is unique per reel, except a waitlist keyword (`plan.cta_kind == "waitlist"`): every reel
+    marked waitlist may share it (the post tells which reel a comment came from); it gets `folders`."""
     keywords: dict[str, dict] = {}
     duplicates: list[dict] = []
     for folder in reel_folders(videos_dir):
@@ -48,10 +51,15 @@ def build_registry(videos_dir: Path) -> dict:
         entry = {"folder": folder.name, "job": plan.get("job", ""), "series": plan.get("series", ""),
                  "hook_mode": plan.get("hook_mode", ""), "hook": plan.get("hook", "") or plan.get("idea", ""),
                  "published": bool(publish), "posts": metrics.get("posts", {}) if isinstance(metrics.get("posts"), dict) else {}}
+        is_waitlist = plan.get("cta_kind") == "waitlist"
         if keyword in keywords:
-            duplicates.append({"keyword": keyword, "folders": [keywords[keyword]["folder"], folder.name]})
+            first = keywords[keyword]
+            if is_waitlist and first.get("waitlist"):
+                keywords[keyword] = {**first, "folders": [*first["folders"], folder.name]}
+            else:
+                duplicates.append({"keyword": keyword, "folders": [first["folder"], folder.name]})
             continue
-        keywords[keyword] = entry
+        keywords[keyword] = {**entry, "waitlist": True, "folders": [folder.name]} if is_waitlist else entry
     return {"keywords": keywords, "duplicates": duplicates,
             "updated": datetime.now(timezone.utc).isoformat(timespec="seconds")}
 

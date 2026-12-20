@@ -7,9 +7,9 @@
   "plan": {
     "idea": "Two rules in Ledger's AI: it must pick one of YOUR categories and never invent one (if nothing fits, it writes Uncategorized), and your own account and merchant names go into the prompt, so a misspelt 'Mizan' lands on 'Meezan'. Shown on demo data with a misspelt entry and one that fits nothing. Judgment kept: the owner's category list is the law; the model only chooses from it.",
     "audience": "Owners and bookkeepers who tried an AI categoriser and got a mess of invented categories.",
-    "offer": "The pick-from-my-list prompt by DM.",
-    "cta_keyword": "CATEGORY",
-    "deliverable": "The pick-from-my-list prompt: one page; the instruction that gives the AI your category list and your account and merchant names, forces exactly one choice or 'Uncategorized', and never lets it invent",
+    "offer": "A spot on the Ledger waitlist, by DM. Ledger is not for sale yet; the waitlist tests interest.",
+    "cta_keyword": "LEDGER",
+    "deliverable": "Waitlist: the DM confirms their spot and asks one question back (what would you track first?). No file, no price.",
     "slot": "build",
     "project": "ledger",
     "template": "",
@@ -23,10 +23,11 @@
     "type": "screen_demo",
     "goal": "comments",
     "links": [],
-    "updated": "2026-12-20T11:59:57+00:00",
+    "updated": "2026-12-20T13:02:54+00:00",
     "id": "r54",
-    "pillar": "authority"
+    "pillar": "authority",
+    "cta_kind": "waitlist"
   },
-  "updated": "2026-12-20T11:59:57+00:00",
+  "updated": "2026-12-20T13:02:54+00:00",
   "created": "2026-12-20T11:59:57+00:00"
 }

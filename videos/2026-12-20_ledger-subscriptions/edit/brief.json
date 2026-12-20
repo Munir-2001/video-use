@@ -7,9 +7,9 @@
   "plan": {
     "idea": "Ledger's Subscriptions page finds them on its own: the same merchant, two or more months, amounts within 1.35× of each other; per-month and per-year tiles, because the yearly number is the one that lands. On demo data. Judgment kept: the app lists them; which one to cancel is the owner's call.",
     "audience": "Anyone paying for apps and services they half forgot.",
-    "offer": "",
-    "cta_keyword": "",
-    "deliverable": "",
+    "offer": "A spot on the Ledger waitlist, by DM. Ledger is not for sale yet; the waitlist tests interest.",
+    "cta_keyword": "LEDGER",
+    "deliverable": "Waitlist: the DM confirms their spot and asks one question back (what would you track first?). No file, no price.",
     "slot": "reach",
     "project": "ledger",
     "template": "",
@@ -21,12 +21,13 @@
     "for": "freelancers, coaches, shop owners",
     "job": "money",
     "type": "explainer",
-    "goal": "views",
+    "goal": "comments",
     "links": [],
-    "updated": "2026-12-20T11:59:57+00:00",
+    "updated": "2026-12-20T13:02:54+00:00",
     "id": "r60",
-    "pillar": "informational"
+    "pillar": "informational",
+    "cta_kind": "waitlist"
   },
-  "updated": "2026-12-20T11:59:57+00:00",
+  "updated": "2026-12-20T13:02:54+00:00",
   "created": "2026-12-20T11:59:57+00:00"
 }

@@ -265,6 +265,33 @@ function wireVerdict(folder, reload) {
   });
 }
 
+/* Approve / Reject straight from a library card (the card is a link, so clicks inside stop there). */
+function libVerdict(x) {
+  const v = x.verdict;
+  const label = v ? (v.stale ? "script changed, judge again" : v.verdict === "approved" ? "you approved it" : "you rejected it") : "read it, then judge it";
+  return `<div class="libverdict" data-folder="${esc(x.folder)}">
+      <div class="row"><button class="primary lv-approve">Approve</button><button class="lv-reject">Reject</button><span class="muted lv-label">${esc(label)}</span></div>
+      <div class="lv-form" hidden><textarea maxlength="1000" placeholder="Why? One or two sentences the writer can act on."></textarea>
+        <div class="row"><button class="primary lv-save">Save rejection</button><button class="ghost lv-cancel">cancel</button></div></div>
+    </div>`;
+}
+function wireLibVerdicts() {
+  document.querySelectorAll(".libverdict").forEach((box) => box.addEventListener("click", async (e) => {
+    if (e.target.tagName === "TEXTAREA") { e.preventDefault(); e.stopPropagation(); return; }
+    e.preventDefault(); e.stopPropagation();
+    const folder = box.dataset.folder, form = box.querySelector(".lv-form"), cls = e.target.classList;
+    const refresh = async () => { await loadState(); library(); };
+    if (cls.contains("lv-approve")) { if (await postVerdict(folder, "approved", "")) refresh(); }
+    else if (cls.contains("lv-reject")) { form.hidden = false; form.querySelector("textarea").focus(); }
+    else if (cls.contains("lv-cancel")) { form.hidden = true; }
+    else if (cls.contains("lv-save")) {
+      const reason = form.querySelector("textarea").value.trim();
+      if (!reason) return toast("a rejection needs a reason");
+      if (await postVerdict(folder, "rejected", reason)) refresh();
+    }
+  }));
+}
+
 /* ---------- Library ---------- */
 function library() {
   setNav("library");
@@ -285,6 +312,7 @@ function library() {
           <div class="title">${esc(x.slug)}</div>
           <div class="row"><span class="pill status-${esc(x.status)}">${esc(x.status)}</span>${x.verdict ? `<span class="pill ${VERDICT_PILL[x.verdict.verdict] || ""}" title="${x.verdict.stale ? "script changed since your verdict" : "script " + esc(x.verdict.verdict)}">${x.verdict.verdict === "approved" ? "✓" : "✕"} ${esc(x.verdict.verdict)}${x.verdict.stale ? " · stale" : ""}</span>` : ""}<span class="muted">${esc(x.date)}</span>${x.plan ? `<span class="pill kind-type">${esc((STATE.kinds.types[x.plan.type] || {}).label || x.plan.type)}</span><span class="pill kind-goal">${esc((STATE.kinds.goals[x.plan.goal] || {}).label || x.plan.goal)}</span>` : `<span class="muted">· ${x.clips.length} clip${x.clips.length === 1 ? "" : "s"}</span>`}${x.voice && x.voice.length ? `<span class="pill kind-sound" title="${esc(x.brief ? x.brief.mode : "")}">🎙 ${x.brief ? esc(x.brief.mode) : "voice"}</span>` : ""}</div>
           ${x.plan ? `<div class="ideaLine">${esc(x.plan.idea)}</div>` : x.note ? `<div class="muted" style="margin-top:6px;font-size:13px">${esc(x.note)}</div>` : ""}
+          ${x.script && x.status !== "archived" ? libVerdict(x) : ""}
           <div class="dots" title="plan · script · assets · clips · transcript · EDL · scenes · captions · sound · critic">
             ${[!!x.plan, x.script, x.assets_n > 0, x.clips.length > 0].map((on) => `<span class="dot plan ${on ? "on" : ""}"></span>`).join("")}${["takes_packed.md", "edl.json", "scenes.json", "master.ass", "sound.json", "critic.md"].map((k) => `<span class="dot ${x.has[k] ? "on" : ""}"></span>`).join("")}
           </div>
@@ -293,6 +321,7 @@ function library() {
       ${v.length === 0 ? `<div class="empty">No videos yet. Use “New video” above or drop clips into <code>videos/YYYY-MM-DD_slug/</code>.</div>` : ""}
     </div>`;
   wireUpload(document.querySelector("#newvideo form"));
+  wireLibVerdicts();
   if (v.length === 0) document.getElementById("newvideo").open = true;
   document.querySelectorAll("button.startidea").forEach((b) => b.addEventListener("click", async () => {
     b.disabled = true;

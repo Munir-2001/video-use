@@ -226,3 +226,11 @@ table.queue .small{font-size:12.5px;line-height:1.35} table.queue .startidea{pad
 .numform { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; padding: 10px 12px; }
 .numform label { font-size: 12px; color: var(--muted); display: inline-flex; align-items: center; gap: 4px; }
 .numform input[type=number] { font-family: var(--mono, monospace); }
+
+/* library card: Approve / Reject strip */
+.libverdict{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
+.libverdict .row{gap:8px;flex-wrap:wrap;align-items:center}
+.libverdict button{padding:5px 11px;font-size:13px}
+.libverdict .lv-label{font-size:12px}
+.libverdict .lv-form{margin-top:8px}
+.libverdict textarea{width:100%;min-height:64px;margin-bottom:6px;background:var(--surface-2);color:var(--text);border:1px solid var(--line);border-radius:10px;padding:8px;font:inherit;font-size:13px;resize:vertical}

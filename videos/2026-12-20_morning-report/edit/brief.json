@@ -7,9 +7,9 @@
   "plan": {
     "idea": "Run, not built: Ledger writes one net-worth snapshot a day, insert-if-absent, so a past day is never overwritten and old points don't move when exchange rates do. The bug: the snapshot only fired at 11 p.m. local time in one timezone, so people elsewhere got an empty chart (fixed 2026-09-06). Judgment kept: yesterday's number is a record, not something the app recalculates.",
     "audience": "Owners who want to see where they stand over time without rebuilding a sheet.",
-    "offer": "",
-    "cta_keyword": "",
-    "deliverable": "",
+    "offer": "A spot on the Ledger waitlist, by DM. Ledger is not for sale yet; the waitlist tests interest.",
+    "cta_keyword": "LEDGER",
+    "deliverable": "Waitlist: the DM confirms their spot and asks one question back (what would you track first?). No file, no price.",
     "slot": "series",
     "project": "ledger",
     "template": "",
@@ -21,14 +21,15 @@
     "for": "shop owners, consultants, ops leads",
     "job": "numbers",
     "type": "story",
-    "goal": "follows",
+    "goal": "comments",
     "links": [],
-    "updated": "2026-12-20T11:59:57+00:00",
+    "updated": "2026-12-20T13:02:54+00:00",
     "id": "r59",
     "pillar": "authority",
     "hook_choice": "",
-    "hook_text": ""
+    "hook_text": "",
+    "cta_kind": "waitlist"
   },
-  "updated": "2026-12-20T11:59:57+00:00",
+  "updated": "2026-12-20T13:02:54+00:00",
   "created": "2026-12-20T00:41:37+00:00"
 }

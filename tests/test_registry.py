@@ -48,3 +48,13 @@ def test_cli_check_exits_nonzero_on_duplicates_and_writes_nothing(tmp_path, caps
     assert "DUPLICATE keyword X" in capsys.readouterr().err
     assert not (tmp_path / "registry.json").exists()
     assert registry.main(["--videos", str(tmp_path)]) == 1 and (tmp_path / "registry.json").exists()
+
+
+def test_waitlist_keyword_can_be_shared_but_not_mixed_with_a_file_keyword(tmp_path):
+    _reel(tmp_path, "2026-12-20_a", keyword="LEDGER", cta_kind="waitlist")
+    _reel(tmp_path, "2026-12-20_b", keyword="ledger", cta_kind="waitlist")
+    _reel(tmp_path, "2026-12-20_c", keyword="LEDGER")
+    reg = registry.build_registry(tmp_path)
+    assert reg["keywords"]["LEDGER"]["waitlist"] is True
+    assert reg["keywords"]["LEDGER"]["folders"] == ["2026-12-20_a", "2026-12-20_b"]
+    assert reg["duplicates"] == [{"keyword": "LEDGER", "folders": ["2026-12-20_a", "2026-12-20_c"]}]

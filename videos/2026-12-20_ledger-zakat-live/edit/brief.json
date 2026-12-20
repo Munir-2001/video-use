@@ -7,9 +7,9 @@
   "plan": {
     "idea": "Ledger's zakat page on demo data: 2.5% on what is above the nisab; a silver/gold toggle for the nisab, priced live; gold held in tola and karat at today's spot price; each line can be included or excluded. The gold price feed is sanity-checked, so one bad price can't move the figure. Judgment kept: which lines count and which nisab to use is the owner's (and their scholar's) decision; the app calculates, it doesn't rule.",
     "audience": "Owners who pay zakat and hold cash and gold.",
-    "offer": "",
-    "cta_keyword": "",
-    "deliverable": "",
+    "offer": "A spot on the Ledger waitlist, by DM. Ledger is not for sale yet; the waitlist tests interest.",
+    "cta_keyword": "LEDGER",
+    "deliverable": "Waitlist: the DM confirms their spot and asks one question back (what would you track first?). No file, no price.",
     "slot": "series",
     "project": "ledger",
     "template": "",
@@ -21,12 +21,13 @@
     "for": "shop owners, traders, accountants",
     "job": "money",
     "type": "screen_demo",
-    "goal": "saves",
+    "goal": "comments",
     "links": [],
-    "updated": "2026-12-20T11:59:57+00:00",
+    "updated": "2026-12-20T13:02:54+00:00",
     "id": "r67",
-    "pillar": "informational"
+    "pillar": "informational",
+    "cta_kind": "waitlist"
   },
-  "updated": "2026-12-20T11:59:57+00:00",
+  "updated": "2026-12-20T13:02:54+00:00",
   "created": "2026-12-20T11:59:57+00:00"
 }

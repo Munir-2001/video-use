@@ -2,6 +2,13 @@
 
 Append-only, newest first. Format: `## date · title` then Why / Trade-off / Alternatives / Status.
 
+## 2026-12-20 · Ledger reels end on the waitlist; one shared waitlist keyword
+**Why:** The user is not selling Ledger yet: the reels show what it does and ask people to join a waitlist, to see whether it interests anyone before anything is sold.
+**Change:** The nine Ledger feature reels' plans carry `cta_keyword: "LEDGER"`, `cta_kind: "waitlist"`, goal comments; their CTA is "comment LEDGER to join the waitlist" (no price, no buy/sign-up/try, never the paywall screen). `helpers/registry.py` lets reels share a keyword only when every one of them is marked `cta_kind: "waitlist"` (the registry row gets `waitlist: true` and `folders`); a waitlist keyword on a file reel is still a duplicate. The DM reply lives in `videos/_waitlist/LEDGER_waitlist-dm.md` (one question back: what would you track first). The CATEGORY / HONEST / TRACKER files stay for later use; the AI-coach Ledger reels keep their own endings. Rule recorded in the brand repo's `projects.md`.
+**Trade-off:** One keyword for nine reels loses per-keyword attribution; the Instagram post a comment is on already tells which reel it came from.
+**Alternatives:** a different keyword per reel (rejected: confusing for one waitlist); a bio-link waitlist page (needs a page and a form; later if the waitlist grows).
+**Status:** done; 185 tests.
+
 ## 2026-12-20 · Retention spine in every script: open loop, mid-reel re-hook, payoff
 **Why:** The user: every reel must hook the viewer with intrigue or value and keep them to the end, with an attention-grabbing question mid-reel answered at the end. The scripts had strong first lines but nothing holding the middle, where viewers drop.
 **Change:** STYLE.md "## Retention" (rule). Writer: a retention spine per script (hook = value/intrigue; open loop by ~5 s; re-hook at 40–60%; payoff before the teaser and CTA; value test), marked OPEN LOOP / RE-HOOK / PAYOFF in the beats table with a standout card each. Script critic: check 10, a missing piece or a payoff that does not answer the loop is a TOP FIX.

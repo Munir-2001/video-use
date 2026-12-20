@@ -7,9 +7,9 @@
   "plan": {
     "idea": "Three privacy choices in Ledger: a bank statement CSV or Excel file is read inside the browser and never uploaded; names, merchants and notes are encrypted while amounts stay plain so totals still add up; every load opens on 'Hide your numbers?' so the screen can be blurred before anyone sees a figure. On demo data. Judgment kept: what leaves the machine is the owner's decision, and the default is nothing.",
     "audience": "Owners who would track spending if it didn't mean handing a bank statement to a stranger's app.",
-    "offer": "",
-    "cta_keyword": "",
-    "deliverable": "",
+    "offer": "A spot on the Ledger waitlist, by DM. Ledger is not for sale yet; the waitlist tests interest.",
+    "cta_keyword": "LEDGER",
+    "deliverable": "Waitlist: the DM confirms their spot and asks one question back (what would you track first?). No file, no price.",
     "slot": "series",
     "project": "ledger",
     "template": "",
@@ -21,12 +21,13 @@
     "for": "accountants, clinic owners, consultants",
     "job": "money",
     "type": "explainer",
-    "goal": "saves",
+    "goal": "comments",
     "links": [],
-    "updated": "2026-12-20T11:59:57+00:00",
+    "updated": "2026-12-20T13:02:54+00:00",
     "id": "r55",
-    "pillar": "informational"
+    "pillar": "informational",
+    "cta_kind": "waitlist"
   },
-  "updated": "2026-12-20T11:59:57+00:00",
+  "updated": "2026-12-20T13:02:54+00:00",
   "created": "2026-12-20T11:59:57+00:00"
 }
