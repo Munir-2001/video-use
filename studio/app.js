@@ -144,7 +144,8 @@ function newReel() {
 const NEXT_STEP = {
   idea: (f) => `Say in chat: <code>write a script for videos/${esc(f)}</code>. The writer reads this plan and writes the script plus the assets to capture.`,
   scripted: (f, d) => {
-    const r = d.script_review, choice = (d.plan || {}).hook_choice;
+    const r = d.script_review, choice = (d.plan || {}).hook_choice, sv = d.script_verdict;
+    if (sv && sv.verdict === "rejected" && !sv.stale) return `You rejected this script. Say in chat: <code>rewrite the rejected scripts</code>. The writer applies your reason to every rejected script and lists what changed.`;
     if (!r) return `Say in chat: <code>review the script for videos/${esc(f)}</code>. The script critic audits the hook, the beats and the CTA against the brand rules and writes three hooks to pick from.`;
     if (r.verdict !== "RECORD" && !choice) return `Pick a hook below (or keep the current one), then say <code>apply the review for videos/${esc(f)}</code>.`;
     if (r.verdict !== "RECORD") return `Say in chat: <code>apply the review for videos/${esc(f)}</code>. The writer puts hook ${esc(choice === "keep" ? "(current)" : choice)} in and applies the fixes, then clears this review; review again until RECORD.`;
@@ -153,6 +154,21 @@ const NEXT_STEP = {
   assets: (f) => `Record the take from the script, then upload it under <b>Add files</b> on the right. Then say <code>edit videos/${esc(f)}</code>.`,
   raw: (f) => `Say in chat: <code>edit videos/${esc(f)}</code>.`,
 };
+const VERDICT_PILL = { approved: "v-record", rejected: "v-rewrite" };
+function verdictCard(d) {
+  const sv = d.script_verdict;
+  if (!d.script) return "";
+  return `<div class="panel sverdict ${sv ? esc(sv.verdict) : ""}">
+      <div class="row" style="justify-content:space-between"><h3 style="margin:0">Script verdict ${sv ? `<span class="pill verdict ${VERDICT_PILL[sv.verdict] || ""}">${esc(sv.verdict)}</span>` : ""}${sv && sv.stale ? `<span class="pill stale" title="script.md changed since your verdict">stale</span>` : ""}</h3>${sv ? `<span class="muted">${esc(new Date(sv.at).toLocaleString())}</span>` : ""}</div>
+      ${sv && sv.reason ? `<p class="reason">${esc(sv.reason)}</p>` : ""}
+      ${sv && sv.stale ? `<div class="muted">Script changed since your verdict. Judge the new version.</div>` : sv ? "" : `<div class="muted">Approve it, or reject it with the reason. The writer reads the reason when you say <code>rewrite the rejected scripts</code>.</div>`}
+      <div class="row" style="margin-top:10px"><button class="primary" id="approvescript">Approve</button><button id="rejectscript">Reject</button></div>
+      <form id="rejectf" class="notes" hidden style="margin-top:10px">
+        <textarea name="reason" maxlength="1000" placeholder="What is wrong with it? One or two sentences the writer can act on."></textarea>
+        <div class="row" style="margin-top:6px"><button class="primary" type="submit">Save rejection</button><button type="button" class="ghost" id="cancelreject">cancel</button></div>
+      </form>
+    </div>`;
+}
 const scriptSections = (text) => { const out = {}; let key = "_"; (text || "").split("\n").forEach((l) => { if (l.startsWith("## ")) { key = l.slice(3).trim().toLowerCase(); out[key] = []; } else (out[key] = out[key] || []).push(l); }); return Object.fromEntries(Object.entries(out).map(([k, v]) => [k, v.join("\n").trim()])); };
 
 function planTab(d, folder) {
@@ -194,6 +210,7 @@ function planTab(d, folder) {
     ${next ? `<div class="next"><b>Next step</b><p>${next(folder, d)}</p></div>` : ""}
     ${review}
     ${say ? `<div class="panel"><h3>Say this <span class="muted">(read to camera)</span></h3><div class="say">${say.split("\n").filter(Boolean).map((l) => `<p>${esc(l).replace(/\[pause\]/g, '<span class="pause">pause</span>').replace(/\(([^)]+)\)/g, '<b>$1</b>')}</p>`).join("")}</div></div>` : d.script ? "" : `<div class="muted" style="margin:0 0 14px">No script yet.</div>`}
+    ${verdictCard(d)}
     ${d.script ? `<div class="panel"><div class="row" style="justify-content:space-between"><h3 style="margin:0">Assets to capture <span class="muted">${dropped}/${a.rows.length} dropped${a.complete ? " · complete" : ""}</span></h3></div>
       ${a.rows.length ? `<table class="assets"><tr><th>#</th><th>file</th><th>what</th><th>highlight on</th><th>type</th><th>status</th></tr>${a.rows.map((r) => `<tr class="${r.dropped ? "ok" : ""}"><td class="mono">${esc(r.n)}</td><td class="mono">${esc(r.file)}</td><td>${esc(r.what)}</td><td>${esc(r.highlight)}</td><td class="muted">${esc(r.type)}</td>
         <td>${r.dropped ? `<a href="${r.url}" target="_blank" class="dropped">${/\.(png|jpe?g|gif|webp)$/i.test(r.dropped) ? `<img src="${r.url}" alt="">` : "▶"} ${esc(r.dropped)}</a>` : `<form class="drop" data-beat="${esc(r.n)}"><input type="file" name="file" accept="image/*,video/*,.png,.jpg,.jpeg,.gif,.webp,.mp4,.mov,.webm" required><button type="submit">drop</button></form>`}</td></tr>`).join("")}</table>` : `<div class="muted">The script has no assets table.</div>`}
@@ -215,6 +232,7 @@ function wirePlanTab(folder, reload) {
     const r = await (await fetch("/api/plan/" + encodeURIComponent(folder), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body) })).json();
     toast(r.error ? r.error : "plan saved"); if (!r.error) reload();
   });
+  wireVerdict(folder, reload);
   document.querySelectorAll("button.hook").forEach((b) => b.addEventListener("click", async () => {
     const r = await (await fetch("/api/hook/" + encodeURIComponent(folder), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ hook: b.dataset.hook }) })).json();
     toast(r.error ? r.error : `hook ${b.dataset.hook} chosen`); if (!r.error) reload();
@@ -226,6 +244,25 @@ function wirePlanTab(folder, reload) {
     const r = await (await fetch("/api/assets/" + encodeURIComponent(folder), { method: "POST", body: fd })).json();
     toast(r.error ? r.error : `saved ${r.saved.join(", ")}` + (r.skipped.length ? ` · skipped ${r.skipped.join(", ")}` : "")); if (!r.error) reload();
   }));
+}
+
+async function postVerdict(folder, verdict, reason) {
+  const r = await (await fetch("/api/verdict/" + encodeURIComponent(folder), { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ verdict, reason }) })).json();
+  toast(r.error ? r.error : `script ${verdict}`);
+  return !r.error;
+}
+function wireVerdict(folder, reload) {
+  const approve = document.getElementById("approvescript"), reject = document.getElementById("rejectscript"), form = document.getElementById("rejectf");
+  if (!approve) return;
+  approve.addEventListener("click", async () => { if (await postVerdict(folder, "approved", "")) reload(); });
+  reject.addEventListener("click", () => { form.hidden = false; form.querySelector("textarea").focus(); });
+  document.getElementById("cancelreject").addEventListener("click", () => { form.hidden = true; });
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const reason = form.querySelector("textarea").value.trim();
+    if (!reason) return toast("a rejection needs a reason");
+    if (await postVerdict(folder, "rejected", reason)) reload();
+  });
 }
 
 /* ---------- Library ---------- */
@@ -246,7 +283,7 @@ function library() {
         </div>
         <div class="body">
           <div class="title">${esc(x.slug)}</div>
-          <div class="row"><span class="pill status-${esc(x.status)}">${esc(x.status)}</span><span class="muted">${esc(x.date)}</span>${x.plan ? `<span class="pill kind-type">${esc((STATE.kinds.types[x.plan.type] || {}).label || x.plan.type)}</span><span class="pill kind-goal">${esc((STATE.kinds.goals[x.plan.goal] || {}).label || x.plan.goal)}</span>` : `<span class="muted">· ${x.clips.length} clip${x.clips.length === 1 ? "" : "s"}</span>`}${x.voice && x.voice.length ? `<span class="pill kind-sound" title="${esc(x.brief ? x.brief.mode : "")}">🎙 ${x.brief ? esc(x.brief.mode) : "voice"}</span>` : ""}</div>
+          <div class="row"><span class="pill status-${esc(x.status)}">${esc(x.status)}</span>${x.verdict ? `<span class="pill ${VERDICT_PILL[x.verdict.verdict] || ""}" title="${x.verdict.stale ? "script changed since your verdict" : "script " + esc(x.verdict.verdict)}">${x.verdict.verdict === "approved" ? "✓" : "✕"} ${esc(x.verdict.verdict)}${x.verdict.stale ? " · stale" : ""}</span>` : ""}<span class="muted">${esc(x.date)}</span>${x.plan ? `<span class="pill kind-type">${esc((STATE.kinds.types[x.plan.type] || {}).label || x.plan.type)}</span><span class="pill kind-goal">${esc((STATE.kinds.goals[x.plan.goal] || {}).label || x.plan.goal)}</span>` : `<span class="muted">· ${x.clips.length} clip${x.clips.length === 1 ? "" : "s"}</span>`}${x.voice && x.voice.length ? `<span class="pill kind-sound" title="${esc(x.brief ? x.brief.mode : "")}">🎙 ${x.brief ? esc(x.brief.mode) : "voice"}</span>` : ""}</div>
           ${x.plan ? `<div class="ideaLine">${esc(x.plan.idea)}</div>` : x.note ? `<div class="muted" style="margin-top:6px;font-size:13px">${esc(x.note)}</div>` : ""}
           <div class="dots" title="plan · script · assets · clips · transcript · EDL · scenes · captions · sound · critic">
             ${[!!x.plan, x.script, x.assets_n > 0, x.clips.length > 0].map((on) => `<span class="dot plan ${on ? "on" : ""}"></span>`).join("")}${["takes_packed.md", "edl.json", "scenes.json", "master.ass", "sound.json", "critic.md"].map((k) => `<span class="dot ${x.has[k] ? "on" : ""}"></span>`).join("")}

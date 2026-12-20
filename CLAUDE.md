@@ -36,6 +36,7 @@ Conversation-driven video editing, everything local and free. No paid APIs, ever
 - `brand/` style.json, `motion.md` (how things move: build / hold / change / exit; read by planner, motion, designer, critic), `fonts/`, `sfx/` (palette in its README), `music/`.
 - `cards/` max 12 cards; `cards/_inbox/` drops + `links.md`.
 - `examples/` max 10 approved EDLs, one-line note each in `examples/index.md`.
+- `feedback/` my verdicts, append-only, read by the agents (`README.md` says who writes and reads what). `scripts.jsonl` one line per script Approve / Reject from the Plan tab (reject needs a reason); `digest.md` the patterns "learn from my reviews" rolls up. The latest verdict per reel is `videos/<folder>/edit/script_verdict.json` (stale when `script.md` changed since). Writer, ideas and script_critic read the digest and the last 30 lines before they write.
 
 ## Sub-agents (`.claude/agents/`)
 | agent | model | does |
@@ -66,7 +67,8 @@ Sub-agents never ask questions; they pick the obvious option and say so.
 - **"apply my notes"** — read `edit/feedback.json` or my message; update EDL/scenes; re-render only changed scenes; critic again.
 - **"process the inbox"** — run the designer agent on `cards/_inbox/`.
 - **"make a template from <url>"** — download the public reel with yt-dlp (no login, no cookies) into `templates/_work/`, pull frames with ffmpeg (2 fps sheet of the whole, 4 fps sheet of the hook), transcribe locally, then write `templates/<slug>/template.md` (Source · Shape · Beats · Visual grammar · Captions · Sound · Swap for us · Cards it uses · Engine notes) and add the index line. Patterns only, never assets. Pick it in the wizard (Type step) or set `template` on a queue row.
-- **"learn from my reviews"** — propose dated STYLE.md lines from repeated notes or "make this a rule"; apply only what I approve.
+- **"learn from my reviews"** — read every `edit/feedback.json` and all of `feedback/scripts.jsonl`, group repeated rejection reasons into patterns and write them to `feedback/digest.md` (count, reels, last seen); propose dated STYLE.md lines from repeated notes or "make this a rule"; apply only what I approve.
+- **"rewrite the rejected scripts"** — writer agent rewrites every reel whose `edit/script_verdict.json` is `rejected` and not stale (the script has not changed since), applying the reason, and lists what changed under Assumptions. I judge the new version on the Plan tab (Approve, or Reject with a reason).
 - **"where are we?"** — HOW_IT_WORKS.md in 5 lines, last 3 DECISIONS entries, status of every video from `videos/index.md`.
 - **"open the studio"** — `.venv/bin/python helpers/studio_ui.py` → http://127.0.0.1:8765 (New-reel wizard: idea → type → goal → audience → review; per-reel Plan tab with the script, the assets checklist and drop zones; library, timeline, cards, rules, decisions; notes saved to `edit/feedback.json`). The studio only writes files; the agents run from chat.
 - Any change to tools, helpers, agents, folders or workflow: DECISIONS.md entry + HOW_IT_WORKS.md update in the same commit.

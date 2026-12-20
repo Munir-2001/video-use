@@ -208,6 +208,11 @@ table.assets tr.ok td.mono{color:var(--ok)}
 .hook.on{border-color:var(--accent);background:rgba(244,80,42,.08)} .hook.on b{color:var(--accent)}
 .review .measured{gap:16px;margin-top:12px;font-size:12.5px} .review .measured b{color:var(--text)}
 
+/* script verdict (approve / reject, feedback/scripts.jsonl) */
+.panel.sverdict.approved{border-left:4px solid var(--ok)} .panel.sverdict.rejected{border-left:4px solid var(--danger)}
+.pill.stale{margin-left:6px;vertical-align:middle;color:var(--accent);border-color:var(--accent)}
+.sverdict .reason{margin:10px 0 4px;font-size:14px;color:#d4d6de;white-space:pre-wrap}
+
 /* ideas queue */
 .panel.ideas{margin:0 0 18px} .panel.ideas summary{cursor:pointer} .panel.ideas summary code{background:rgba(255,255,255,.08);padding:1px 6px;border-radius:5px}
 .ideas .week h4{margin:14px 0 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}

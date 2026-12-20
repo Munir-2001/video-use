@@ -429,3 +429,145 @@ def test_templates_lists_folders_with_template_md_and_clean_plan_validates(tmp_p
         ui.clean_plan({"idea": "x", "type": "explainer", "goal": "views", "template": "nope"}, KINDS)
     monkeypatch.setattr(ui, "TEMPLATES_DIR", tmp_path / "missing")
     assert ui.templates() == []
+
+
+# -------- script verdicts (approve / reject, feedback/scripts.jsonl) ---------
+
+
+VERDICT_SCRIPT = "# One rule: nothing I can't prove  ·  target 42 s\n\n## Say this (read to camera)\nMy website has one rule.\n"
+
+
+def _scripted(tmp_path, monkeypatch, name="2026-12-20_proof"):
+    _funnel(tmp_path, monkeypatch)
+    monkeypatch.setattr(ui, "FEEDBACK_DIR", tmp_path / "feedback")
+    monkeypatch.setattr(ui, "IDEAS_DIR", tmp_path / "ideas")
+    folder = tmp_path / name
+    folder.mkdir()
+    (folder / "script.md").write_text(VERDICT_SCRIPT)
+    ui.write_plan(folder, {"idea": "proof rule", "type": "opinion", "goal": "saves", "project": "kevara",
+                           "series": "building", "hook": "My website has one rule.", "pillar": "judgment"})
+    return folder
+
+
+def _log_lines(tmp_path):
+    path = tmp_path / "feedback" / "scripts.jsonl"
+    return path.read_text().splitlines() if path.exists() else []
+
+
+def test_set_verdict_approve_writes_verdict_file_and_one_log_line(tmp_path, monkeypatch):
+    folder = _scripted(tmp_path, monkeypatch)
+
+    v = ui.set_verdict(folder, "approved", "")
+
+    saved = json.loads((folder / "edit" / "script_verdict.json").read_text())
+    assert saved["verdict"] == "approved" and saved["reason"] == ""
+    assert saved["script_sha"] == ui.script_sha(VERDICT_SCRIPT) and saved["title"] == "One rule: nothing I can't prove  ·  target 42 s"
+    assert saved["at"] and v["stale"] is False
+    rows = [json.loads(ln) for ln in _log_lines(tmp_path)]
+    assert len(rows) == 1
+    assert {k: rows[0][k] for k in ("folder", "verdict", "project", "series", "type", "goal", "hook", "pillar", "script_sha")} == {
+        "folder": folder.name, "verdict": "approved", "project": "kevara", "series": "building", "type": "opinion",
+        "goal": "saves", "hook": "My website has one rule.", "pillar": "judgment", "script_sha": ui.script_sha(VERDICT_SCRIPT)}
+
+
+@pytest.mark.parametrize("reason", ["", "   ", "\n\t"])
+def test_set_verdict_reject_needs_a_reason_and_writes_nothing(tmp_path, monkeypatch, reason):
+    folder = _scripted(tmp_path, monkeypatch)
+
+    with pytest.raises(ValueError, match="reason"):
+        ui.set_verdict(folder, "rejected", reason)
+
+    assert not (folder / "edit" / "script_verdict.json").exists() and _log_lines(tmp_path) == []
+
+
+def test_set_verdict_rejects_bad_verdict_long_reason_and_missing_script(tmp_path, monkeypatch):
+    folder = _scripted(tmp_path, monkeypatch)
+    with pytest.raises(ValueError, match="verdict"):
+        ui.set_verdict(folder, "maybe", "x")
+    with pytest.raises(ValueError, match="characters"):
+        ui.set_verdict(folder, "rejected", "x" * (ui.VERDICT_REASON_LIMIT + 1))
+    (folder / "script.md").unlink()
+    with pytest.raises(ValueError, match="script"):
+        ui.set_verdict(folder, "approved", "")
+    assert _log_lines(tmp_path) == []
+
+
+def test_scripts_log_is_append_only_and_verdict_file_holds_the_latest(tmp_path, monkeypatch):
+    folder = _scripted(tmp_path, monkeypatch)
+    ui.set_verdict(folder, "approved", "")
+    first = _log_lines(tmp_path)
+
+    ui.set_verdict(folder, "rejected", "  The hook names nobody.  ")
+
+    lines = _log_lines(tmp_path)
+    assert len(lines) == 2 and lines[0] == first[0]
+    assert json.loads(lines[1])["reason"] == "The hook names nobody."
+    assert ui.read_verdict(folder)["verdict"] == "rejected"
+
+
+def test_log_row_carries_the_reel_id_from_the_queue(tmp_path, monkeypatch):
+    folder = _scripted(tmp_path, monkeypatch)
+    _queue(tmp_path, monkeypatch, [{"id": "r40", "status": "started", "started_folder": folder.name}])
+
+    ui.set_verdict(folder, "rejected", "too long")
+
+    assert json.loads(_log_lines(tmp_path)[0])["reel"] == "r40"
+
+
+def test_verdict_goes_stale_when_script_changes_and_detail_and_scan_show_it(tmp_path, monkeypatch):
+    folder = _scripted(tmp_path, monkeypatch)
+    (tmp_path / "index.md").write_text("- 2026-12-20 · proof · scripted\n")
+    assert ui.read_verdict(folder) is None and ui.video_detail(folder.name)["script_verdict"] is None
+    ui.set_verdict(folder, "rejected", "no proof shown")
+    assert ui.video_detail(folder.name)["script_verdict"]["stale"] is False
+
+    (folder / "script.md").write_text(VERDICT_SCRIPT + "One more line.\n")
+
+    d = ui.video_detail(folder.name)
+    assert d["script_verdict"]["stale"] is True and d["script_verdict"]["reason"] == "no proof shown"
+    assert d["verdict"] == {"verdict": "rejected", "stale": True}
+    assert next(v for v in ui.scan_videos() if v["folder"] == folder.name)["verdict"] == {"verdict": "rejected", "stale": True}
+
+
+def test_read_verdict_ignores_broken_json(tmp_path, monkeypatch):
+    folder = _scripted(tmp_path, monkeypatch)
+    (folder / "edit" / "script_verdict.json").write_text("{nope")
+
+    assert ui.read_verdict(folder) is None
+
+
+def _post(port, path, body):
+    import urllib.error
+    import urllib.request
+    req = urllib.request.Request(f"http://127.0.0.1:{port}{path}", data=json.dumps(body).encode(),
+                                 headers={"Content-Type": "application/json"}, method="POST")
+    try:
+        with urllib.request.urlopen(req) as r:
+            return r.status, json.loads(r.read())
+    except urllib.error.HTTPError as e:
+        return e.code, json.loads(e.read())
+
+
+@pytest.fixture
+def server(tmp_path, monkeypatch):
+    import threading
+    folder = _scripted(tmp_path, monkeypatch)
+    srv = ui.ThreadingHTTPServer(("127.0.0.1", 0), ui.Handler)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    yield srv.server_address[1], folder
+    srv.shutdown()
+    srv.server_close()
+
+
+def test_verdict_endpoint_approves_rejects_and_validates(server, tmp_path):
+    port, folder = server
+
+    assert _post(port, f"/api/verdict/{folder.name}", {"verdict": "approved"})[0] == 200
+    status, out = _post(port, f"/api/verdict/{folder.name}", {"verdict": "rejected", "reason": "  "})
+    assert status == 400 and "reason" in out["error"]
+    status, out = _post(port, f"/api/verdict/{folder.name}", {"verdict": "rejected", "reason": "hook too slow"})
+    assert status == 200 and out["verdict"]["verdict"] == "rejected" and out["verdict"]["stale"] is False
+    for bad in ("../etc", "2026-01-01_missing"):
+        status, out = _post(port, f"/api/verdict/{bad}", {"verdict": "approved"})
+        assert status == 400 and out["error"]
+    assert len(_log_lines(tmp_path)) == 2

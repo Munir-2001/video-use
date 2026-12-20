@@ -14,6 +14,7 @@ Usage:
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
@@ -468,6 +469,71 @@ def choose_hook(folder: Path, choice: str) -> dict:
     return write_plan(folder, {"hook_choice": choice, "hook_text": str(hooks[choice].get("text", ""))[:300]})
 
 
+VERDICT_NAME = "script_verdict.json"
+VERDICTS = ("approved", "rejected")
+VERDICT_REASON_LIMIT = 1000
+FEEDBACK_DIR = REPO / "feedback"
+SCRIPTS_LOG = "scripts.jsonl"
+LOG_PLAN_KEYS = ("pillar", "project", "series", "type", "goal", "hook")
+
+
+def script_sha(text: str) -> str:
+    return hashlib.sha256(text.encode("utf-8")).hexdigest()
+
+
+def script_title(text: str) -> str:
+    return next((ln[2:].strip() for ln in text.splitlines() if ln.startswith("# ")), "")
+
+
+def read_verdict(folder: Path, script: str | None = None) -> dict | None:
+    """edit/script_verdict.json plus `stale`: the script changed since the verdict was given."""
+    data = read_json(folder / "edit" / VERDICT_NAME)
+    if not isinstance(data, dict) or "_error" in data or data.get("verdict") not in VERDICTS:
+        return None
+    current = script_text(folder) if script is None else script
+    return {**data, "stale": data.get("script_sha") != script_sha(current)}
+
+
+def reel_id(folder: Path, plan: dict) -> str:
+    """The queue id (r31…) of the reel: plan.id when set, else the queue row started into this folder."""
+    if plan.get("id"):
+        return str(plan["id"])
+    row = next((i for i in read_queue()["items"] if i.get("started_folder") == folder.name), None)
+    return str(row["id"]) if row else ""
+
+
+def clean_verdict(verdict, reason) -> tuple[str, str]:
+    verdict, reason = str(verdict or "").strip(), str(reason or "").strip()
+    if verdict not in VERDICTS:
+        raise ValueError(f"verdict must be one of: {', '.join(VERDICTS)}")
+    if verdict == "rejected" and not reason:
+        raise ValueError("a rejection needs a reason: say what is wrong so the writer can fix it")
+    if len(reason) > VERDICT_REASON_LIMIT:
+        raise ValueError(f"the reason is {len(reason)} characters; keep it under {VERDICT_REASON_LIMIT}")
+    return verdict, reason
+
+
+def set_verdict(folder: Path, verdict, reason) -> dict:
+    """Approve or reject the current script.md: edit/script_verdict.json holds the latest,
+    feedback/scripts.jsonl gets one appended line (never rewritten). The agents read both."""
+    verdict, reason = clean_verdict(verdict, reason)
+    script = script_text(folder)
+    if not script.strip():
+        raise ValueError("no script.md yet: say 'write a script for videos/<folder>' first")
+    record = {"verdict": verdict, "reason": reason, "script_sha": script_sha(script), "at": now_iso(),
+              "title": script_title(script)}
+    brief = read_json(folder / "edit" / "brief.json")
+    plan = (brief.get("plan") or {}) if isinstance(brief, dict) else {}
+    row = {"folder": folder.name, "reel": reel_id(folder, plan),
+           **{k: str(plan.get(k, "") or "") for k in LOG_PLAN_KEYS}, **record}
+    (folder / "edit").mkdir(exist_ok=True)
+    (folder / "edit" / VERDICT_NAME).write_text(json.dumps(record, indent=2, ensure_ascii=False) + "\n")
+    FEEDBACK_DIR.mkdir(exist_ok=True)
+    with (FEEDBACK_DIR / SCRIPTS_LOG).open("a", encoding="utf-8") as log:
+        log.write(json.dumps(row, ensure_ascii=False) + "\n")
+    return {**record, "stale": False}
+
+
 def index_line_pattern(folder: Path) -> re.Pattern:
     d, _, slug = folder.name.partition("_")
     return re.compile(rf"^- {re.escape(d)} · {re.escape(slug)} · ([^\s(]+)(?:\s*\((.*)\))?\s*$", re.M)
@@ -660,11 +726,13 @@ def scan_video(folder: Path, index: dict[str, dict]) -> dict:
     script = script_text(folder)
     assets_done = assets_status(folder, parse_assets_table(script))["complete"] if script else False
     status = effective_status(meta.get("status", "raw" if clips else "empty"), bool(script), assets_done, bool(clips))
+    verdict = read_verdict(folder, script)
     return {
         "folder": folder.name, "date": folder_date, "slug": slug or folder.name,
         "voice": [{"name": v.name, "url": "/media/" + rel(v), **probe(v)} for v in voice],
         "brief": brief, "plan": (brief or {}).get("plan"),
         "script": bool(script), "assets_n": n_assets,
+        "verdict": {"verdict": verdict["verdict"], "stale": verdict["stale"]} if verdict else None,
         "status": status, "note": meta.get("note", ""),
         "clips": [{"name": c.name, "url": "/media/" + rel(c), **probe(c)} for c in clips],
         "preview": "/media/" + rel(preview) if preview else None,
@@ -707,6 +775,7 @@ def video_detail(folder_name: str) -> dict | None:
         **base,
         "script_text": script,
         "script_review": read_review(folder),
+        "script_verdict": read_verdict(folder, script),
         "assets": assets_status(folder, parse_assets_table(script)),
         "edl": read_json(edit / "edl.json"),
         "scenes": read_json(edit / "scenes.json"),
@@ -829,6 +898,14 @@ class Handler(SimpleHTTPRequestHandler):
                 return self.send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
             self.log_message("hook %s -> videos/%s", brief["plan"].get("hook_choice"), folder.name)
             return self.send_json({"ok": True, "brief": brief})
+        if path.startswith("/api/verdict/"):
+            try:
+                folder = video_folder(path[len("/api/verdict/"):])
+                verdict = set_verdict(folder, body.get("verdict"), body.get("reason"))
+            except ValueError as exc:
+                return self.send_json({"error": str(exc)}, HTTPStatus.BAD_REQUEST)
+            self.log_message("script %s -> videos/%s", verdict["verdict"], folder.name)
+            return self.send_json({"ok": True, "verdict": verdict})
         if path.startswith("/api/brief/"):
             try:
                 folder = video_folder(path[len("/api/brief/"):])
