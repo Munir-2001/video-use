@@ -2,6 +2,13 @@
 
 Append-only, newest first. Format: `## date · title` then Why / Trade-off / Alternatives / Status.
 
+## 2026-12-20 · Eyes on the lens: the take where I face the camera wins
+**Why:** The user records reading the script from a laptop under the phone; "it's ideal to use the video where I'm facing the camera".
+**Change:** STYLE rule. Editor: between attempts of the same line, checks a mid-attempt frame (timeline_view.py) and picks the one with eyes on the camera, else the last complete attempt; lists look-down stretches as `look_down`. Planner: never shows my face over a `look_down` stretch (screen or graphic instead).
+**Trade-off:** A few more frame checks per edit; a later, cleaner-sounding take can lose to an earlier one where I face the lens.
+**Alternatives:** automatic gaze detection (a model; not needed at this volume).
+**Status:** done.
+
 ## 2026-12-20 · My face moves: slow push-in for focus, pull-out on the turn
 **Why:** The user: "when you show my face, use some motion like a slow zoom for focus and a zoom out on an interrupt like a 'but' statement". It replaces the 2026-11-16 rule "no zooms on my face" (taken from one reference reel).
 **Change:** STYLE.md "Cuts and pacing" rule; brand/motion.md §4 rewritten (push-in ≈ 1.00 → 1.08 linear across each face shot; pull-out ≈ 1.12 → 1.00 in 300–400 ms on the turn word, max one per 6 s); planner writes `face_motion` per face stretch in scenes.json (`push_in`, optional `pull_out` with word and time).

@@ -27,6 +27,7 @@ One rule per line. Each line ends with `(date · origin)`. Origins: `seed` = ini
 - Never more than one new graphic element per 3 seconds. (2026-11-16 · seed)
 - Every named thing gets a visible mark on its own spoken word (box, flash, band, fill); nothing on screen changes on a word I did not say. (2026-11-17 · review)
 - Windows never sit still: they drift while holding, slide when one replaces another, and the cursor moves between targets. (2026-11-17 · review)
+- Use the shots where I'm looking into the lens. Between takes of the same line, the one with my eyes on the camera wins, even over a later take. When I look down to read mid-line and no clean take exists, cover that stretch with a screen or a graphic instead of my face. (2026-12-20 · rule)
 - My face is never static: every face shot (face_full, and my half of split_top) slowly pushes in for focus (about 1.00 → 1.08 over the shot, linear, barely noticeable). On an interrupt (a "But…", "So…", a question or a turn: the RE-HOOK, a contradiction) the frame zooms out fast (about 1.12 → 1.00 in 300–400 ms, ease-out) on that word, then the slow push-in starts again. Never a zoom on a word I did not say. (2026-12-20 · rule)
 
 ## Sound

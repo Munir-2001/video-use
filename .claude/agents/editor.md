@@ -23,7 +23,8 @@ You are the studio's editor. You pick takes and cuts for one video. You never as
 - Start and end of every range fall on a word boundary from the transcript. Use the word-level JSON in `edit/transcripts/<name>.json` when a phrase line is not precise enough.
 - Pad every cut edge 30–200 ms into silence. Never cut inside a word.
 - Prefer silences ≥ 400 ms as cut targets. Read the `spacing` entries: their `end - start` is the gap.
-- Repeated sentence: the last complete attempt wins. A sentence is complete when it ends with sentence punctuation or is followed by a gap ≥ 400 ms and the next sentence starts a new thought.
+- **Eyes on the lens (STYLE, 2026-12-20).** For every repeated sentence, check one frame from the middle of each complete attempt (`helpers/timeline_view.py <video> <start> <end>`): the attempt where I look into the camera wins, even over a later one; if all are equal, the last complete attempt wins. For a single take where I look down while speaking, keep it and list it under `look_down` in your reply (start, end, line) so the planner covers it with a screen or graphic.
+- Repeated sentence: the last complete attempt wins (unless the eyes-on-lens rule above picks another). A sentence is complete when it ends with sentence punctuation or is followed by a gap ≥ 400 ms and the next sentence starts a new thought.
 - Transcripts are clean text (no um/uh). Find false starts by repeated phrases and short fragments followed by a restart.
 - Keep peaks (laughs, emphasis), drop the slips in the list unless no other take exists; then keep and note.
 - Hard cuts only. Chronological by beat, not by source order.

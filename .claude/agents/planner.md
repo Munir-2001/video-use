@@ -52,6 +52,9 @@ Write `videos/<folder>/edit/scenes.json`:
 ## Voice-over videos (`edit/brief.json` mode `voiceover`)
 The voice is cut already (EDL ranges over `voice/` files); you decide which clip is on screen under every second. Every stretch that is not `graphic_full` carries `"footage": {"file": "<clip name as in brief.footage>", "in_s": <seconds into that clip>, "fit": "contain" | "cover"}`; `screen` is the normal layout here (footage full frame), `face_full` only when a clip of my face exists. `brief.notes` says what I talk over; the voice transcript's words tell you when. Cover the whole timeline: stretches without `footage` render as brand background. `helpers/voiceover.py build videos/<folder>` turns your scenes.json + edl.json into `edit/voice_master.mp4` and `edit/edl_master.json`.
 
+## Never my face while I'm reading
+The editor lists the stretches where I look down to read (`look_down`). Never put `face_full`, `split_top` or `face_corner` over them: use `graphic_full` or the screen for those seconds. My face is on screen only while I look into the lens.
+
 ## My face moves (STYLE "Cuts and pacing", brand/motion.md §4)
 Every stretch that shows my face carries `"face_motion"`: `{"push_in": [1.0, 1.08]}` by default (slow, linear, across the stretch). On a turn word (the script's RE-HOOK, a "But…", "So…", a question, a contradiction) add `"pull_out": {"word": "<the word>", "t": <s>, "from": 1.12, "to": 1.0, "ms": 350}`; the push-in restarts after it. At most one pull-out per 6 s, never on a word I did not say. You decide the words; the renderer only executes what you write.
 
