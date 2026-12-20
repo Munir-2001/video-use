@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Call-out to lawyers: the thing they check on every draft (a missing limitation clause, a promised date, the word 'guarantee') is a rule; written once, a second AI checks every draft against the list and returns pass or a numbered fix list. Built from the studio's critic, which checks every reel against his rules. Judgment kept: the checker flags; the lawyer decides and signs.",
+    "audience": "Lawyers and contract people who check the same points on every document.",
+    "offer": "The draft-checker agent file by DM.",
+    "cta_keyword": "CHECKER",
+    "deliverable": "The draft-checker agent file: a Claude Code helper that checks any draft against your rules and returns pass or a numbered fix list, with a 10-line starter rules list (trimmed from the studio's critic",
+    "slot": "build",
+    "project": "studio",
+    "template": "",
+    "notes": "on_screen: Face, cards of a made-up draft, the rules list and the fix list.\nneeds: Write tonight; test on three made-up drafts; never a real client document; no legal advice in the reel.\nplain today: A lawyer rereads every outgoing letter for the same five things, late at night.\nplain after: Each draft goes past a checker first; it lists 'no limitation clause, promises a date'; they fix it and send.\nplain build: A Claude Code helper that reads a draft and a written list of rules and lists every break.\nplain see: Face on the hook; a made-up draft with two problems; the rules list; the fix list; face on the CTA.",
+    "series": "teach",
+    "person": "",
+    "hook": "Lawyers, the clause you check on every draft? Write it down once.",
+    "hook_mode": "person",
+    "for": "lawyers, conveyancers, contract managers",
+    "job": "documents",
+    "type": "opinion",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

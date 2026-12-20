@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "List: names with ID numbers, bank and card details, health information, passwords and keys, anything under a confidentiality agreement without consent; and why the supplier agent he built for a client only ever demos on made-up data, with a guard that refuses real files. Client never named. Judgment kept: the owner decides what counts as identifying; the guard only enforces it.",
+    "audience": "Professionals with client files who already use a chat AI and worry about it.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "build",
+    "project": "supplier-agent",
+    "template": "",
+    "notes": "on_screen: Face and five item cards; no supplier-agent screens.\nneeds: List checked against pillars rule 7 (never 'HIPAA compliant'; patient data needs the vendor's signed agreement); client never named; face + cards only.\nplain today: An accountant pastes a client's whole tax letter into a chat to get a summary, name and account number included.\nplain after: They strip or replace the five things first, and any demo or test runs on made-up data only.\nplain build: No build: a five-item list, and the habit of a guard that refuses real files in tests and demos.\nplain see: Face on the hook; five item cards, one per item; one card 'demos run on made-up data, a guard blocks the real thing'; face on 'save this'.",
+    "series": "teach",
+    "person": "",
+    "hook": "Five things from a client file that never go into AI.",
+    "hook_mode": "action",
+    "for": "accountants, lawyers, clinic owners",
+    "job": "documents",
+    "type": "list",
+    "goal": "saves",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

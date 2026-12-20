@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Call-out: an agent may read every email and propose, but never press send or write to the core system; five guardrails from the supplier agent he built (read-only to the core system, a person approves, an append-only log, a real-data guard, demos on made-up data). Client never named. Judgment kept: the agent proposes, the person decides.",
+    "audience": "Ops leads and managers asked to bring AI in who are responsible if it goes wrong.",
+    "offer": "The propose-don't-act checklist by DM.",
+    "cta_keyword": "GUARDRAILS",
+    "deliverable": "The propose-don't-act checklist: read-only to the core system, a human approves every action, an append-only log, a real-data guard, synthetic demos; one page, from the supplier agent's design with th",
+    "slot": "build",
+    "project": "supplier-agent",
+    "template": "",
+    "notes": "on_screen: Face and three cards.\nneeds: Write tonight from the supplier-agent design, no client detail.\nplain today: An ops lead is told to 'add AI' and fears it will email a supplier or change an order on its own.\nplain after: They set five rules first; the agent drafts and proposes, nothing leaves without their approval, every decision is logged.\nplain build: A checklist to set before any agent touches a business: what it can read, what it can never write, who approves.\nplain see: Face on the hook; a five-step card; the approve-button card; the log card; face on the CTA.",
+    "series": "teach",
+    "person": "",
+    "hook": "Let the agent read everything. Never let it press send.",
+    "hook_mode": "action",
+    "for": "ops leads, wholesalers, practice managers",
+    "job": "inbox",
+    "type": "explainer",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

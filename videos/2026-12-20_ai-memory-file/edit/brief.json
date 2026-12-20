@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "A chat forgets; a file remembers. His studio keeps one file of what worked and failed, one dated line with the evidence, and every agent reads it before it works; an owner does the same with a notes file per client (preferences, past decisions, what went wrong). Distinct from r03 (rules): this is memory of what happened. Judgment kept: the owner decides what is written in it and deletes what is wrong.",
+    "audience": "Professionals who use a chat AI for client follow-ups and repeat context every time.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "build",
+    "project": "studio",
+    "template": "",
+    "notes": "on_screen: LESSONS.md, an agent session reading it, a made-up client-notes example.\nneeds: LESSONS.md on screen with no private paths; a made-up client-notes example; no real client names.\nplain today: A consultant re-explains a client's history to the chat every time they want a follow-up email.\nplain after: One file per client holds the history; the tool reads it first, and they add one line after each meeting.\nplain build: A plain text file or sheet in a folder that Claude Code reads before every job.\nplain see: Face on the hook; a chat asking 'who is this client again'; LESSONS.md with dated lines; an agent reading it; a made-up client-notes card; face on 'save this'.",
+    "series": "teach",
+    "person": "",
+    "hook": "Your AI forgets everything. Give it a file that remembers.",
+    "hook_mode": "action",
+    "for": "physios, consultants, lawyers",
+    "job": "memory",
+    "type": "explainer",
+    "goal": "saves",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

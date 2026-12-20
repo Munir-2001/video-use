@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Call-out to accountants (examples: a month-end close, chasing a client's missing documents): they already know the steps and the exceptions; written as six lines, that is the brief for their own software, built with Claude Code. 'You know your field. I know how to build.' Judgment kept: the lines marked 'I decide' never get automated.",
+    "audience": "Accountants and bookkeepers who know their process cold and have never built software.",
+    "offer": "The process-to-tool worksheet by DM.",
+    "cta_keyword": "PROCESS",
+    "deliverable": "The process-to-tool worksheet: six lines (the job, the inputs, the steps, the rule only you know, what the tool drafts, what you decide) plus the prompt that turns a filled sheet into a Claude Code bu",
+    "slot": "build",
+    "project": "tools",
+    "template": "",
+    "notes": "on_screen: Face and the worksheet card.\nneeds: Write tonight; test by filling it for one of his own jobs (the reel queue) and running the prompt.\nplain today: An accountant explains their month-end steps to a software vendor, who builds something that misses the exceptions.\nplain after: They fill six lines (the job, the inputs, the steps, the exception only they know, what the tool drafts, what they decide) and hand that to Claude Code.\nplain build: A one-page worksheet and a prompt that turns it into a build brief.\nplain see: Face on the hook; a card with the six lines filling; the 'I decide' line highlighted; face on the CTA with the keyword.",
+    "series": "teach",
+    "person": "",
+    "hook": "Accountants, you know your process better than any developer ever will.",
+    "hook_mode": "person",
+    "for": "accountants, bookkeepers, tax preparers",
+    "job": "repetitive",
+    "type": "opinion",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

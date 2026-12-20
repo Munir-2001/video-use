@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Ledger in safe mode: a spoken note and a receipt photo become draft lines that wait in a review list; nothing reaches the ledger until he approves; money is stored as whole cents so a total never drifts. One sentence of background at most: years contributing to database software big companies run on, where a number that drifts is a bug. Judgment kept: the AI proposes every line, the owner approves every line.",
+    "audience": "Owners who track spending in a spreadsheet or not at all; nervous about letting AI near money.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "series",
+    "project": "ledger",
+    "template": "",
+    "notes": "on_screen: Ledger with safe mode / privacy blur on and fake data; voice-to-draft and receipt-to-draft flows.\nneeds: Safe mode and fake data loaded; data/*.json, .env.local and private/ never opened; which free models draft confirmed; the OSS sentence checked against proof.md.\nplain today: Receipts pile up in a jacket pocket and on Sunday night someone types them into a spreadsheet, guessing at half of them.\nplain after: They say 'twelve dollars, coffee with a client' into the phone; a draft line appears; one tap approves it.\nplain build: A small money app on their own machine where the AI turns a voice note or a photo into a draft line and nothing is saved until a person approves.\nplain see: Safe mode on; the voice button; the draft appearing; approve; a receipt photo and its draft; the whole-cents card; face on the judgment line.",
+    "series": "building",
+    "person": "",
+    "hook": "Say what you spent. It drafts. Nothing saves until I approve.",
+    "hook_mode": "action",
+    "for": "bookkeepers, accountants, shop owners",
+    "job": "money",
+    "type": "screen_demo",
+    "goal": "follows",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Four questions pick the first job to automate: do you do it every week, the same steps each time, can you check the result in under a minute, is there no judgment in the middle. His example is posting the same reel to several platforms, which the self-hosted scheduler now does; the clever jobs came later. Judgment kept: a job with a decision in the middle stays with the owner.",
+    "audience": "Owners who want to start with AI and don't know which job first.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "reach",
+    "project": "postiz",
+    "template": "",
+    "notes": "on_screen: Face, four cards, one Postiz calendar shot.\nneeds: Confirm which platforms he actually posts to through Postiz; calendar shot without tokens or DMs.\nplain today: An owner starts with the most impressive idea (an AI that answers every client) and gives up within a week.\nplain after: They pick the dull weekly job that passes four questions and have it running by Friday.\nplain build: No build: a four-question test, with the scheduler as the example that passed it.\nplain see: Face on the hook; four question cards ticking; the Postiz calendar as the example; face on 'follow'.",
+    "series": "teach",
+    "person": "",
+    "hook": "Your first automation should be boring. Here's the four-question test.",
+    "hook_mode": "action",
+    "for": "real-estate agents, physios, shop owners",
+    "job": "repetitive",
+    "type": "list",
+    "goal": "views",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

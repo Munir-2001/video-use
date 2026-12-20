@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Call-out: domain experts who have explained their process to developers and got back something that misses half of it can start building it themselves, with one small job on their own files today. 'You know your field. I know how to build.' Judgment kept: the owner picks the job and checks the result.",
+    "audience": "Professionals who have paid or waited for software that never fit their process.",
+    "offer": "The start-here pair by DM.",
+    "cta_keyword": "FIRST",
+    "deliverable": "The start-here pair (exists: brand/files/start-here/install-sheet.md and first-job-prompt.md): Claude Code in two minutes and the first-job prompt that renames and indexes a folder of invoices.",
+    "slot": "build",
+    "project": "tools",
+    "template": "",
+    "notes": "on_screen: Face and the two file cards.\nneeds: Exists; retitle both headers from TERMINAL to FIRST; fill 'Checked on' and the plan line after timing on a clean account.\nplain today: A physio has briefed two agencies on their booking process and still runs it on paper.\nplain after: They run one small job on their own files today and see it work before anyone else touches it.\nplain build: Claude Code set up in two minutes and the first-job prompt that renames and indexes a folder of invoices.\nplain see: Face on the hook; a card 'three briefs, zero tools'; the two file cards; face on the CTA.",
+    "series": "teach",
+    "person": "",
+    "hook": "You've explained your process to three developers. Build it yourself.",
+    "hook_mode": "action",
+    "for": "physios, real-estate agents, ops leads",
+    "job": "repetitive",
+    "type": "explainer",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

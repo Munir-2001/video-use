@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Call-out to clinic owners: the rules the front desk applies (who can be booked when, the cancellation policy, what is never said on the phone) are the brief for the clinic's own software; written once in a practice file, every tool built with Claude Code reads it first. No patient data in the file. Judgment kept: the clinic owner writes and signs off the rules.",
+    "audience": "Clinic and practice owners who carry the front-desk rules in their heads.",
+    "offer": "The practice file template by DM.",
+    "cta_keyword": "HANDBOOK",
+    "deliverable": "The practice file template: services, hours, booking and cancellation rules, what is never said on the phone, words you never use, and a 'no patient data here' line; one page, the file Claude Code rea",
+    "slot": "build",
+    "project": "tools",
+    "template": "",
+    "notes": "on_screen: Face and the template card.\nneeds: Write tonight with a made-up clinic example; the reel says no patient data goes in.\nplain today: A clinic owner trains every new receptionist by talking for a week, and none of it is written down.\nplain after: One practice file holds services, hours, policies and the never-say list; every tool and every new hire reads it first.\nplain build: A one-page practice file template that Claude Code reads before every job.\nplain see: Face on the hook; a card with the file's sections filling for a made-up clinic; the 'no patient data' card; face on the CTA.",
+    "series": "teach",
+    "person": "",
+    "hook": "Run a clinic? Your front desk knows rules no software does.",
+    "hook_mode": "person",
+    "for": "clinic owners, dental practices, physio practices",
+    "job": "phone",
+    "type": "opinion",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

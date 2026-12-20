@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Rose, run not built: a recorded greeting ('I'll call you back') was scored as a callback; the fix is a rule that runs before the model (a voicemail is never a warm lead), plus the other guards running it produced (stop switch after failed dials, minimum-balance guard, daily cap, suppression list) and what a call minute costs. Judgment kept: the owner sets the cap and the stop switch and reads the interested pile himself.",
+    "audience": "Owners who saw the calls reel or are pricing an AI calling tool; have never run one.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "series",
+    "project": "rose",
+    "template": "",
+    "notes": "on_screen: Rose call detail on sample data, the guard code or settings, a cost card.\nneeds: Each incident confirmed from Rose's git log; cost per minute from his own bills; the three files with real phone numbers scrubbed (as r01); sample data only, no docs/ lists, no .env.local, no client workspace names.\nplain today: An owner hears 'AI calls your leads' and pictures it running perfectly on its own.\nplain after: They know the five things that go wrong and the one-line rule that fixes each before the first call goes out.\nplain build: The calling dashboard with safety switches: a voicemail never counts as a lead, stop after failed dials, stop when the balance is low, a daily limit, a do-not-call list.\nplain see: Face on the hook; a sample voicemail transcript with the old wrong label; the fixed label; the guard settings; a cost-per-minute card; face on the follow line.",
+    "series": "building",
+    "person": "",
+    "hook": "It called a voicemail a hot lead. Here's the rule I added.",
+    "hook_mode": "action",
+    "for": "car dealerships, real-estate agents, trades",
+    "job": "phone",
+    "type": "story",
+    "goal": "follows",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

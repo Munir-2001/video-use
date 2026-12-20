@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "A tool earns its place when it reports without being opened: one line a day, only what changed and what needs you. Ledger writes a snapshot of what is owned and owed every night and the trend draws itself; the same shape works for bookings, stock or overdue invoices. Judgment kept: the report says where to look; the owner decides what to do.",
+    "audience": "Owners who have dashboards they never open.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "reach",
+    "project": "ledger",
+    "template": "",
+    "notes": "on_screen: Ledger in safe mode with fake snapshot data, one card.\nneeds: Fake data with months of snapshots; safe mode on; data/*.json, .env.local and private/ never opened.\nplain today: Once a year the owner rebuilds a spreadsheet to see where they stand, or opens five dashboards every Monday.\nplain after: Every morning one line is waiting: what changed and the one thing that needs them.\nplain build: A small scheduled job that writes one row a night and a short note from it.\nplain see: Face on the hook; five tabs open; Ledger in safe mode with one snapshot row; the line over months on fake data; a 'what changed / what needs you' card; face.",
+    "series": "teach",
+    "person": "",
+    "hook": "The best tool tells you what changed before you ask.",
+    "hook_mode": "action",
+    "for": "shop owners, accountants, ops leads",
+    "job": "numbers",
+    "type": "explainer",
+    "goal": "views",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

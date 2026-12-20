@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "The sign a chat habit should become a tool is the same prompt pasted three times; three things turn it into one: the instruction saved as a file, a folder it works on, a fixed output. Shown with the start-here first-job prompt renaming and indexing a folder of made-up invoices. Judgment kept: the owner writes the instruction and checks the 'could not read' list.",
+    "audience": "Anyone who uses a chat AI weekly for the same job.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "reach",
+    "project": "tools",
+    "template": "",
+    "notes": "on_screen: Terminal with Claude Code in a folder of made-up invoices, the prompt file, the renamed folders and index.csv.\nneeds: 5 to 10 made-up invoice PDFs (none survive from the old terminal reel); the first-job prompt re-run on them; no tool name in the first line.\nplain today: Every month the bookkeeper opens a chat, pastes 'rename these invoices by date and supplier' and uploads the files one by one.\nplain after: The instruction lives in a file; they drop the PDFs in a folder, run it, and get renamed files plus a spreadsheet.\nplain build: One saved message to Claude Code that reads every PDF in a folder, renames it and writes an index.\nplain see: Face on the hook; a chat with the same prompt pasted again; the saved prompt file; the messy folder; the run; the month folders and index.csv; face on 'follow'.",
+    "series": "teach",
+    "person": "",
+    "hook": "Pasted the same prompt three times? That's a tool, not a chat.",
+    "hook_mode": "action",
+    "for": "bookkeepers, office managers, consultants",
+    "job": "repetitive",
+    "type": "explainer",
+    "goal": "views",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

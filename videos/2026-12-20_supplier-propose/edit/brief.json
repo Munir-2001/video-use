@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Opinion, face-led: the supplier follow-up agent he built reads every late-delivery email overnight, links it to an order line, traces what slips and proposes an action; it cannot write to the business system; the planner approves and every decision goes to a log nobody edits. Client never named. Judgment kept: the agent proposes, the planner decides.",
+    "audience": "Owners and ops managers of product businesses who dread supplier emails and distrust agents.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "series",
+    "project": "supplier-agent",
+    "template": "",
+    "notes": "on_screen: Face and cards; synthetic-mode screens only after the repo is private.\nneeds: Face + cards only tomorrow; no repo screens until it is private and results/ purged from history; client name never said; no status numbers.\nplain today: A planner reads 30 supplier emails each morning and works out by hand which customer orders slip.\nplain after: They open one list: each late delivery, which orders it hits, a suggested action; they approve or change each.\nplain build: An AI that reads supplier emails overnight on the company's own machine, connects each to an order and suggests what to do, but can't change anything itself.\nplain see: Face on the hook; a three-box card (email, order line, proposed action); the approve card; the append-only log card; face on 'follow'.",
+    "series": "building",
+    "person": "",
+    "hook": "The agent reads every late-delivery email. It isn't allowed to act.",
+    "hook_mode": "action",
+    "for": "ops leads, wholesalers, manufacturers",
+    "job": "inbox",
+    "type": "opinion",
+    "goal": "follows",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

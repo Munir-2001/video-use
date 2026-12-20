@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "What not to automate, from running Rose: who goes on the list (and that they agreed to be called), reading the interested pile and making the first reply, any price or discount, and the apology to an upset customer. Rose on sample data is the one proof screen. Judgment is the subject: the dialling and sorting are automated, the four decisions stay on the owner's desk.",
+    "audience": "Owners curious about AI agents who fear losing the personal touch.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "build",
+    "project": "rose",
+    "template": "",
+    "notes": "on_screen: Face, four cards, one Rose sample-data screen.\nneeds: One Rose sample-data screen (same capture as r31, after the scrub); consent line said.\nplain today: An owner hears about AI agents and either automates nothing or plans to automate everything, hard conversations included.\nplain after: They automate the dialling and the sorting and keep four decisions for themselves.\nplain build: No build: the line between what the calling dashboard does and what the owner keeps.\nplain see: Face on the hook; four cards, one per decision; one Rose screen with the interested pile on sample data; face on 'save this'.",
+    "series": "teach",
+    "person": "",
+    "hook": "An AI makes my calls. Four things it will never do.",
+    "hook_mode": "action",
+    "for": "dealership owners, accountants, clinic owners",
+    "job": "phone",
+    "type": "list",
+    "goal": "saves",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

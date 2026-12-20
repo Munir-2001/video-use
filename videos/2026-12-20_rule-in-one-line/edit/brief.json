@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "The rule only you know goes into the tool as one plain line: his STYLE.md holds his rules one per line with a date, and the critic checks every reel against every line. Spoken examples: 'no appointment change within 24 hours without a call', 'never quote a trade-in by text', 'nothing filed before the client signs'. Judgment kept: the model guesses, the owner's line decides.",
+    "audience": "Owners with exceptions only they know who found AI tools ignore them.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "build",
+    "project": "studio",
+    "template": "",
+    "notes": "on_screen: STYLE.md, one real critic report, three example-rule cards.\nneeds: STYLE.md and one real critic report on screen; nothing private in the frame.\nplain today: A clinic owner tells every new receptionist the same exceptions, and the AI they tried breaks all of them.\nplain after: The exceptions live as one line each in a file, and every draft and every tool is checked against it.\nplain build: A plain list of rules, one per line, that Claude Code reads and checks its own work against.\nplain see: Face on the hook; STYLE.md scrolling; one line highlighted; the critic's report quoting that line; three example rules as cards; face on 'save this'.",
+    "series": "teach",
+    "person": "",
+    "hook": "The model guesses. Your rule doesn't. Write it in one line.",
+    "hook_mode": "action",
+    "for": "clinic owners, accountants, dealership owners",
+    "job": "memory",
+    "type": "explainer",
+    "goal": "saves",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

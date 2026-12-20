@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "munirabbasi.me's multi-step lead form saves each answer as it is given, then what he added after a security scan: a bot check, a rate limit, a strict content policy. Judgment kept: whether to contact someone who didn't finish, and what to store, is the owner's call.",
+    "audience": "Owners with a contact form that gets few submissions.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "series",
+    "project": "portfolio",
+    "template": "",
+    "notes": "on_screen: The live form with a fake submission, the partial record (fake), the security headers.\nneeds: Only fake submissions; no Supabase rows of real people, no .env.local; scan before/after screenshots.\nplain today: A prospect starts the contact form on their phone, gets interrupted, and the owner never knows they existed.\nplain after: The half-finished answers are saved; the owner sees 'started, stopped at step 2' and decides whether to follow up.\nplain build: A website form in steps that saves after each step, with a check that keeps bots and spam out.\nplain see: The form, leaving at step 2, the saved partial entry (fake), the bot check, the scan result before and after.",
+    "series": "building",
+    "person": "",
+    "hook": "Someone quits your enquiry form halfway. Mine still keeps their answers.",
+    "hook_mode": "action",
+    "for": "lawyers, physios, consultants",
+    "job": "web_ads",
+    "type": "screen_demo",
+    "goal": "saves",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

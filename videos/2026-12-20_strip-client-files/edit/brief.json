@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Call-out: before a client file goes near AI, a small local step swaps names, ID and account numbers, birth dates and addresses for placeholders and keeps the key on the owner's machine; the domain expert knows which fields identify a client, so they write the list and build the step with Claude Code. Judgment kept: the owner decides what counts as identifying and holds the key.",
+    "audience": "Professionals who paste client documents into a chat AI and feel uneasy about it.",
+    "offer": "The strip-before-AI prompt by DM.",
+    "cta_keyword": "REDACT",
+    "deliverable": "The strip-before-AI prompt: one page; Claude Code makes a copy of a document with names, ID and account numbers, birth dates and addresses swapped for placeholders, writes the key to a local file and ",
+    "slot": "build",
+    "project": "tools",
+    "template": "",
+    "notes": "on_screen: Face, two cards of a made-up letter (before and after), the key-file card, the file card.\nneeds: Write tonight; test on two made-up letters; the reel says the key file stays on the machine.\nplain today: A lawyer copies a client letter into a chat to tighten the wording, with the client's name and address still in it.\nplain after: They run the strip step first; the AI sees 'CLIENT_1, ADDRESS_1'; the real names go back in on their own machine.\nplain build: A Claude Code helper that makes a stripped copy of a document and a separate key file that never leaves the laptop.\nplain see: Face on the hook; a made-up letter with names highlighted; the same letter with placeholders; the key file card; the file card with the keyword.",
+    "series": "teach",
+    "person": "",
+    "hook": "Stop pasting client files into ChatGPT. Strip the names out first.",
+    "hook_mode": "action",
+    "for": "accountants, lawyers, clinic owners",
+    "job": "documents",
+    "type": "opinion",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

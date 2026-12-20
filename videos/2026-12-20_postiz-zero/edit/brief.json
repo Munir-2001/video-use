@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Self-hosted Postiz: Docker on his machine, a tunnel on post.munirabbasi.me, the calendar, connecting a channel; what broke (the Meta and TikTok app approval dance); the cost against a typical paid plan. Judgment kept: what goes out and when is the owner's; the scheduler only executes.",
+    "audience": "Owners who schedule social posts and pay for a tool.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "series",
+    "project": "postiz",
+    "template": "",
+    "notes": "on_screen: post.munirabbasi.me, the calendar, the add-channel flow.\nneeds: No .env, keys.sh, tokens or connected-account screens with DMs; the paid-plan price verified the week of posting.\nplain today: The owner pays a monthly fee per channel to schedule posts and their content sits on someone else's server.\nplain after: Their scheduler runs on their own computer at their own web address and costs nothing a month.\nplain build: A free, open-source scheduling app run in a box on their machine, reachable at a subdomain of their website.\nplain see: The subdomain loading, the calendar with posts, adding a channel, the 'what broke' card on app approval, the cost comparison card.",
+    "series": "building",
+    "person": "",
+    "hook": "My post scheduler costs nothing a month and runs on my domain.",
+    "hook_mode": "action",
+    "for": "real-estate agents, coaches, clinic owners",
+    "job": "web_ads",
+    "type": "story",
+    "goal": "saves",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}

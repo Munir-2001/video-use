@@ -1,0 +1,30 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Call-out to dealership owners: the past enquiries nobody called back are a list; the four piles a calling agent sorts them into (interested, call back, voicemail, opted out) and the one rule for each come from his calling console Rose. Judgment kept: who gets called, only with their consent, and who reads the interested pile stay with the owner.",
+    "audience": "Dealership owners and managers with a backlog of unreturned enquiries.",
+    "offer": "The four-pile call-outcome sheet by DM.",
+    "cta_keyword": "FOLLOWUP",
+    "deliverable": "The four-pile call-outcome sheet (exists: videos/2026-12-14_calls/deliverable/CALLS_four-pile-outcome-sheet.md), sent under this keyword too.",
+    "slot": "build",
+    "project": "rose",
+    "template": "",
+    "notes": "on_screen: Face and two cards; no Rose screens needed.\nneeds: Exists; copy into this reel's deliverable/; consent line said (AI-voice calls need prior consent in many countries).\nplain today: Hundreds of old enquiries sit in the CRM because nobody has an afternoon to ring them.\nplain after: They know the four piles every call lands in and the rule for each, and decide who is worth calling.\nplain build: The four outcome piles and their rules from Rose's sorter, on one page.\nplain see: Face on the hook; a four-pile card; the 'opted out always wins' card; face on the CTA.",
+    "series": "teach",
+    "person": "",
+    "hook": "Dealership owners, your old enquiries are a list nobody has called.",
+    "hook_mode": "person",
+    "for": "dealership owners, sales managers, service managers",
+    "job": "phone",
+    "type": "opinion",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-20T00:41:37+00:00"
+  },
+  "updated": "2026-12-20T00:41:37+00:00",
+  "created": "2026-12-20T00:41:37+00:00"
+}
