@@ -2,6 +2,13 @@
 
 Append-only, newest first. Format: `## date · title` then Why / Trade-off / Alternatives / Status.
 
+## 2026-12-20 · My face moves: slow push-in for focus, pull-out on the turn
+**Why:** The user: "when you show my face, use some motion like a slow zoom for focus and a zoom out on an interrupt like a 'but' statement". It replaces the 2026-11-16 rule "no zooms on my face" (taken from one reference reel).
+**Change:** STYLE.md "Cuts and pacing" rule; brand/motion.md §4 rewritten (push-in ≈ 1.00 → 1.08 linear across each face shot; pull-out ≈ 1.12 → 1.00 in 300–400 ms on the turn word, max one per 6 s); planner writes `face_motion` per face stretch in scenes.json (`push_in`, optional `pull_out` with word and time).
+**Trade-off:** Scaling the face costs sharpness; record in 4K or close enough that 1.12× stays crisp. The renderer does not execute `face_motion` yet: it is built (as an ffmpeg scale/crop per stretch, driven only by scenes.json) with the first reel edited after this rule, and the critic checks it.
+**Alternatives:** keep hard-cut reframes only (rejected by the user); zoom on every sentence (too busy, and it fights the graphics).
+**Status:** rule recorded; renderer support pending (first edit).
+
 ## 2026-12-20 · Ledger reels end on the waitlist; one shared waitlist keyword
 **Why:** The user is not selling Ledger yet: the reels show what it does and ask people to join a waitlist, to see whether it interests anyone before anything is sold.
 **Change:** The nine Ledger feature reels' plans carry `cta_keyword: "LEDGER"`, `cta_kind: "waitlist"`, goal comments; their CTA is "comment LEDGER to join the waitlist" (no price, no buy/sign-up/try, never the paywall screen). `helpers/registry.py` lets reels share a keyword only when every one of them is marked `cta_kind: "waitlist"` (the registry row gets `waitlist: true` and `folders`); a waitlist keyword on a file reel is still a duplicate. The DM reply lives in `videos/_waitlist/LEDGER_waitlist-dm.md` (one question back: what would you track first). The CATEGORY / HONEST / TRACKER files stay for later use; the AI-coach Ledger reels keep their own endings. Rule recorded in the brand repo's `projects.md`.

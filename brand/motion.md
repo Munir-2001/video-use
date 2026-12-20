@@ -42,7 +42,10 @@ Marked **(seen)** = read directly off the frame sequence (timecodes on the playe
 Transitions between shots are **hard cuts** (STYLE.md). Fades are for elements inside a shot, never between shots.
 
 ## 4. What stays still
-- My face: no zooms, no punch-ins faked in post. Zooms happen **inside** a screen window (zoom beats), never on the frame. Changing how big I am is a hard-cut reframe (split_top crop ↔ face_full), never an animated zoom. (seen 2026-11-16: ref-backlinks-reel.mp4, the face never scales within a shot)
+- My face (replaced 2026-12-20 by my rule; the 2026-11-16 "no zooms on my face" line is retired): two moves only.
+  - **Focus push-in:** every face shot (face_full, my half of split_top, face_corner) drifts in slowly, scale ≈ 1.00 → 1.08 across the shot, linear, so it reads as attention, not as a zoom.
+  - **Interrupt pull-out:** on the word that turns the reel ("But…", "So…", the RE-HOOK question, a contradiction), the frame starts tighter (≈ 1.12) and eases out to 1.00 in 300–400 ms (ease-out cubic) on that word; then the slow push-in resumes. At most one pull-out per 6 s; never on a word I did not say.
+  - Changing layout is still a hard cut (split_top ↔ face_full); the zoom lives inside a shot. Screen windows keep their own zoom beats.
 - Backgrounds: flat colour or dark panel. Dot grids and rails are static; only their fills move.
 - Captions move on their own track (word pop + cue rise, see brand/style.json `captions.motion`), never slide with a graphic.
 
