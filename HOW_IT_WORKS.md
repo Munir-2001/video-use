@@ -21,7 +21,7 @@
 | 2 | **"edit videos/2026-11-16_first-reel"** — inventory: ffprobe each clip, `transcribe_batch.py`, `pack_transcripts.py`, `fix_transcript.py` (vocabulary), **proofreader** (Haiku) → `fix_transcript.py --proposals`. | `edit/transcripts/*.json` (fixed; raw copy in `transcripts/raw/`), `edit/takes_packed.md`, `edit/proofread.json` |
 | 3 | Pre-scan: slips, repeats, must-avoid phrasings listed. Then it describes what it sees and asks 2–4 questions shaped by the footage. | — |
 | 4 | Strategy in 4–8 sentences. **It waits. I say "yes" (or change it).** | — |
-| 5 | **editor** picks takes and cut ranges from `takes_packed.md`. | `edit/edl.json` |
+| 5 | **editor** picks takes and cut ranges from `takes_packed.md`; between attempts of a line, the one where I face the lens wins, and look-down stretches are flagged for the planner to cover. | `edit/edl.json` |
 | 6 | **planner** decides what is on screen per stretch, which motion card each graphic uses, and the beats (spoken words) on which each graphic builds and changes, and how my face moves (`face_motion`: slow push-in, pull-out on the turn word) (`brand/motion.md`). | `edit/scenes.json` |
 | 6b | Voice files? `voiceover.py transcribe` ran at inventory; in **voiceover** mode the editor cut the voice and the planner put `footage` under every stretch, so `voiceover.py build` renders the footage track under the cut voice. | `edit/voice_master.mp4`, `edit/edl_master.json` |
 | 7 | **motion** ×N in parallel (one per slot) + **captions** + **sound** run together. | `edit/animations/slot_<id>/render.*` + `reasoning.md`, `edit/master.ass` (lower band on vertical, under the chin), `edit/sound.json` + mixed audio |
