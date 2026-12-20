@@ -1,0 +1,32 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Three privacy choices in Ledger: a bank statement CSV or Excel file is read inside the browser and never uploaded; names, merchants and notes are encrypted while amounts stay plain so totals still add up; every load opens on 'Hide your numbers?' so the screen can be blurred before anyone sees a figure. On demo data. Judgment kept: what leaves the machine is the owner's decision, and the default is nothing.",
+    "audience": "Owners who would track spending if it didn't mean handing a bank statement to a stranger's app.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "series",
+    "project": "ledger",
+    "template": "",
+    "notes": "on_screen: ledger-demo privacy gate, statement import with a made-up file, imported rows.\nneeds: A made-up bank statement CSV; 'never uploaded' verified in the code (and in the network tab if shown) before it is said; encryption said in plain words, never 'bank-grade'.\nplain today: To see where the money went, the owner uploads a year of bank statements to an online app they found last night.\nplain after: They drop the file into a page on their own laptop; it is read there, and names are scrambled before anything is stored.\nplain build: A money app that reads the statement on the computer itself, locks the names and offers a blur before it shows a single number.\nplain see: Face on the hook; the 'Hide your numbers?' gate; blur on, blur off; a made-up statement file dropped in; the imported rows; a card: names locked, amounts readable so sums work; face on 'save this'.\nending: Teaser: the comment-to-DM system I'm setting up on my Instagram (OpenReply, open source, self-hosted). Then CTA: save this.",
+    "series": "building",
+    "person": "",
+    "hook": "Your bank statement never has to leave your laptop.",
+    "hook_mode": "action",
+    "for": "accountants, clinic owners, consultants",
+    "job": "money",
+    "type": "explainer",
+    "goal": "saves",
+    "links": [],
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r55",
+    "pillar": "informational"
+  },
+  "updated": "2026-12-20T11:59:57+00:00",
+  "created": "2026-12-20T11:59:57+00:00"
+}

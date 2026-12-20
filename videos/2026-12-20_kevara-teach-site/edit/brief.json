@@ -1,0 +1,32 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "AI-coach call-out over the Kevara site: the scroll story, then the one content file every word comes from, with the no-faked-proof rule at the top; built with Claude Code. 'I can teach you to build a site like this.' Judgment kept: the words and the claims are the owner's; the file makes them easy to change and hard to fake.",
+    "audience": "Service-business owners stuck with a site they can't edit.",
+    "offer": "The one-file site brief by DM.",
+    "cta_keyword": "SITE",
+    "deliverable": "The one-file site brief: how the content file is laid out (sections, headings, claims), the no-faked-proof rule word for word, and the first prompt to start a site this way; one page, from KevaraSite.",
+    "slot": "build",
+    "project": "kevara",
+    "template": "",
+    "notes": "on_screen: The live Kevara site, its content file in the editor, a local dev server for the one-line change.\nneeds: Brief written from KevaraSite's content file; its prompt tested by starting a blank site; the one-line change made on a local copy, not production; no .env.local.\nplain today: The owner emails the web person to change one line and waits two weeks.\nplain after: They open one plain file, change the line, and the whole site shows it.\nplain build: A site whose every word sits in one file the owner can edit like a document, with a rule against faked proof on top.\nplain see: Face on the hook; the site scrolling; the content file opened; one line changed; the page updating; the proof rule; face on the CTA.\nending: Teaser: setting up OpenReply on my Instagram (open source, self-hosted) so the brief arrives on its own. Then CTA: comment SITE for the one-file site brief.",
+    "series": "teach",
+    "person": "",
+    "hook": "Every word on this site lives in one file. Build yours.",
+    "hook_mode": "action",
+    "for": "consultants, accountants, physios",
+    "job": "web_ads",
+    "type": "screen_demo",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r71",
+    "pillar": "marketing"
+  },
+  "updated": "2026-12-20T11:59:57+00:00",
+  "created": "2026-12-20T11:59:57+00:00"
+}

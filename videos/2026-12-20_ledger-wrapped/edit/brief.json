@@ -1,0 +1,32 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Ledger's monthly Wrapped on demo data, slide by slide as it auto-advances: 'You tracked X across N transactions', 'Your biggest habit' as a share of everything, 'Your biggest single moment… No judgment.', 'Your heaviest day', 'You kept N%' with 'Seriously good.' at 20% or more. What a tool can tell you about spending without being asked. Judgment kept: the app names the habit; whether it changes is the owner's call.",
+    "audience": "Anyone who checks a balance and wonders where the month went.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "reach",
+    "project": "ledger",
+    "template": "",
+    "notes": "on_screen: ledger-demo dashboard teaser and the Wrapped slides; 'on demo data' label.\nneeds: A demo month with a clear biggest habit, a heaviest day and kept ≥ 20%; always 'your month', never 'year'; no 'kept 0%' line.\nplain today: At month end the owner sees a balance lower than expected and can't say where it went.\nplain after: On the first of the month five slides answer it: the biggest habit, the biggest single spend, the heaviest day, how much they kept.\nplain build: A monthly summary that reads the month's entries and turns them into five plain sentences.\nplain see: Face on the hook; the dashboard's 'Your {Month}, wrapped' teaser; each slide auto-advancing on demo data; the 'You kept' slide with 'Seriously good.'; face on the follow line.\nending: Teaser: the comment-to-DM system I'm setting up on my Instagram (OpenReply, open source, self-hosted). Then CTA: follow.",
+    "series": "building",
+    "person": "",
+    "hook": "Every month my app tells me my biggest habit. No judgment.",
+    "hook_mode": "action",
+    "for": "shop owners, freelancers, coaches",
+    "job": "numbers",
+    "type": "explainer",
+    "goal": "views",
+    "links": [],
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r53",
+    "pillar": "informational"
+  },
+  "updated": "2026-12-20T11:59:57+00:00",
+  "created": "2026-12-20T11:59:57+00:00"
+}

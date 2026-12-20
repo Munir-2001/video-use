@@ -5,7 +5,7 @@
   "voice_offset_s": 0.0,
   "notes": "",
   "plan": {
-    "idea": "The studio tour: a queued idea becomes a script (writer), gets roasted (script critic), is cut, laid out and rendered, then checked by the critic before he sees it; agents decide, helpers execute; local and free, 120 tests. Judgment kept: he approves the strategy and the final cut; no agent can publish.",
+    "idea": "The process tour: an idea in the queue, the writer drafts the script, the script critic roasts it, he records, then editor, planner, motion, captions and sound each do one job, the critic checks the cut before he sees it, and the render lands; agents decide, helpers execute; local and free. Propositions said aloud: the same line of helpers works for quotes, client letters or a weekly report. AI-coach line: 'I can teach you to build one for your own work.' Judgment kept: he approves the script and the final cut; no agent can publish.",
     "audience": "Owners who know they should post video and hate editing.",
     "offer": "",
     "cta_keyword": "",
@@ -13,18 +13,22 @@
     "slot": "series",
     "project": "studio",
     "template": "",
-    "notes": "on_screen: Studio UI at 127.0.0.1:8765, a script being written, critic notes, timeline, render.\nneeds: Agent count verified in .claude/agents/ (13); a real script running live (one of these 21); test count re-run; no raw clips from videos/, nothing on STYLE never-show.\nplain today: An owner films a clip, then loses a weekend in an editing app, or pays a freelancer and waits a week.\nplain after: They record once; a set of helpers writes, cuts, captions and checks it; they review one finished draft.\nplain build: A set of AI helpers, each with one job, that pass the video along a line with a strict checker at the end; built and run with Claude Code.\nplain see: The studio dashboard, a queued idea started, the script being written, the critic's notes, the timeline, the render, the critic's pass.",
+    "notes": "on_screen: Studio UI at 127.0.0.1:8765, .claude/agents/, a script being written, review, timeline, render.\nneeds: 13 agent files (verified in .claude/agents/); test count re-run before any number is said; one of these 21 running live; no raw clips from videos/; nothing on STYLE never-show.\nending: Teaser: next I'm setting up the comment-to-DM system on my own Instagram (OpenReply, open source, self-hosted). Then CTA: follow to see the next system.\nplain today: An owner films a clip, then loses a weekend in an editing app, or pays a freelancer and waits a week.\nplain after: They record once; a line of helpers writes, cuts, captions and checks it; they review one checked draft.\nplain build: A set of AI helpers, each with one job, passing the work along a line with a strict checker at the end; built and run with Claude Code.\nplain see: Face on the hook; the studio queue; Start on an idea; script.md being written; the script review; the 13 agent files; the timeline; the render; the critic's pass; face on 'I can teach you to build this'.",
     "series": "building",
     "person": "",
-    "hook": "Thirteen agents edit my reels. None of them can publish.",
+    "hook": "I record once. Thirteen agents do the rest. None can post.",
     "hook_mode": "action",
-    "for": "clinic owners, coaches, consultants",
+    "for": "clinic owners, coaches, real-estate agents",
     "job": "repetitive",
     "type": "screen_demo",
     "goal": "follows",
     "links": [],
-    "updated": "2026-12-20T00:41:37+00:00"
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r56",
+    "pillar": "authority",
+    "hook_choice": "",
+    "hook_text": ""
   },
-  "updated": "2026-12-20T00:41:37+00:00",
+  "updated": "2026-12-20T11:59:57+00:00",
   "created": "2026-12-20T00:41:37+00:00"
 }

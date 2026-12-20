@@ -1,0 +1,29 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Built on camera with Claude Code from Ledger's draft pattern: a folder of receipt photos becomes a review sheet of draft lines (date, payee, amount in whole cents, category); a line is only saved when ticked. Judgment kept: 'is this a business expense, which category' stays with the owner.",
+    "audience": "Owners and bookkeepers who key receipts by hand; never used a terminal.",
+    "offer": "The receipt-to-draft prompt and category list.",
+    "cta_keyword": "RECEIPT",
+    "deliverable": "The receipt-to-draft prompt plus the category list template (amounts in whole cents, an 'approved' column), written from Ledger's draft code.",
+    "slot": "build",
+    "template": "",
+    "notes": "on_screen: Receipt photos, Claude Code, the draft sheet, the approve column.\nneeds: Five made-up receipts photographed; the prompt tested on them; no real Ledger data.\nplain today: A bookkeeper gets a shoebox of faded receipts every quarter and types each one by hand.\nplain after: Receipts are photographed into one folder; a sheet of drafts appears; they tick the right ones and fix the rest.\nplain build: Claude Code writes a small helper that reads each photo and fills one draft row, never the final books.\nplain see: Five made-up receipts, the prompt, the draft sheet filling, one wrong category fixed by hand, the approve column.",
+    "series": "teach",
+    "person": "",
+    "hook": "Photo of a receipt in, a draft line out, you approve.",
+    "hook_mode": "action",
+    "for": "accountants, trades, consultants",
+    "job": "money",
+    "type": "screen_demo",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-20T11:06:14+00:00"
+  },
+  "updated": "2026-12-20T11:06:14+00:00",
+  "created": "2026-12-20T11:06:14+00:00"
+}

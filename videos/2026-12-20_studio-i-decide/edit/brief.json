@@ -1,0 +1,32 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "The approve/reject card on the studio's Plan tab: every script is approved or rejected, and a rejection needs a reason; the reasons go into feedback/, which the writer, the ideas agent and the script critic read before their next draft, and repeated reasons become proposed rules he approves. Propositions: the same card works for a quote, an ad or a supplier email. Judgment kept: the verdict and the reason are his; the agents learn from them and never overrule them.",
+    "audience": "Owners who would use AI drafts if they kept the final say.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "series",
+    "project": "studio",
+    "template": "",
+    "notes": "on_screen: Studio Plan tab verdict card, feedback/scripts.jsonl, feedback/digest.md.\nneeds: A real rejection on one of these 21 scripts (never staged); no private paths in the frame.\nplain today: The AI's draft goes out because nobody stopped to say no, or the same mistake comes back every week.\nplain after: Every draft gets a yes or a no with a reason, and the next draft has already read the reason.\nplain build: An approve/reject button that saves the reason to a file every AI helper reads before it writes again.\nplain see: Face on the hook; the Plan tab with a script; Reject with a reason typed; the new line in feedback/scripts.jsonl; the digest file; the next script; face on follow.\nending: Teaser: next I'm setting up the comment-to-DM system on my own Instagram (OpenReply, open source, self-hosted). Then CTA: follow.",
+    "series": "building",
+    "person": "",
+    "hook": "The AI edits my reels. It never decides which ones ship.",
+    "hook_mode": "action",
+    "for": "clinic owners, coaches, consultants",
+    "job": "repetitive",
+    "type": "screen_demo",
+    "goal": "follows",
+    "links": [],
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r69",
+    "pillar": "authority"
+  },
+  "updated": "2026-12-20T11:59:57+00:00",
+  "created": "2026-12-20T11:59:57+00:00"
+}

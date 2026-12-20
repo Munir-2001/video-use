@@ -1,0 +1,32 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Ledger's zakat page on demo data: 2.5% on what is above the nisab; a silver/gold toggle for the nisab, priced live; gold held in tola and karat at today's spot price; each line can be included or excluded. The gold price feed is sanity-checked, so one bad price can't move the figure. Judgment kept: which lines count and which nisab to use is the owner's (and their scholar's) decision; the app calculates, it doesn't rule.",
+    "audience": "Owners who pay zakat and hold cash and gold.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "series",
+    "project": "ledger",
+    "template": "",
+    "notes": "on_screen: ledger-demo zakat page, assets (gold), the toggle and include/exclude.\nneeds: Demo gold and cash; the live price shown with its timestamp; a spoken 'ask your scholar' line, no ruling; the toggle and include/exclude checked on ledger-demo.\nplain today: Once a year the owner works out zakat on a napkin with a gold price they half remember.\nplain after: One page shows what is above the nisab at today's price, line by line, and they tick what counts.\nplain build: A page that adds up cash and gold at today's price, checks it against the nisab and shows 2.5% of the rest.\nplain see: Face on the hook; the zakat page on demo data; the silver/gold toggle changing the nisab; a gold holding in tola with the live price and its time; one line excluded; face on 'save this'.\nending: Teaser: the comment-to-DM system I'm setting up on my Instagram (OpenReply, open source, self-hosted). Then CTA: save this.",
+    "series": "building",
+    "person": "",
+    "hook": "Zakat on the gold you hold, priced at today's rate.",
+    "hook_mode": "action",
+    "for": "shop owners, traders, accountants",
+    "job": "money",
+    "type": "screen_demo",
+    "goal": "saves",
+    "links": [],
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r67",
+    "pillar": "informational"
+  },
+  "updated": "2026-12-20T11:59:57+00:00",
+  "created": "2026-12-20T11:59:57+00:00"
+}

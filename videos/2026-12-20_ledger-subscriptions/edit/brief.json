@@ -1,0 +1,32 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Ledger's Subscriptions page finds them on its own: the same merchant, two or more months, amounts within 1.35× of each other; per-month and per-year tiles, because the yearly number is the one that lands. On demo data. Judgment kept: the app lists them; which one to cancel is the owner's call.",
+    "audience": "Anyone paying for apps and services they half forgot.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "reach",
+    "project": "ledger",
+    "template": "",
+    "notes": "on_screen: ledger-demo /subscriptions (opened by URL), per-month and per-year tiles; 'on demo data' label.\nneeds: The page is hidden from the sidebar: open it by URL; 5–6 made-up subscriptions over 3+ months; the demo currency matches the hook's $ (or the hook switches to the demo currency).\nplain today: Six small charges sit on a card statement for a year and nobody adds them up.\nplain after: One page lists every repeating charge with what it costs a year.\nplain build: A rule that spots the same shop charging roughly the same amount month after month, and multiplies by twelve.\nplain see: Face on the hook; the subscriptions page on demo data; the detection rule on a card (same merchant, 2+ months, similar amount); the per-month tile, then the per-year tile; face on follow.\nending: Teaser: the comment-to-DM system I'm setting up on my Instagram (OpenReply, open source, self-hosted). Then CTA: follow.",
+    "series": "building",
+    "person": "",
+    "hook": "That $9 a month is $108 a year. Now count yours.",
+    "hook_mode": "action",
+    "for": "freelancers, coaches, shop owners",
+    "job": "money",
+    "type": "explainer",
+    "goal": "views",
+    "links": [],
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r60",
+    "pillar": "informational"
+  },
+  "updated": "2026-12-20T11:59:57+00:00",
+  "created": "2026-12-20T11:59:57+00:00"
+}

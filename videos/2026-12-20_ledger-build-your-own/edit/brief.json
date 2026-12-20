@@ -1,0 +1,32 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "Call-out to people who read other people's money for a living: they already know what a spending tool should catch. Ledger is what one person built with Claude Code, one feature at a time: subscriptions in June, the monthly Wrapped in July, zakat and the privacy gate in August, voice entry in September, events in November, the assistant in December. 'You know your field. I know how to build.' Judgment kept: the rules of the trade are theirs; the tool only enforces them.",
+    "audience": "Accountants, bookkeepers and advisers who know exactly what their clients' numbers should show and have never built software.",
+    "offer": "The Ledger feature map by DM.",
+    "cta_keyword": "TRACKER",
+    "deliverable": "The Ledger feature map: every screen, the month it was built and the one rule behind it, plus the first prompt to start your own version; one page, from the Spending-Tracker git history.",
+    "slot": "build",
+    "project": "ledger",
+    "template": "",
+    "notes": "on_screen: Face; ledger-demo screens with dates; the feature map card.\nneeds: Feature dates confirmed from git log (subscriptions 06-28, Wrapped 07-11, zakat + privacy gate 08-31, voice 09-20, events 11-08, assistant 12-13); the first prompt tested on an empty folder.\nplain today: A bookkeeper rebuilds the same spending summary for each client in a spreadsheet every month, with checks only they know to do.\nplain after: They write down what the summary must catch and build their own small tool for it, one screen at a time.\nplain build: Their own version of a money tracker, built feature by feature with Claude Code from what they already know.\nplain see: Face on the hook; ledger-demo screens on a dated timeline (June to December); the feature map card; face on the CTA.\nending: Teaser: setting up OpenReply on my Instagram (open source, self-hosted) so the file arrives on its own. Then CTA: comment TRACKER for the feature map.",
+    "series": "teach",
+    "person": "",
+    "hook": "You know what a spending report should say. Build it yourself.",
+    "hook_mode": "action",
+    "for": "accountants, bookkeepers, financial advisers",
+    "job": "money",
+    "type": "opinion",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r62",
+    "pillar": "marketing"
+  },
+  "updated": "2026-12-20T11:59:57+00:00",
+  "created": "2026-12-20T11:59:57+00:00"
+}

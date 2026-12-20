@@ -1,0 +1,32 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "What 'true spending' means in Ledger: transfers between your own accounts, money you fronted for someone else (reimbursements) and buying gold are left out of Spent; gold is an asset swap; a repayment's exchange rate is locked when you lend; a refund is never income. On demo data. Judgment kept: what counts as spending is a rule the owner sets once.",
+    "audience": "Anyone whose 'spent' number is inflated by transfers and loans.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "reach",
+    "project": "ledger",
+    "template": "",
+    "notes": "on_screen: ledger-demo: transactions, reimbursements, assets (gold), insights Spent tile; 'on demo data' label.\nneeds: A demo month with a transfer, a loan to a friend and a gold purchase; check that Spent excludes all three in ledger-demo before recording.\nplain today: The owner pays for a friend's flight, moves money to savings and buys some gold, and the banking app calls it their most expensive month.\nplain after: Their tracker shows what was actually spent; the loan waits as money owed back, the gold sits in assets.\nplain build: A money tracker with written rules for what is not spending: your own transfers, money lent, things bought that keep their value.\nplain see: Face on the hook; the three entries on demo data; the reimbursements screen; the assets screen with the gold; the Spent tile; face on follow.\nending: Teaser: the comment-to-DM system I'm setting up on my Instagram (OpenReply, open source, self-hosted). Then CTA: follow.",
+    "series": "building",
+    "person": "",
+    "hook": "Lending a friend money isn't spending. Neither is buying gold.",
+    "hook_mode": "action",
+    "for": "shop owners, consultants, trades",
+    "job": "money",
+    "type": "explainer",
+    "goal": "views",
+    "links": [],
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r66",
+    "pillar": "informational"
+  },
+  "updated": "2026-12-20T11:59:57+00:00",
+  "created": "2026-12-20T11:59:57+00:00"
+}

@@ -1,0 +1,32 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "The story, face-only: about three months building the supplier follow-up agent for a competition, and it won. The arc is the design choice he'd keep (the agent proposes and a person decides; it never writes to the business system; demos only on made-up data), not the prize. The competition name, organiser, prize and dates go in only once the user gives them and proof.md holds the line; the client is never named. Judgment kept: the one decision he'd make the same way again.",
+    "audience": "Ops leads and owners who doubt agents survive contact with a real business.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "series",
+    "project": "supplier-agent",
+    "template": "",
+    "notes": "on_screen: Face and cards only.\nneeds: competition facts from the user + a proof.md line\nplain today: Owners hear 'AI agent' and picture a demo that falls over on real work.\nplain after: They hear what three months on one real agent taught: keep the decision with a person.\nplain build: No new build: the supplier agent's story, told as the choice that mattered.\nplain see: Face on the hook; a three-month timeline card; the 'proposes / decides' card; the result card (competition facts once confirmed); face on follow.\nending: Teaser: next I'm setting up the comment-to-DM system on my own Instagram (OpenReply, open source, self-hosted). Then CTA: follow.",
+    "series": "building",
+    "person": "",
+    "hook": "Three months on one agent, for a competition. Here's what I'd keep.",
+    "hook_mode": "action",
+    "for": "ops leads, manufacturers, wholesalers",
+    "job": "inbox",
+    "type": "story",
+    "goal": "follows",
+    "links": [],
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r65",
+    "pillar": "authority"
+  },
+  "updated": "2026-12-20T11:59:57+00:00",
+  "created": "2026-12-20T11:59:57+00:00"
+}

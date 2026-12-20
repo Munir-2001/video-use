@@ -1,0 +1,32 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "AI-coach reel: Ledger from 2026-06-05 to 2026-12-16, and what it is made of in plain words: one codebase that runs from local files or a database; free models tried one after another (a large free model, a smaller one, then another free model, 15 seconds each) with a daily limit of 100 that stops rather than overspends; about 240 tests. 'I can teach you to build this.' Never the price or the paywall. Judgment kept: which features matter for your money is yours to decide.",
+    "audience": "Owners and domain experts who assume software like this is out of reach.",
+    "offer": "",
+    "cta_keyword": "",
+    "deliverable": "",
+    "slot": "series",
+    "project": "ledger",
+    "template": "",
+    "notes": "on_screen: Face; ledger-demo screens; the test suite passing in a terminal.\nneeds: Commit and test counts re-run on the day; model chain checked in the code; never pricing or the paywall copy.\nplain today: An owner thinks an app like this needs a developer and a budget.\nplain after: They see one person built it in six months with Claude Code, and that it can be taught.\nplain build: The same money app, explained as its parts: where the data lives, which free AI it asks, the tests that keep it honest.\nplain see: Face on the hook; a commit timeline card (June to December); ledger-demo screens in quick cuts; a 'free models, one after another' card; the test run; face on 'I can teach you to build this'.\nending: Teaser: next I'm setting up the comment-to-DM system on my own Instagram (OpenReply, open source, self-hosted). Then CTA: follow if you want to build yours.",
+    "series": "teach",
+    "person": "",
+    "hook": "Six months, 46 commits, one money app. I can teach you this.",
+    "hook_mode": "action",
+    "for": "consultants, accountants, coaches",
+    "job": "money",
+    "type": "story",
+    "goal": "follows",
+    "links": [],
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r68",
+    "pillar": "marketing"
+  },
+  "updated": "2026-12-20T11:59:57+00:00",
+  "created": "2026-12-20T11:59:57+00:00"
+}

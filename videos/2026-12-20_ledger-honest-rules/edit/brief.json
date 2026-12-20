@@ -1,0 +1,32 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "List of the judgment calls in Ledger's code: 1 money is stored in whole cents, never decimals; 2 the AI proposes, a person confirms, a double tap saves once; 3 the AI picks one of your categories or Uncategorized; 4 a day's net worth is written once, never rewritten; 5 a blank box can't wipe what's saved (from a real bug that emptied saved account numbers); 6 transfers, lending and buying gold aren't spending; 7 invoice totals are recomputed on the server; 8 every entry balances, debits equal cr",
+    "audience": "People who handle other people's money and distrust software that 'just works'.",
+    "offer": "Ledger's money rules by DM.",
+    "cta_keyword": "HONEST",
+    "deliverable": "'Money, kept honest': Ledger's eight money rules, each with one line of why and the bug or risk it prevents, one page, written from the Spending-Tracker code (currency.ts, the proposal/Confirm path, t",
+    "slot": "build",
+    "project": "ledger",
+    "template": "",
+    "notes": "on_screen: ledger-demo: transactions, assistant sheet, categories, net worth, an edit form, insights Spent, an invoice, /ledger.\nneeds: One-pager written from the code; the blank-field bug confirmed in git log; /ledger shows debits = credits on demo data.\nplain today: A spreadsheet total is off by a cent, a pasted row overwrites last month, and nobody knows which number to trust.\nplain after: Eight written rules decide what can and can't happen to the numbers, whoever or whatever is typing.\nplain build: A money app whose code refuses anything that breaks the owner's eight rules.\nplain see: Face on the hook; eight numbered cards over ledger-demo screens (transactions, assistant, categories, net worth, a form, Spent, an invoice, the general ledger); the blank-field bug card; face on the CTA.\nending: Teaser: setting up OpenReply on my Instagram so comments get the file automatically (open source, self-hosted). Then CTA: comment HONEST for the eight rules.",
+    "series": "building",
+    "person": "",
+    "hook": "Eight rules my money app won't break. One came from a bug.",
+    "hook_mode": "action",
+    "for": "accountants, bookkeepers, ops leads",
+    "job": "money",
+    "type": "list",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r61",
+    "pillar": "authority"
+  },
+  "updated": "2026-12-20T11:59:57+00:00",
+  "created": "2026-12-20T11:59:57+00:00"
+}

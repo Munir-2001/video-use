@@ -5,7 +5,7 @@
   "voice_offset_s": 0.0,
   "notes": "",
   "plan": {
-    "idea": "Opinion over the Kevara site: all the words live in one content file with a no-faked-proof rule that keeps invented numbers, logos and testimonials out, and the redesign history shows the rule surviving every version. Judgment kept: what counts as proof is the owner's; the AI may edit words, never invent results.",
+    "idea": "The Kevara site, redesigned twice; in the founder-led redesign (2026-12-05) one rule went into the content file: no faked proof (no invented numbers, logos or testimonials). Every word lives in that one file, so the AI can reword anything and can't invent a result. On screen: the GSAP scroll story, then the file and the rule. Judgment kept: what counts as proof is the owner's.",
     "audience": "Service-business owners updating their website.",
     "offer": "",
     "cta_keyword": "",
@@ -13,18 +13,22 @@
     "slot": "series",
     "project": "kevara",
     "template": "",
-    "notes": "on_screen: The public Kevara site, git-history screenshots, the content file.\nneeds: Redesign screenshots from git history; no .env.local; face recorded tomorrow, site screens captured any time.\nplain today: An agency site says 'trusted by 500 businesses' and the owner can't name ten of them.\nplain after: Every claim on the site is one they can show; the AI helps with wording inside that rule.\nplain build: A site whose words all live in one file, with a written rule the AI follows when it edits them.\nplain see: Face on the hook; the site scrolling; the redesign history; the content file with the rule; face on 'save this'.",
+    "notes": "on_screen: The live Kevara site, git-history screenshots of both redesigns, the content file.\nneeds: The two redesigns and the 2026-12-05 commit that added the rule confirmed from git log; before/after screenshots; no .env.local.\nending: Teaser: the comment-to-DM system I'm setting up on my Instagram (OpenReply, open source, self-hosted). Then CTA: save this.\nplain today: An agency site says 'trusted by 500 businesses' and the owner can't name ten of them.\nplain after: Every claim on the site is one they can show; the AI helps with wording inside that rule.\nplain build: A site whose words all live in one file, with a written rule the AI follows whenever it edits them.\nplain see: Face on the hook; the site scrolling; the two earlier versions from git history; the content file with the rule highlighted; face on 'save this'.",
     "series": "building",
     "person": "",
     "hook": "My website has one rule: nothing on it I can't prove.",
     "hook_mode": "action",
-    "for": "consultants, lawyers, accountants",
+    "for": "consultants, accountants, physios",
     "job": "web_ads",
     "type": "opinion",
     "goal": "saves",
     "links": [],
-    "updated": "2026-12-20T00:41:37+00:00"
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r58",
+    "pillar": "authority",
+    "hook_choice": "",
+    "hook_text": ""
   },
-  "updated": "2026-12-20T00:41:37+00:00",
+  "updated": "2026-12-20T11:59:57+00:00",
   "created": "2026-12-20T00:41:37+00:00"
 }

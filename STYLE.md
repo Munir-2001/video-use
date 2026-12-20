@@ -48,3 +48,6 @@ One rule per line. Each line ends with `(date · origin)`. Origins: `seed` = ini
 - Nothing is shown to me before the critic has passed it. (2026-11-16 · seed)
 - Scripts are complete, natural spoken sentences; no telegraphic fragments, no dropped words; every named thing sits inside a sentence. (2026-11-17 · review)
 - Every script ends with the list of assets (screenshots, recordings) to capture into videos/<folder>/assets/ before I record. (2026-11-17 · review)
+
+## Endings
+- Every reel ends with one spoken line teasing the next system I'm working on, then the CTA. This week: the "comment a word, get a DM" system on my own Instagram (OpenReply, open source, self-hosted, free). I didn't write OpenReply, so say "setting up", never "I built". (2026-12-20 · rule)

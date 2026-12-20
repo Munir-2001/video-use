@@ -1,0 +1,32 @@
+{
+  "mode": "clips",
+  "footage": [],
+  "voice": [],
+  "voice_offset_s": 0.0,
+  "notes": "",
+  "plan": {
+    "idea": "The studio's script critic reads every script before he records: does the hook name a moment, is there a reason to stay past 3 s, does the scene change every 5–8 s, is the call to action one word and one named file, is any claim unbacked, any banned phrase; it writes a review and three hooks to pick from; the render critic does the same on the cut. Proposition: the same checker works for a quote, a client letter or a proposal. Judgment kept: the critic flags; he decides what to fix.",
+    "audience": "Owners whose drafts go out unchecked; have used a chat AI.",
+    "offer": "The script-critic checklist by DM.",
+    "cta_keyword": "ROAST",
+    "deliverable": "The script-critic checklist: every check a script passes before recording, each rewritten as one line you can reuse for your own drafts (quotes, letters, proposals); one page, from .claude/agents/scri",
+    "slot": "build",
+    "project": "studio",
+    "template": "",
+    "notes": "on_screen: Studio Plan tab, script.md, script_review.md, the three-hook picker.\nneeds: One real script_review.md from this batch on screen; the checklist one-pager written from script_critic.md.\nplain today: An owner writes a proposal at 11 p.m. and nobody reads it before it goes out.\nplain after: Every draft goes past a checker with their own list first; they fix the flagged lines and send.\nplain build: A helper with one job: read a draft against a written checklist and list what fails, with fixes.\nplain see: Face on the hook; a script.md; script_review.md with numbered fixes; the three hooks on the Plan tab; one fix applied; face on the CTA.\nending: Teaser: setting up OpenReply on my Instagram (open source, self-hosted) for the DMs. Then CTA: comment ROAST for the checklist.",
+    "series": "building",
+    "person": "",
+    "hook": "A critic roasts every reel before I'm allowed to see it.",
+    "hook_mode": "action",
+    "for": "lawyers, consultants, coaches",
+    "job": "documents",
+    "type": "screen_demo",
+    "goal": "comments",
+    "links": [],
+    "updated": "2026-12-20T11:59:57+00:00",
+    "id": "r63",
+    "pillar": "authority"
+  },
+  "updated": "2026-12-20T11:59:57+00:00",
+  "created": "2026-12-20T11:59:57+00:00"
+}
